@@ -11,6 +11,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/simplexai-labs/linger/apps/teamhub/internal/store"
+	"github.com/simplexai-labs/linger/apps/teamhub/internal/taskscheduling"
 )
 
 func EncodeContextRef(ref ContextRef) (string, error) {
@@ -591,23 +592,52 @@ func contextsFromRows(ctx context.Context, queries *store.Queries, rows []contex
 	if err != nil {
 		return nil, err
 	}
+	taskIDs := make([]string, 0, len(rows))
+	for _, row := range rows {
+		if row.ContextKind == "alter_ego" && row.TaskID.Valid {
+			taskIDs = append(taskIDs, row.TaskID.String)
+		}
+	}
+	scheduling := map[string]*taskscheduling.Metadata{}
+	if len(taskIDs) > 0 {
+		defaults, err := queries.ListTaskSchedulingDefaults(ctx, taskIDs)
+		if err != nil {
+			return nil, err
+		}
+		for _, task := range defaults {
+			priority := map[string]float64{"low": 20, "medium": 50, "high": 75, "urgent": 95}[task.Priority]
+			scheduling[task.ID] = &taskscheduling.Metadata{BasePriority: priority, Reason: "Task priority"}
+		}
+		schedules, err := queries.ListTaskScheduling(ctx, taskIDs)
+		if err != nil {
+			return nil, err
+		}
+		for _, row := range schedules {
+			var metadata taskscheduling.Metadata
+			if err := json.Unmarshal(row.Metadata, &metadata); err != nil {
+				return nil, err
+			}
+			scheduling[row.WorkItemID] = &metadata
+		}
+	}
 	result := make([]Context, 0, len(rows))
 	for _, row := range rows {
 		converted, err := contextFromRowWithCoordinators(row, coordinators)
 		if err != nil {
 			return nil, err
 		}
+		converted.TaskScheduling = scheduling[converted.Ref.TaskID]
 		result = append(result, converted)
 	}
 	return result, nil
 }
 
 func contextFromRow(ctx context.Context, queries *store.Queries, row contextRecord) (Context, error) {
-	coordinators, err := readTaskCoordinators(ctx, queries, []contextRecord{row})
+	values, err := contextsFromRows(ctx, queries, []contextRecord{row})
 	if err != nil {
 		return Context{}, err
 	}
-	return contextFromRowWithCoordinators(row, coordinators)
+	return values[0], nil
 }
 
 type taskCoordinatorKey struct{ tenantID, taskID string }

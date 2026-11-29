@@ -5,6 +5,8 @@ import (
 	"errors"
 	"fmt"
 	"time"
+
+	"github.com/simplexai-labs/linger/apps/teamhub/internal/taskscheduling"
 )
 
 var (
@@ -38,17 +40,18 @@ type ContextRef struct {
 }
 
 type Context struct {
-	Ref               ContextRef `json:"ref"`
-	ContextKey        string     `json:"context_key"`
-	TenantID          string     `json:"tenant_id"`
-	AgentActorID      string     `json:"agent_actor_id"`
-	RoomKind          string     `json:"room_kind,omitempty"`
-	MembershipEpochID string     `json:"membership_epoch_id,omitempty"`
-	TargetResidency   string     `json:"target_residency"`
-	StateRevision     int64      `json:"state_revision"`
-	NextInputSequence int64      `json:"next_input_sequence"`
-	TerminalReason    string     `json:"terminal_reason,omitempty"`
-	TerminatedAt      *time.Time `json:"terminated_at,omitempty"`
+	TaskScheduling    *taskscheduling.Metadata `json:"task_scheduling,omitempty"`
+	Ref               ContextRef               `json:"ref"`
+	ContextKey        string                   `json:"context_key"`
+	TenantID          string                   `json:"tenant_id"`
+	AgentActorID      string                   `json:"agent_actor_id"`
+	RoomKind          string                   `json:"room_kind,omitempty"`
+	MembershipEpochID string                   `json:"membership_epoch_id,omitempty"`
+	TargetResidency   string                   `json:"target_residency"`
+	StateRevision     int64                    `json:"state_revision"`
+	NextInputSequence int64                    `json:"next_input_sequence"`
+	TerminalReason    string                   `json:"terminal_reason,omitempty"`
+	TerminatedAt      *time.Time               `json:"terminated_at,omitempty"`
 	// SharedTaskScope names the shared Task directory this Context reads
 	// (Room Meta) or writes (alter_ego of a Meta-coordinated Task).
 	SharedTaskScope *SharedTaskScope `json:"shared_task_scope,omitempty"`

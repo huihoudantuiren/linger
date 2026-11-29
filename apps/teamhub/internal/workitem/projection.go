@@ -2,10 +2,12 @@ package workitem
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/simplexai-labs/linger/apps/teamhub/internal/store"
+	"github.com/simplexai-labs/linger/apps/teamhub/internal/taskscheduling"
 )
 
 func loadItems(ctx context.Context, queries *store.Queries, records []store.WorkItem) ([]Item, error) {
@@ -18,6 +20,35 @@ func loadItems(ctx context.Context, queries *store.Queries, records []store.Work
 		workItemIDs = append(workItemIDs, record.ID)
 		actorIDs[record.CreatedByActorID] = struct{}{}
 		actorIDs[record.UpdatedByActorID] = struct{}{}
+	}
+	schedules, err := queries.ListTaskScheduling(ctx, workItemIDs)
+	if err != nil {
+		return nil, err
+	}
+	scheduling := make(map[string]*taskscheduling.Metadata, len(schedules))
+	for _, row := range schedules {
+		var metadata taskscheduling.Metadata
+		if err := json.Unmarshal(row.Metadata, &metadata); err != nil {
+			return nil, err
+		}
+		scheduling[row.WorkItemID] = &metadata
+	}
+	events, err := queries.ListTaskSchedulingEvents(ctx, workItemIDs)
+	if err != nil {
+		return nil, err
+	}
+	history := map[string][]taskscheduling.Event{}
+	for _, row := range events {
+		event := taskscheduling.Event{ActorID: row.ActorID, OccurredAt: row.OccurredAt.Time}
+		if err := json.Unmarshal(row.NewMetadata, &event.New); err != nil {
+			return nil, err
+		}
+		if len(row.OldMetadata) > 0 {
+			if err := json.Unmarshal(row.OldMetadata, &event.Old); err != nil {
+				return nil, err
+			}
+		}
+		history[row.WorkItemID] = append(history[row.WorkItemID], event)
 	}
 	references, err := queries.ListWorkItemDescriptionReferencesByItems(ctx, workItemIDs)
 	if err != nil {
@@ -86,7 +117,9 @@ func loadItems(ctx context.Context, queries *store.Queries, records []store.Work
 	items := make([]Item, 0, len(records))
 	for _, record := range records {
 		item := Item{
-			ID: record.ID, TenantID: record.TenantID, Number: record.Number, Kind: record.Kind,
+			SchedulingHistory: history[record.ID],
+			Scheduling:        scheduling[record.ID],
+			ID:                record.ID, TenantID: record.TenantID, Number: record.Number, Kind: record.Kind,
 			Title: record.Title, Description: record.Description, Priority: record.Priority,
 			State: record.State, Version: record.Version,
 			CreatedBy: actorMap[record.CreatedByActorID], UpdatedBy: actorMap[record.UpdatedByActorID],

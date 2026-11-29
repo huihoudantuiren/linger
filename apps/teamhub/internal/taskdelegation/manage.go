@@ -14,6 +14,7 @@ import (
 	"github.com/simplexai-labs/linger/apps/teamhub/internal/jobs"
 	"github.com/simplexai-labs/linger/apps/teamhub/internal/store"
 	"github.com/simplexai-labs/linger/apps/teamhub/internal/taskexecution"
+	"github.com/simplexai-labs/linger/apps/teamhub/internal/taskscheduling"
 	"github.com/simplexai-labs/linger/apps/teamhub/internal/typedcard"
 )
 
@@ -40,6 +41,8 @@ type TaskSummary struct {
 }
 
 type TaskDetail struct {
+	Version      int64
+	Scheduling   *taskscheduling.Metadata
 	TaskID       string
 	Name         string
 	OriginRoomID string
@@ -102,7 +105,12 @@ func (s *Service) Check(
 		if err != nil {
 			return CheckResult{}, err
 		}
+		var policy *taskscheduling.Metadata
+		if err := json.Unmarshal(task.Scheduling, &policy); err != nil {
+			return CheckResult{}, err
+		}
 		result.Task = &TaskDetail{
+			Version: task.Version, Scheduling: policy,
 			TaskID: task.TaskID, Name: task.Title, OriginRoomID: task.OriginRoomID, WorkRoomID: task.WorkRoomID,
 			CreatedAt: task.CreatedAt.Time, TaskView: view,
 		}

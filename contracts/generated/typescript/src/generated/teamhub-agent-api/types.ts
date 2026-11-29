@@ -504,6 +504,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/agent/v1/tasks/schedule": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Adjust an existing delegated Task scheduling policy
+     * @description A Room Meta may adjust only a Task that this Room delegated. The authenticated running Meta Run must contain the latest direct Human message from this Room; TeamHub derives that provenance rather than trusting a caller-supplied message ID. The metadata version must match. Active explicit Human priority overrides are preserved by rejecting inferred adjustments. This changes neither Task execution status nor its Runtime session.
+     */
+    post: operations["scheduleAgentTask"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/agent/v1/tasks/send": {
     parameters: {
       query?: never;
@@ -2343,6 +2363,28 @@ export interface components {
     AgentCheckTaskRequest: {
       task_id?: components["schemas"]["AgentTaskId"];
     };
+    /** @description Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes. */
+    TaskScheduling: {
+      /** Format: double */
+      base_priority: number;
+      /** Format: double */
+      importance?: number;
+      /** Format: double */
+      urgency?: number;
+      /** Format: double */
+      event_impact?: number;
+      /** Format: double */
+      dependency_impact?: number;
+      /** Format: date-time */
+      deadline?: string;
+      /** Format: double */
+      override_priority?: number;
+      /** Format: date-time */
+      override_expires_at?: string;
+      reason: string;
+      /** Format: date-time */
+      readonly updated_at?: string;
+    };
     /**
      * @description A delegated Task's state. None is terminal: task send wakes every state but running.
      * @enum {string}
@@ -2378,6 +2420,12 @@ export interface components {
       body: string;
     };
     AgentTaskDetail: {
+      /**
+       * Format: int64
+       * @description Metadata version for a scheduling compare-and-swap.
+       */
+      version?: number;
+      scheduling?: components["schemas"]["TaskScheduling"];
       task_id: components["schemas"]["AgentTaskId"];
       name: string;
       status: components["schemas"]["AgentTaskStatus"];
@@ -2416,6 +2464,31 @@ export interface components {
     AgentCheckTaskResponse: {
       task?: components["schemas"]["AgentTaskDetail"];
       tasks?: components["schemas"]["AgentTaskSummary"][];
+    };
+    AgentScheduleTaskRequest: {
+      invocation_id: components["schemas"]["AgentInvocationId"];
+      task_id: components["schemas"]["AgentTaskId"];
+      /** Format: int64 */
+      expected_version: number;
+      /** Format: double */
+      priority: number;
+      reason: string;
+      /** Format: date-time */
+      deadline?: string;
+      /** @description Clear the deadline; mutually exclusive with deadline. */
+      clear_deadline?: boolean;
+    };
+    AgentScheduleTaskResponse: {
+      /** @enum {boolean} */
+      accepted: true;
+      task_id: components["schemas"]["AgentTaskId"];
+      /** Format: int64 */
+      version: number;
+      /** Format: double */
+      priority: number;
+      duplicate_request: boolean;
+      /** @description Human input verified against the calling Meta Run. */
+      source_message_id: string;
     };
     /** @description One plain-text message for the Task's AlterEgo. */
     AgentSendTaskRequest: {
@@ -4057,6 +4130,37 @@ export interface operations {
       401: components["responses"]["Unauthenticated"];
       403: components["responses"]["Forbidden"];
       404: components["responses"]["NotFound"];
+      503: components["responses"]["ServiceUnavailable"];
+      default: components["responses"]["InternalError"];
+    };
+  };
+  scheduleAgentTask: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["AgentScheduleTaskRequest"];
+      };
+    };
+    responses: {
+      /** @description The committed policy and verified Human source. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AgentScheduleTaskResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthenticated"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
       503: components["responses"]["ServiceUnavailable"];
       default: components["responses"]["InternalError"];
     };

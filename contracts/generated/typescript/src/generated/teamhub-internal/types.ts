@@ -1986,6 +1986,28 @@ export interface components {
         };
     AgentRuntimeContextKey: string;
     AgentRuntimeInt64: string;
+    /** @description Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes. */
+    TaskScheduling: {
+      /** Format: double */
+      base_priority: number;
+      /** Format: double */
+      importance?: number;
+      /** Format: double */
+      urgency?: number;
+      /** Format: double */
+      event_impact?: number;
+      /** Format: double */
+      dependency_impact?: number;
+      /** Format: date-time */
+      deadline?: string;
+      /** Format: double */
+      override_priority?: number;
+      /** Format: date-time */
+      override_expires_at?: string;
+      reason: string;
+      /** Format: date-time */
+      readonly updated_at?: string;
+    };
     /** @description Trusted identity of the shared Task directory this Context reads or writes. Present for a Room-bound Meta Context (role meta, no task_id) and for an alter_ego Context whose current Task generation is coordinated by a Room-bound Meta Context of the same Agent (role alter_ego, task_id required). The origin Room is that frozen coordinator's Room, never the Task Room. */
     AgentRuntimeSharedTaskScope: {
       /** @enum {integer} */
@@ -2017,6 +2039,7 @@ export interface components {
       terminated_at?: string;
       /** @description The Room membership a Room-bound Meta Context is bound to. A new membership rebinds the Context; the Agent Service restarts what it prepared under the previous one. */
       membership_epoch_id?: string;
+      task_scheduling?: components["schemas"]["TaskScheduling"];
       shared_task_scope?: components["schemas"]["AgentRuntimeSharedTaskScope"];
     };
     AgentRuntimeDeletionSnapshot: {

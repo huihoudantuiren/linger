@@ -1,3 +1,4 @@
+import type { DynamicSchedulingOptions } from "../dynamic-scheduling/watch.js";
 import type {
   AgentCliCredentialFailed,
   AgentCliCredentialPut,
@@ -164,6 +165,7 @@ export interface RunnerRunOperationRecord {
 }
 
 export interface RunnerGatewayOptions {
+  readonly dynamicScheduling?: DynamicSchedulingOptions;
   /**
    * Refuses Computers until openConnections: a new process opens its epoch
    * first, and the epoch records every Computer offline.

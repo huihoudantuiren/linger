@@ -33,6 +33,7 @@ const loadable = [
   "replace_document_comment_text",
   "reply_document_comment",
   "run_routine",
+  "schedule_task",
   "search_app_tools",
   "search_knowledge",
   "send_direct_message",

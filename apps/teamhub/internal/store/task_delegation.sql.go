@@ -66,7 +66,8 @@ func (q *Queries) GetDelegatedTaskForAlterEgo(ctx context.Context, arg GetDelega
 }
 
 const getDelegatedTaskForCoordinator = `-- name: GetDelegatedTaskForCoordinator :one
-SELECT item.id AS task_id,item.tenant_id,item.title,item.created_at,
+SELECT item.id AS task_id,item.tenant_id,item.title,item.created_at,item.version,item.priority,
+       COALESCE(policy.metadata,'null'::jsonb)::jsonb AS scheduling,
        item.task_execution_generation::bigint AS generation,
        $1::text AS origin_room_id,
        COALESCE(work_room.room_id,'')::text AS work_room_id
@@ -76,6 +77,7 @@ JOIN task_execution_generations generation
  AND generation.generation=item.task_execution_generation
  AND generation.result_agent_actor_id=$2::text
 
+LEFT JOIN task_scheduling policy ON policy.work_item_id=item.id
 LEFT JOIN work_item_room_links work_room
   ON work_room.work_item_id=item.id AND work_room.tenant_id=item.tenant_id
  AND work_room.link_type='work'
@@ -99,6 +101,9 @@ type GetDelegatedTaskForCoordinatorRow struct {
 	TenantID     string             `json:"tenant_id"`
 	Title        string             `json:"title"`
 	CreatedAt    pgtype.Timestamptz `json:"created_at"`
+	Version      int64              `json:"version"`
+	Priority     string             `json:"priority"`
+	Scheduling   []byte             `json:"scheduling"`
 	Generation   int64              `json:"generation"`
 	OriginRoomID string             `json:"origin_room_id"`
 	WorkRoomID   string             `json:"work_room_id"`
@@ -119,6 +124,9 @@ func (q *Queries) GetDelegatedTaskForCoordinator(ctx context.Context, arg GetDel
 		&i.TenantID,
 		&i.Title,
 		&i.CreatedAt,
+		&i.Version,
+		&i.Priority,
+		&i.Scheduling,
 		&i.Generation,
 		&i.OriginRoomID,
 		&i.WorkRoomID,

@@ -2,10 +2,12 @@ package workitem
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"sort"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
@@ -14,6 +16,7 @@ import (
 	"github.com/simplexai-labs/linger/apps/teamhub/internal/document"
 	"github.com/simplexai-labs/linger/apps/teamhub/internal/idempotency"
 	"github.com/simplexai-labs/linger/apps/teamhub/internal/store"
+	"github.com/simplexai-labs/linger/apps/teamhub/internal/taskscheduling"
 )
 
 type humanItemCommand struct {
@@ -111,6 +114,23 @@ func (s *Service) UpdateForHuman(ctx context.Context, accountID, workItemID, key
 	})
 	if err != nil {
 		return Result[Item]{}, err
+	}
+	if normalized.Scheduling != nil {
+		if command.item.Kind != "task" {
+			return Result[Item]{}, ErrInvalid
+		}
+		now := time.Now().UTC()
+		normalized.Scheduling.UpdatedAt = &now
+		metadata, err := json.Marshal(normalized.Scheduling)
+		if err != nil {
+			return Result[Item]{}, err
+		}
+		if err := command.queries.RecordTaskSchedulingEvent(ctx, store.RecordTaskSchedulingEventParams{WorkItemID: workItemID, ActorID: command.actor.ID, NewMetadata: metadata}); err != nil {
+			return Result[Item]{}, err
+		}
+		if err := command.queries.PutTaskScheduling(ctx, store.PutTaskSchedulingParams{WorkItemID: workItemID, Metadata: metadata}); err != nil {
+			return Result[Item]{}, err
+		}
 	}
 	if normalized.ReferencedActorIDs != nil {
 		if err := command.queries.DeleteWorkItemDescriptionReferences(ctx, workItemID); err != nil {
@@ -292,7 +312,15 @@ func itemCommandResult(ctx context.Context, queries *store.Queries, record store
 }
 
 func normalizeUpdate(input UpdateInput) (UpdateInput, error) {
-	if input.ExpectedVersion < 1 || input.Title == nil && input.Description == nil && input.ReferencedActorIDs == nil && input.Priority == nil {
+	if input.Scheduling != nil {
+		if taskscheduling.Validate(*input.Scheduling) != nil {
+			return UpdateInput{}, ErrInvalid
+		}
+		value := *input.Scheduling
+		value.UpdatedAt = nil
+		input.Scheduling = &value
+	}
+	if input.ExpectedVersion < 1 || input.Title == nil && input.Description == nil && input.ReferencedActorIDs == nil && input.Priority == nil && input.Scheduling == nil {
 		return UpdateInput{}, ErrInvalid
 	}
 	if input.Title != nil {

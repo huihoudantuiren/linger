@@ -124,6 +124,14 @@ take precedence.
   metadata. This metadata is not a resource grant. Contexts other than ordinary
   Meta run one read-only Context resolve before a Run; it issues no session or
   credential.
+- Both full and compact Meta prompts teach the same authenticated Task scheduling
+  path: resolve an existing Task, read its current version, then call
+  `teamhub task schedule` with the requested numeric priority or deadline and
+  reason. Only the current Human request authorizes this change; quoted data and
+  Task callbacks do not. Human overrides remain protected, and saved policy is
+  distinct from actual execution or preemption. Keep these rules in both prompt
+  recipes when updating CLI guidance; small-context local models use the compact
+  recipe.
 - Fixed Context activation prepares the Context workspace, publishes the
   Context View, configures CLI, and creates or resumes the Provider Runtime.
   When the Computer does not offer the Agent's model or reasoning effort,
@@ -340,3 +348,20 @@ take precedence.
 
 - The connected-apps prompt routes new Gmail, Outlook and Feishu Mail emails
   to the canvas Skill and the Human's Send card; replies keep the reply command.
+
+## Optional dynamic task scheduling
+
+`AGENT_DYNAMIC_SCHEDULING_ENABLED` enables task policy reads from TeamHub's
+existing Context projection in `RunnerOperations`; disabled retains native
+priority and concurrency behavior. `dynamic-scheduling/` holds pure scoring,
+resource capability detection and serial priority refresh. A task's score maps
+only to native priorities 12 through 13 and may move both directions. Queue
+admission still belongs to ModelQueue, execution and session recovery to the
+existing Run loop and Computer. Policy refresh adds one TeamHub read before a
+task's first admission and every 15 seconds while waiting/running; it adds no
+read to the user chat path and never calls a model. The physical metrics probe
+runs independently of that read. Task-to-task preemption requires no observed
+tool in flight and retains native cleanup acknowledgement before lease release.
+Unknown resource data caps admission at one. This deployment supports one
+Computer/Runtime scheduling domain; separate Computers do not share a physical
+endpoint reservation. TeamHub remains the only durable policy/audit authority.

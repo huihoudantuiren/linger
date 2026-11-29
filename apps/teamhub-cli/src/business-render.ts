@@ -151,6 +151,10 @@ function taskCheck(result: Json): string {
     `Task: ${singleLine(task.name)} (${singleLine(task.task_id)})`,
     `Status: ${singleLine(task.status)}${task.reason === undefined ? "" : ` (${singleLine(task.reason)})`} since ${singleLine(task.status_since)}`,
     `Queued messages: ${String(task.queued_message_count)}`,
+    ...optionalLine("Version", task.version),
+    ...(task.scheduling === undefined
+      ? []
+      : [`Scheduling: ${JSON.stringify(task.scheduling)}`]),
     ...(approvals.length
       ? [
           "Pending approvals:",
@@ -339,6 +343,16 @@ export function renderBusinessResult(command: string, result: Json): string {
     return [
       result.duplicate_request ? "Task already stopped" : "Task stopped",
       `Task ID: ${String(result.task_id)}`,
+    ].join("\n");
+  if (command === "task schedule")
+    return [
+      result.duplicate_request
+        ? "Task scheduling already updated"
+        : "Task scheduling updated",
+      `Task ID: ${String(result.task_id)}`,
+      `Version: ${String(result.version)}`,
+      `Priority: ${String(result.priority)}`,
+      `Source message: ${singleLine(result.source_message_id)}`,
     ].join("\n");
   if (command === "room create") {
     if (result.status === "pending_approval")

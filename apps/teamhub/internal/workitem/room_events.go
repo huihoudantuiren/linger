@@ -53,20 +53,23 @@ func AppendChangedRoomEvent(ctx context.Context, queries *store.Queries, change 
 // Tenant Human's summary of it; without an Origin Room the Tenant's Work Item
 // list changes instead.
 func appendChangedEvents(ctx context.Context, queries *store.Queries, item Item, actorID string) error {
-	roomSeq, err := AppendChangedRoomEvent(ctx, queries, ChangeEventContext{
-		TenantID: item.TenantID, WorkItemID: item.ID, OriginRoomID: item.OriginRoomID,
-		Version: item.Version,
-	}, actorID)
+	return AppendChangedEvents(ctx, queries, ChangeEventContext{TenantID: item.TenantID, WorkItemID: item.ID, OriginRoomID: item.OriginRoomID, Version: item.Version}, actorID)
+}
+
+// AppendChangedEvents records a metadata change and its native Room/account
+// invalidations in the caller's transaction. Callers hold the delivery Room locks.
+func AppendChangedEvents(ctx context.Context, queries *store.Queries, change ChangeEventContext, actorID string) error {
+	roomSeq, err := AppendChangedRoomEvent(ctx, queries, change, actorID)
 	if err != nil {
 		return err
 	}
 	if roomSeq == 0 {
-		return account.FanoutTenantAccountDeliveries(ctx, queries, item.TenantID, "tenant.work-items.changed", map[string]string{
-			"kind": "tenant.work-items.changed", "tenant_id": item.TenantID,
+		return account.FanoutTenantAccountDeliveries(ctx, queries, change.TenantID, "tenant.work-items.changed", map[string]string{
+			"kind": "tenant.work-items.changed", "tenant_id": change.TenantID,
 		})
 	}
 	return roomattention.AppendForTenantHumans(ctx, queries, roomattention.RoomSummaryUpdate{
-		TenantID: item.TenantID, RoomID: *item.OriginRoomID, RoomSeq: roomSeq, Reason: "work_item.changed",
+		TenantID: change.TenantID, RoomID: *change.OriginRoomID, RoomSeq: roomSeq, Reason: "work_item.changed",
 	})
 }
 

@@ -77,11 +77,16 @@ func (a *App) checkAgentTask(c *gin.Context) {
 
 func agentTaskDetail(task taskdelegation.TaskDetail) *teamhubagentapi.AgentTaskDetail {
 	detail := &teamhubagentapi.AgentTaskDetail{
-		TaskId: task.TaskID, Name: task.Name, Status: teamhubagentapi.AgentTaskStatus(task.Status),
+		Version: &task.Version,
+		TaskId:  task.TaskID, Name: task.Name, Status: teamhubagentapi.AgentTaskStatus(task.Status),
 		Reason: optionalTaskReason(task.ReasonCode), OriginRoomId: task.OriginRoomID, WorkRoomId: task.WorkRoomID,
 		CreatedAt: task.CreatedAt, StatusSince: task.StatusSince, QueuedMessageCount: task.QueuedMessageCount,
 		RecentActivity:   make([]teamhubagentapi.AgentTaskActivity, 0, len(task.RecentActivity)),
 		PendingApprovals: make([]teamhubagentapi.AgentTaskPendingApproval, 0, len(task.PendingApprovals)),
+	}
+	if task.Scheduling != nil {
+		value := task.Scheduling
+		detail.Scheduling = &teamhubagentapi.TaskScheduling{BasePriority: value.BasePriority, Deadline: value.Deadline, DependencyImpact: value.DependencyImpact, EventImpact: value.EventImpact, Importance: value.Importance, OverrideExpiresAt: value.OverrideExpiresAt, OverridePriority: value.OverridePriority, Reason: value.Reason, UpdatedAt: value.UpdatedAt, Urgency: value.Urgency}
 	}
 	for _, activity := range task.RecentActivity {
 		detail.RecentActivity = append(detail.RecentActivity, teamhubagentapi.AgentTaskActivity{
@@ -187,4 +192,26 @@ func (a *App) writeAgentTaskError(c *gin.Context, err error) bool {
 		a.writeAgentAPIError(c, http.StatusInternalServerError, teamhubagentapi.AgentApiErrorCodeInternalError, "Task service could not complete the request")
 	}
 	return true
+}
+
+// scheduleAgentTask applies a direct Human scheduling request through the current Meta Run.
+func (a *App) scheduleAgentTask(c *gin.Context) {
+	token, ok := a.agentCommandBearer(c)
+	if !ok {
+		return
+	}
+	var request struct {
+		teamhubagentapi.AgentScheduleTaskRequest
+		Priority *float64 `json:"priority"`
+	}
+	body := http.MaxBytesReader(c.Writer, c.Request.Body, agentTaskRequestMaxBytes)
+	if err := decodeStrictJSON(body, &request, "request body must contain one JSON object"); err != nil || request.Priority == nil {
+		a.writeInvalidAgentTask(c)
+		return
+	}
+	result, err := a.taskDelegation.Schedule(c.Request.Context(), token, taskdelegation.ScheduleInput{InvocationID: request.InvocationId, TaskID: request.TaskId, ExpectedVersion: request.ExpectedVersion, Priority: *request.Priority, Reason: request.Reason, Deadline: request.Deadline, ClearDeadline: request.ClearDeadline != nil && *request.ClearDeadline})
+	if a.writeAgentTaskError(c, err) {
+		return
+	}
+	c.JSON(http.StatusOK, teamhubagentapi.AgentScheduleTaskResponse{Accepted: true, TaskId: result.TaskID, Version: result.Version, Priority: result.Priority, DuplicateRequest: result.Replay, SourceMessageId: result.SourceMessageID})
 }

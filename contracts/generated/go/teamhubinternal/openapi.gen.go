@@ -2557,6 +2557,9 @@ type AgentExecutionContext struct {
 	StateRevision   AgentRuntimePositiveInt64            `json:"state_revision"`
 	TargetResidency AgentExecutionContextTargetResidency `json:"target_residency"`
 
+	// TaskScheduling Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes.
+	TaskScheduling *TaskScheduling `json:"task_scheduling,omitempty"`
+
 	// TenantId Opaque, case-sensitive identifier. Clients must not infer type or time from it.
 	TenantId       Id                                   `json:"tenant_id"`
 	TerminalReason *AgentExecutionContextTerminalReason `json:"terminal_reason,omitempty"`
@@ -4687,6 +4690,20 @@ type TaskRunSpecV1 struct {
 	// ResultAgentActorId The Actor of the Agent whose AlterEgo runs the Task.
 	ResultAgentActorId Id  `json:"result_agent_actor_id"`
 	SchemaVersion      int `json:"schema_version"`
+}
+
+// TaskScheduling Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes.
+type TaskScheduling struct {
+	BasePriority      float64    `json:"base_priority"`
+	Deadline          *time.Time `json:"deadline,omitempty"`
+	DependencyImpact  *float64   `json:"dependency_impact,omitempty"`
+	EventImpact       *float64   `json:"event_impact,omitempty"`
+	Importance        *float64   `json:"importance,omitempty"`
+	OverrideExpiresAt *time.Time `json:"override_expires_at,omitempty"`
+	OverridePriority  *float64   `json:"override_priority,omitempty"`
+	Reason            string     `json:"reason"`
+	UpdatedAt         *time.Time `json:"updated_at,omitempty"`
+	Urgency           *float64   `json:"urgency,omitempty"`
 }
 
 // TaskWorkerClaimRequest defines model for TaskWorkerClaimRequest.

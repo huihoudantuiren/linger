@@ -135,6 +135,9 @@ export async function loadAgentCommandSchema(
     case "stop_task":
       return (await import("./domains/collaboration/tools/tasks.js"))
         .stopTaskSchema;
+    case "schedule_task":
+      return (await import("./domains/collaboration/tools/tasks.js"))
+        .scheduleTaskSchema;
     default:
       return undefined;
   }

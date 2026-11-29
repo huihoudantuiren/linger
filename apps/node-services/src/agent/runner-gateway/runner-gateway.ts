@@ -205,7 +205,10 @@ export class RunnerGateway
       (endpoint, priority, count) => {
         if (
           this.#modelInvocation.yieldCall(endpoint, priority, count) < count &&
-          priority <= INTERACTIVE_PRIORITY
+          (priority <= INTERACTIVE_PRIORITY ||
+            (options.dynamicScheduling !== undefined &&
+              priority >= 12 &&
+              priority <= 13))
         )
           this.#operations.yieldFor(endpoint, priority);
       },
@@ -224,6 +227,20 @@ export class RunnerGateway
           )
         );
       },
+      options.dynamicScheduling
+        ? {
+            taskPreemption: true,
+            resourceCap: (endpoint) =>
+              options.dynamicScheduling!.resourceCap?.(
+                this.#operations
+                  .activeOperations(endpoint.computerId)
+                  .filter(
+                    (operation) =>
+                      operation.start.runtime_type === endpoint.runtimeType,
+                  ).length,
+              ) ?? options.dynamicScheduling!.maxConcurrency,
+          }
+        : undefined,
     );
     this.#computerTools = new RunnerComputerTools(context, owners);
     this.#localModels = new RunnerLocalModels(context, owners);

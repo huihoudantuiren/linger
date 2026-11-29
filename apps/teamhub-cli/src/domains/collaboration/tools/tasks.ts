@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { teamHubIdSchema } from "../message-segments.js";
+import { codePointString } from "./creation-schemas.js";
 
 const MAX_TASK_MESSAGE_CODE_POINTS = 20_000;
 
@@ -18,6 +19,29 @@ const reason = () =>
   z
     .string()
     .describe("Why the Task failed (an error code) or was canceled (stopped).");
+const schedulingScore = (description: string) =>
+  z.number().min(0).max(100).describe(description);
+const taskSchedulingSchema = z
+  .object({
+    base_priority: schedulingScore("Base scheduling priority."),
+    importance: schedulingScore("Task importance.").optional(),
+    urgency: schedulingScore("Task urgency.").optional(),
+    event_impact: schedulingScore("Impact of the scheduling event.").optional(),
+    dependency_impact: schedulingScore("Impact on dependent work.").optional(),
+    deadline: timestamp("Requested completion deadline").optional(),
+    override_priority: schedulingScore(
+      "Explicit manual priority override.",
+    ).optional(),
+    override_expires_at: timestamp(
+      "When the manual override expires",
+    ).optional(),
+    reason: z.string().describe("Reason for the scheduling policy."),
+    updated_at: timestamp("When the scheduling policy was saved").optional(),
+  })
+  .strict()
+  .describe(
+    "Persisted scheduling intent; this is not a Runtime execution event.",
+  );
 
 const taskSummarySchema = z
   .object({
@@ -35,6 +59,13 @@ const taskDetailSchema = z
   .object({
     task_id: taskId(),
     name: taskName(),
+    version: z
+      .number()
+      .int()
+      .min(1)
+      .optional()
+      .describe("Current Task version; pass this value to task schedule."),
+    scheduling: taskSchedulingSchema.optional(),
     status: taskStatus(),
     reason: reason().optional(),
     origin_room_id: teamHubIdSchema.describe("The Room that delegated it."),
@@ -172,4 +203,67 @@ export const stopTaskSchema = {
     })
     .strict()
     .describe("Task stop receipt."),
+};
+
+export const scheduleTaskSchema = {
+  input: z
+    .object({
+      task_id: taskId(),
+      expected_version: z
+        .number()
+        .int()
+        .min(1)
+        .describe(
+          "Version captured by task check before this scheduling instruction.",
+        ),
+      priority: schedulingScore(
+        "Base priority requested by the current Human instruction; active manual overrides must be changed by the Human.",
+      ),
+      reason: codePointString({ max: 1000, nonBlank: true }).describe(
+        "Why the Human requested this change.",
+      ),
+      deadline: z.iso
+        .datetime({ offset: true })
+        .optional()
+        .describe(
+          "New deadline with an explicit RFC 3339 timezone; omit to preserve it.",
+        ),
+      clear_deadline: z
+        .boolean()
+        .optional()
+        .describe(
+          "Explicitly remove the deadline; cannot be combined with deadline.",
+        ),
+    })
+    .strict()
+    .refine((value) => !(value.deadline && value.clear_deadline), {
+      path: ["deadline"],
+      message: "Give either deadline or clear_deadline.",
+    })
+    .describe(
+      "Adjust an existing delegated Task only for an explicit Human scheduling instruction; TeamHub enforces authorization.",
+    ),
+  output: z
+    .object({
+      accepted: z
+        .literal(true)
+        .describe("TeamHub committed the scheduling change."),
+      task_id: taskId(),
+      version: z
+        .number()
+        .int()
+        .min(1)
+        .describe("Task version after the scheduling change."),
+      priority: schedulingScore("Committed automatic base priority."),
+      duplicate_request: z
+        .boolean()
+        .describe("True when TeamHub recovered a prior committed call."),
+      source_message_id: teamHubIdSchema.describe(
+        "Human source message verified by TeamHub.",
+      ),
+    })
+    .strict()
+    .describe(
+      "Scheduling write receipt; does not assert Runtime preemption or completion.",
+    ),
 };

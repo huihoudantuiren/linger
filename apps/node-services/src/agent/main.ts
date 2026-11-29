@@ -1,3 +1,4 @@
+import { ResourceMonitor } from "./dynamic-scheduling/resources.js";
 import { join } from "node:path";
 
 import type { Flashback } from "../flashback.js";
@@ -108,10 +109,68 @@ export async function startAgentService(
           })
         : undefined;
     const localContextRuntime = config.runnerGateway?.localContextRuntime;
+    const schedulingLogger = createAgentLogger({
+      component: "task-scheduling",
+    });
+    const taskResources = new ResourceMonitor(
+      config.dynamicSchedulingMetricsUrl,
+      config.dynamicSchedulingMaxConcurrency,
+      undefined,
+      undefined,
+      (sample) => {
+        schedulingLogger.log("info", "task_scheduling.resources_sampled", {
+          status: sample.snapshot.status,
+          sampled_at_ms: sample.snapshot.sampledAtMs,
+          http_status: sample.httpStatus,
+          failure_category: sample.failure,
+          fallback_cap: sample.fallbackCap,
+        });
+      },
+    );
     const runnerGateway =
       runnerGatewayConfiguration && localComputerRegistry
         ? new RunnerGateway({
             openConnectionsLater: true,
+            ...(config.dynamicSchedulingEnabled
+              ? {
+                  dynamicScheduling: {
+                    maxConcurrency: config.dynamicSchedulingMaxConcurrency,
+                    policy: config.dynamicSchedulingPolicy,
+                    resourceCap: (active: number) => taskResources.cap(active),
+                    read: async (contextKey: string, signal: AbortSignal) => {
+                      void taskResources.refresh();
+                      const metadata = (
+                        await runtimeStateClient.getContext(contextKey, signal)
+                      ).task_scheduling;
+                      return metadata
+                        ? {
+                            basePriority: metadata.base_priority,
+                            importance: metadata.importance,
+                            urgency: metadata.urgency,
+                            eventImpact: metadata.event_impact,
+                            dependencyImpact: metadata.dependency_impact,
+                            deadlineMs: metadata.deadline
+                              ? Date.parse(metadata.deadline)
+                              : null,
+                            override:
+                              metadata.override_priority === undefined
+                                ? null
+                                : {
+                                    value: metadata.override_priority,
+                                    ...(metadata.override_expires_at
+                                      ? {
+                                          expiresAtMs: Date.parse(
+                                            metadata.override_expires_at,
+                                          ),
+                                        }
+                                      : {}),
+                                  },
+                          }
+                        : undefined;
+                    },
+                  },
+                }
+              : {}),
             ...(localContextRuntime
               ? {
                   contextContent: {

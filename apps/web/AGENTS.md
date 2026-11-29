@@ -420,3 +420,10 @@ build:assets` to check the initial JS budget.
     and a test of translated text reads the expected string from the catalog
     instead of writing Chinese, which the repository gate allows only under
     `src/i18n/locales/`.
+
+## Task scheduling
+
+The existing Work Item detail drawer owns `TaskSchedulingForm`. It changes a
+Task's complete scheduling policy through the generated Work Item PATCH and
+shows committed policy audit entries. It does not claim a policy save means
+a Runtime has paused or resumed; execution status remains TeamHub's projection.

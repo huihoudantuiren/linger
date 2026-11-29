@@ -467,3 +467,24 @@ Go service owning Human HTTP/SSE, Agent callbacks, and active product state.
   subject throughout polling.
 - Do not add write-only audit, event, or provenance tables. A new audit table
   needs a named product or compliance reader in the same pull request.
+
+## Dynamic Task scheduling
+
+`internal/taskscheduling` validates persisted scheduling intent for existing
+Tasks. Human Work Item PATCH accepts a complete `scheduling` replacement under
+its existing version/idempotency/authorization transaction. The policy and
+old/new audit live in `task_scheduling` and `task_scheduling_events`; they do not
+own execution status. Work Item reads include the latest 20 changes. Runtime
+Context reads expose `task_scheduling` for alter_ego Tasks, using native enum
+priority defaults when no policy exists. Agent Service decides whether its
+feature switch applies those values to native model admission.
+
+The origin Room's Meta can use `schedule_task` for the latest direct Human
+message in its validated running Local Run. `task check` exposes the metadata
+version and policy. The Agent command compares that version, records the actual
+Agent actor in the existing scheduling audit, and stores verified Human source
+provenance in its operation receipt. It replaces automatic priority components
+while preserving deadlines unless requested and rejecting an active explicit
+Human override. Task Contexts, other Rooms, callbacks, and stale Human inputs
+cannot authorize this command. Natural-language intent is interpreted by the
+existing Meta Runtime; the provenance check does not itself classify intent.

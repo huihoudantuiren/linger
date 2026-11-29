@@ -1054,6 +1054,13 @@ components:
         - pending_approvals
         - queued_message_count
       properties:
+        version:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Metadata version for a scheduling compare-and-swap.
+        scheduling:
+          $ref: "./work-items.yaml#/components/schemas/TaskScheduling"
         task_id:
           $ref: "#/components/schemas/AgentTaskId"
         name:
@@ -1606,3 +1613,61 @@ components:
           const: true
         routine_id:
           $ref: "./common.yaml#/components/schemas/Id"
+
+    AgentScheduleTaskRequest:
+      type: object
+      additionalProperties: false
+      required: [invocation_id, task_id, expected_version, priority, reason]
+      properties:
+        invocation_id:
+          $ref: "#/components/schemas/AgentInvocationId"
+        task_id:
+          $ref: "#/components/schemas/AgentTaskId"
+        expected_version:
+          type: integer
+          format: int64
+          minimum: 1
+        priority:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        deadline:
+          type: string
+          format: date-time
+        clear_deadline:
+          type: boolean
+          description: Clear the deadline; mutually exclusive with deadline.
+    AgentScheduleTaskResponse:
+      type: object
+      additionalProperties: false
+      required:
+        [
+          accepted,
+          task_id,
+          version,
+          priority,
+          duplicate_request,
+          source_message_id,
+        ]
+      properties:
+        accepted:
+          type: boolean
+          enum: [true]
+        task_id:
+          $ref: "#/components/schemas/AgentTaskId"
+        version:
+          type: integer
+          format: int64
+        priority:
+          type: number
+          format: double
+        duplicate_request:
+          type: boolean
+        source_message_id:
+          type: string
+          description: Human input verified against the calling Meta Run.

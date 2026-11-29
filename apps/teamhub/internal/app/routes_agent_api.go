@@ -60,6 +60,7 @@ func (a *App) agentAPIRoutes() []contractRoute {
 		route(http.MethodGet, "/api/agent/v1/skills/packages/:manifestId", nil, a.getAgentSkillPackage),
 		route(http.MethodPost, "/api/agent/v1/tasks", nil, a.createAgentTask),
 		route(http.MethodPost, "/api/agent/v1/tasks/check", nil, a.checkAgentTask),
+		route(http.MethodPost, "/api/agent/v1/tasks/schedule", nil, a.scheduleAgentTask),
 		route(http.MethodPost, "/api/agent/v1/tasks/send", nil, a.sendAgentTask),
 		route(http.MethodPost, "/api/agent/v1/tasks/stop", nil, a.stopAgentTask),
 		route(http.MethodPost, "/api/agent/v1/team-md", nil, a.createAgentTeamMd),

@@ -1,3 +1,8 @@
+import {
+  watchTaskPriority,
+  type PriorityWatch,
+} from "../dynamic-scheduling/watch.js";
+import { selectPreemptionCandidate } from "../dynamic-scheduling/policy.js";
 import type { ModelLease } from "../../model-tasks.js";
 import type {
   DaemonToAgentEnvelope,
@@ -89,6 +94,13 @@ const invalidEvent = (
  * process does not hold is acknowledged and dropped.
  */
 export class RunnerOperations {
+  readonly #priorityWatches = new Map<string, PriorityWatch>();
+  readonly #waitingAge = new WeakMap<RunPriority, { accumulatedMs: number }>();
+  readonly #operationPriorities = new Map<string, RunPriority>();
+  readonly #preemptionHistory = new WeakMap<
+    RunPriority,
+    { count: number; lastMs: number }
+  >();
   readonly #operations = new Map<string, RunnerOperationState>();
 
   // Retired Operations whose inputs still await a closed receipt from the
@@ -186,7 +198,44 @@ export class RunnerOperations {
     const permit =
       target.capacityPermit ??
       (await this.acquireOperationCapacity(target, waitSignal));
+    let watch: PriorityWatch | undefined;
+    let handedOff = false;
     try {
+      if (this.context.options.dynamicScheduling && target.runKind === "task") {
+        let waiting = this.#waitingAge.get(priority);
+        if (!waiting) {
+          waiting = { accumulatedMs: 0 };
+          this.#waitingAge.set(priority, waiting);
+        }
+        watch = watchTaskPriority({
+          waiting,
+          refreshed: () =>
+            this.owners.queue().refreshEndpoint({
+              computerId: target.runnerId,
+              runtimeType: target.request.runtime.type,
+            }),
+          scheduling: this.context.options.dynamicScheduling,
+          contextKey: target.executionContextKey,
+          priority,
+          signal: waitSignal,
+          changed: (previous, next) => {
+            logAgentEvent("info", "task_scheduling.priority_changed", {
+              context_key: target.executionContextKey,
+              previous,
+              next,
+            });
+            this.owners.queue().refreshEndpoint({
+              computerId: target.runnerId,
+              runtimeType: target.request.runtime.type,
+            });
+          },
+          failed: () =>
+            logAgentEvent("warn", "task_scheduling.refresh_failed", {
+              context_key: target.executionContextKey,
+            }),
+        });
+        await watch.ready;
+      }
       // Holding this Context excludes a second Operation in the same session.
       const lease = await this.owners.queue().acquire(
         {
@@ -218,16 +267,30 @@ export class RunnerOperations {
             "Operation capacity reservation is no longer valid",
           );
         }
-        return await this.#startReservedOperation(
+        const operation = await this.#startReservedOperation(
           { ...target, priority },
           permit.id,
           lease,
         );
+        if (watch) {
+          watch.setRunning(true);
+          this.#priorityWatches.set(operation.operationId, watch);
+          this.#operationPriorities.set(operation.operationId, priority);
+          handedOff = true;
+          const settled = () => {
+            watch?.stop();
+            this.#priorityWatches.delete(operation.operationId);
+            this.#operationPriorities.delete(operation.operationId);
+          };
+          void operation.result.then(settled, settled);
+        }
+        return operation;
       } catch (error) {
         lease.release({ outcome: "not_sent" });
         throw error;
       }
     } finally {
+      if (!handedOff) watch?.stop();
       permit.release();
     }
   }
@@ -265,12 +328,63 @@ export class RunnerOperations {
 
   /** Interactive work waiting on the endpoint swaps out a lower Run there. */
   yieldFor(endpoint: ModelEndpoint, priority: number): void {
-    yieldLowerRun(
-      this.activeOperations(endpoint.computerId).filter(
-        (operation) => operation.start.runtime_type === endpoint.runtimeType,
-      ),
-      priority,
+    const operations = this.activeOperations(endpoint.computerId).filter(
+      (operation) => operation.start.runtime_type === endpoint.runtimeType,
     );
+    if (!this.context.options.dynamicScheduling || priority < 12) {
+      yieldLowerRun(operations, priority);
+      return;
+    }
+    if (priority > 13 || operations.some((operation) => operation.yielding))
+      return;
+    const now = Date.now();
+    const decision = selectPreemptionCandidate(
+      (13 - priority) * 100,
+      operations
+        .filter((operation) =>
+          this.#operationPriorities.has(operation.start.operation_id),
+        )
+        .map((operation) => {
+          const livePriority = this.#operationPriorities.get(
+            operation.start.operation_id,
+          )!;
+          const history = this.#preemptionHistory.get(livePriority);
+          return {
+            id: operation.start.operation_id,
+            priority: (13 - operation.priority) * 100,
+            safeToPause:
+              operation.yieldBlocker === undefined &&
+              operation.taskSchedulingSafe,
+            startedAtMs: operation.startedAtMs,
+            ...(operation.resumeContextTokens === undefined
+              ? {}
+              : { resumeTokens: operation.resumeContextTokens }),
+            preemptionCount: history?.count ?? 0,
+            ...(history ? { lastPreemptedAtMs: history.lastMs } : {}),
+          };
+        }),
+      now,
+      this.context.options.dynamicScheduling.policy?.preemption,
+    );
+    if (!decision) return;
+    const candidate = operations.find(
+      (operation) => operation.start.operation_id === decision.candidateId,
+    )!;
+    if (candidate.requestYield()) {
+      const livePriority = this.#operationPriorities.get(decision.candidateId)!;
+      const history = this.#preemptionHistory.get(livePriority);
+      this.#preemptionHistory.set(livePriority, {
+        count: (history?.count ?? 0) + 1,
+        lastMs: now,
+      });
+      logAgentEvent("info", "task_scheduling.preempt_requested", {
+        operation_id: decision.candidateId,
+        gain: decision.gain,
+        cost: decision.cost,
+        reason:
+          "Higher-priority task waiting for capacity; conservative unknown resume cost",
+      });
+    }
   }
 
   /** Pins the reviewed Operation's place until its approval has settled. */
@@ -599,6 +713,9 @@ export class RunnerOperations {
 
   #releaseLease(operation: RunnerOperationState, outcome: string): void {
     const operationId = operation.start.operation_id;
+    this.#priorityWatches.get(operationId)?.stop();
+    this.#priorityWatches.delete(operationId);
+    this.#operationPriorities.delete(operationId);
     const usage = operation.usage;
     const failureCode = operation.failureCode;
     if (failureCode && OVERLOAD_FAILURES.has(failureCode))
@@ -672,7 +789,9 @@ export class RunnerOperations {
         );
       return;
     }
-    const wasYieldable = operation.yieldBlocker === undefined;
+    const wasYieldable =
+      operation.yieldBlocker === undefined &&
+      (!this.context.options.dynamicScheduling || operation.taskSchedulingSafe);
     const previousPhase = operation.phase;
     const acknowledgement = await operation.receive(envelope);
     if (!operation.terminal && operation.phase !== previousPhase) {

@@ -180,6 +180,15 @@ async function respond(request: Request): Promise<Response> {
       status: "canceled",
       duplicate_request: false,
     });
+  if (endpoint.endsWith("/tasks/schedule"))
+    return Response.json({
+      accepted: true,
+      task_id: "task_one",
+      version: 5,
+      priority: 95,
+      duplicate_request: false,
+      source_message_id: "message_human",
+    });
   if (endpoint.endsWith("/messages/search"))
     return Response.json({ messages: [historyMessage], has_more: false });
   if (endpoint.endsWith("/api/agent/v1/tasks"))

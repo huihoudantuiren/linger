@@ -175,6 +175,30 @@ describe("execution Context instructions", () => {
     );
   });
 
+  it.each([fullDeployment, compactDeployment])(
+    "keeps existing Task scheduling commands and authority in every Meta recipe",
+    (deployment) => {
+      for (const [, scene] of scenes.filter(
+        ([, candidate]) => candidate.contextKind === "meta",
+      )) {
+        const instructions = renderComposed(scene, deployment)!;
+        expect(instructions).toContain("current Human message");
+        expect(instructions).toContain("fresh for every new change request");
+        expect(instructions).toContain("Task callbacks");
+        expect(instructions).toContain("teamhub task check");
+        expect(instructions).toContain(
+          'teamhub task schedule --task-id <id> --expected-version <version> --priority <0-100> --reason "<the Human request>"',
+        );
+        expect(instructions).toContain("urgent 95");
+        expect(instructions).toContain("--deadline");
+        expect(instructions).toContain("--clear-deadline");
+        expect(instructions).toContain("protected");
+        expect(instructions).toContain("Task form");
+        expect(instructions).toContain("version conflict");
+      }
+    },
+  );
+
   // Without a permission judge only the tool approval protocol is left out.
   it.each(scenes)(
     "leaves the tool approval protocol out of %s without a judge",

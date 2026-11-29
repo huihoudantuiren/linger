@@ -430,6 +430,47 @@ paths:
           $ref: "../components/agent-api-errors.yaml#/components/responses/ServiceUnavailable"
         default:
           $ref: "../components/agent-api-errors.yaml#/components/responses/InternalError"
+  /api/agent/v1/tasks/schedule:
+    post:
+      tags: [Agent Business API]
+      operationId: scheduleAgentTask
+      summary: Adjust an existing delegated Task scheduling policy
+      description: >-
+        A Room Meta may adjust only a Task that this Room delegated. The authenticated running
+        Meta Run must contain the latest direct Human message from this Room; TeamHub derives
+        that provenance rather than trusting a caller-supplied message ID. The metadata version
+        must match. Active explicit Human priority overrides are preserved by rejecting inferred
+        adjustments. This changes neither Task execution status nor its Runtime session.
+      security:
+        - agentBearer: []
+      x-deadline-ms: 5000
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "../components/agent-collaboration.yaml#/components/schemas/AgentScheduleTaskRequest"
+      responses:
+        "200":
+          description: The committed policy and verified Human source.
+          content:
+            application/json:
+              schema:
+                $ref: "../components/agent-collaboration.yaml#/components/schemas/AgentScheduleTaskResponse"
+        "400":
+          $ref: "../components/agent-api-errors.yaml#/components/responses/BadRequest"
+        "401":
+          $ref: "../components/agent-api-errors.yaml#/components/responses/Unauthenticated"
+        "403":
+          $ref: "../components/agent-api-errors.yaml#/components/responses/Forbidden"
+        "404":
+          $ref: "../components/agent-api-errors.yaml#/components/responses/NotFound"
+        "409":
+          $ref: "../components/agent-api-errors.yaml#/components/responses/Conflict"
+        "503":
+          $ref: "../components/agent-api-errors.yaml#/components/responses/ServiceUnavailable"
+        default:
+          $ref: "../components/agent-api-errors.yaml#/components/responses/InternalError"
   /api/agent/v1/tasks/send:
     post:
       tags: [Agent Business API]

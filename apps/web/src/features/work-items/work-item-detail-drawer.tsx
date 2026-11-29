@@ -34,6 +34,7 @@ import {
   tenantWorkItemCommentsQueryOptions,
   type TeamHubWorkItemComment,
 } from "./work-item-queries";
+import { TaskSchedulingForm } from "./task-scheduling-form";
 import { workItemsMessages as m } from "./work-items.messages";
 
 export interface WorkItemDetailDrawerProps {
@@ -227,6 +228,14 @@ export function WorkItemDetailDrawer({
             </time>
           </dd>
         </dl>
+
+        {item.kind === "task" ? (
+          <TaskSchedulingForm
+            key={`${item.id}:${item.version}`}
+            item={item}
+            tenantId={tenantId}
+          />
+        ) : null}
 
         <WorkItemCommentsList tenantId={tenantId} workItemId={item.id} />
       </div>

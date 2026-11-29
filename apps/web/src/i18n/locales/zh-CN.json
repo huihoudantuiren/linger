@@ -3913,5 +3913,17 @@
     "quickSetupUseModel": "使用模型",
     "quickSetupEnabling": "正在启用…",
     "quickSetupNoOnlineComputer": "未找到支持本地语音的在线电脑，你仍可使用云端转写。"
+  },
+  "taskScheduling": {
+    "title": "任务调度",
+    "score": "优先级（0–100）",
+    "deadline": "截止时间（本地时间）",
+    "reason": "调整原因",
+    "manual": "保持此优先级，直到我再次修改",
+    "save": "保存调度设置",
+    "saved": "调度设置已保存",
+    "policy": "自动调度使用此分数作为基础优先级。手动优先级会保持不变，直到你再次修改。",
+    "noDeadline": "无截止时间",
+    "history": "调度历史"
   }
 }

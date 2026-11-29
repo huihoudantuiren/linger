@@ -751,6 +751,14 @@ func agentExecutionContextToContract(value agentruntimestate.Context) (teamhubin
 		roomKind := teamhubinternal.AgentExecutionContextRoomKind(value.RoomKind)
 		result.RoomKind = &roomKind
 	}
+	if schedule := value.TaskScheduling; schedule != nil {
+		result.TaskScheduling = &teamhubinternal.TaskScheduling{
+			BasePriority: schedule.BasePriority, Importance: schedule.Importance, Urgency: schedule.Urgency,
+			EventImpact: schedule.EventImpact, DependencyImpact: schedule.DependencyImpact, Deadline: schedule.Deadline,
+			OverridePriority: schedule.OverridePriority, OverrideExpiresAt: schedule.OverrideExpiresAt,
+			Reason: schedule.Reason, UpdatedAt: schedule.UpdatedAt,
+		}
+	}
 	if scope := value.SharedTaskScope; scope != nil {
 		result.SharedTaskScope = &teamhubinternal.AgentRuntimeSharedTaskScope{
 			Version: teamhubinternal.AgentRuntimeSharedTaskScopeVersion(scope.Version), TenantId: scope.TenantID,

@@ -1,3 +1,7 @@
+import {
+  parseSchedulingPolicy,
+  type SchedulingPolicyConfiguration,
+} from "./dynamic-scheduling/configuration.js";
 import path from "node:path";
 
 import { serviceCredential } from "@linger/service-kit/node";
@@ -13,6 +17,10 @@ import {
 
 /** Everything the Agent Service reads from the environment, read once at start. */
 export interface AgentServiceConfig {
+  readonly dynamicSchedulingEnabled: boolean;
+  readonly dynamicSchedulingPolicy: SchedulingPolicyConfiguration;
+  readonly dynamicSchedulingMetricsUrl?: string;
+  readonly dynamicSchedulingMaxConcurrency: number;
   readonly home: string;
   readonly contextHostRoot: string;
   readonly computerReleaseRoot: string;
@@ -48,7 +56,26 @@ export function readAgentServiceConfig(
       : configuredLogDirectory.trim() || undefined;
   const webPublicOrigin = environment.WEB_PUBLIC_ORIGIN?.trim() || undefined;
   const gateway = parseRunnerGatewayConfiguration(environment);
+  const dynamicSchedulingMaxConcurrency = Number(
+    environment.AGENT_DYNAMIC_SCHEDULING_MAX_CONCURRENCY ?? "1",
+  );
+  if (
+    !Number.isSafeInteger(dynamicSchedulingMaxConcurrency) ||
+    dynamicSchedulingMaxConcurrency < 1 ||
+    dynamicSchedulingMaxConcurrency > 8
+  )
+    throw new TypeError(
+      "AGENT_DYNAMIC_SCHEDULING_MAX_CONCURRENCY must be an integer between 1 and 8",
+    );
   return {
+    dynamicSchedulingPolicy: parseSchedulingPolicy(
+      environment.AGENT_DYNAMIC_SCHEDULING_POLICY,
+    ),
+    dynamicSchedulingMetricsUrl:
+      environment.AGENT_DYNAMIC_SCHEDULING_METRICS_URL?.trim() || undefined,
+    dynamicSchedulingEnabled:
+      environment.AGENT_DYNAMIC_SCHEDULING_ENABLED === "true",
+    dynamicSchedulingMaxConcurrency,
     home,
     contextHostRoot: contextHostRoot(environment),
     computerReleaseRoot: computerReleaseRoot(environment),

@@ -1080,6 +1080,59 @@ const taskStop = definition(
     unavailableInTask: reportInFinalReply,
   },
 );
+const taskSchedule = definition(
+  ["task", "schedule"],
+  "schedule_task",
+  "Adjust an existing Task's priority for an explicit Human scheduling instruction; TeamHub verifies the current Run and source message.",
+  {
+    "--task-id": flag("Existing Task to adjust; never creates a Task."),
+    "--expected-version": flag(
+      "Version returned by task check before this change.",
+    ),
+    "--priority": flag(
+      "Automatic base priority, a number from 0 to 100; active manual overrides are preserved.",
+    ),
+    "--reason": flag(
+      "Reason for the Human's scheduling instruction, 1-1000 characters.",
+    ),
+    "--deadline": flag(
+      "New deadline in RFC 3339 with timezone; omit to preserve it.",
+    ),
+    "--clear-deadline": {
+      description: "Remove the deadline; excludes --deadline.",
+      boolean: true,
+    },
+  },
+  async (args) => {
+    assertPositionals(args, 0);
+    const deadline = option(args, "--deadline");
+    const clear = option(args, "--clear-deadline") !== undefined;
+    if (deadline !== undefined && clear)
+      throw conflictingFlags(["--deadline", "--clear-deadline"]);
+    const rawPriority = requiredOption(args, "--priority");
+    if (!/^-?\d+(?:\.\d+)?$/u.test(rawPriority))
+      throw invalidFlag(
+        "--priority",
+        "invalid_format",
+        "must be a decimal number from 0 to 100.",
+      );
+    return {
+      input: await validate("schedule_task", {
+        task_id: requiredOption(args, "--task-id"),
+        expected_version: integer(
+          requiredOption(args, "--expected-version"),
+          "--expected-version",
+          1,
+        ),
+        priority: Number(rawPriority),
+        reason: requiredOption(args, "--reason"),
+        ...optional("deadline", deadline),
+        ...(clear ? { clear_deadline: true } : {}),
+      }),
+    };
+  },
+  { defaultTarget: "room", unavailableInTask: reportInFinalReply },
+);
 
 async function schedule(
   args: CommandArguments,
@@ -1501,5 +1554,6 @@ export const businessCommandDefinitions: readonly CommandDefinition[] = [
   taskCheck,
   taskSend,
   taskStop,
+  taskSchedule,
   ...routines,
 ];

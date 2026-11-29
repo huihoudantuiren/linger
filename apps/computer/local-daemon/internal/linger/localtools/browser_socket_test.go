@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"net"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -24,6 +25,7 @@ func TestBrowserSocketDirectoryFitsUnixLimitAndFollowsOperation(t *testing.T) {
 	if err := os.MkdirAll(longTemp, 0700); err != nil {
 		t.Fatal(err)
 	}
+	t.Setenv("TMPDIR", longTemp)
 	executable, err := os.Executable()
 	if err != nil {
 		t.Fatal(err)
@@ -46,6 +48,9 @@ func TestBrowserSocketDirectoryFitsUnixLimitAndFollowsOperation(t *testing.T) {
 		m.operations[op] = true
 		t.Cleanup(func() { _ = op.close() })
 		directory := op.playwrightSocketsDir
+		if filepath.Dir(directory) != "/tmp" {
+			t.Fatalf("long temporary root did not fall back: %s", directory)
+		}
 		paths = append(paths, directory)
 		if err := privatefs.CheckPath(directory, "directory", true); err != nil {
 			t.Fatal(err)
@@ -73,6 +78,98 @@ func TestBrowserSocketDirectoryFitsUnixLimitAndFollowsOperation(t *testing.T) {
 	}
 	if _, err := os.Stat(longTemp); err != nil {
 		t.Fatalf("operation removed the caller's TMPDIR: %v", err)
+	}
+	entries, err := os.ReadDir(longTemp)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		if strings.HasPrefix(entry.Name(), "linger-pw-") {
+			t.Fatalf("fallback retained an unused socket directory: %s", entry.Name())
+		}
+	}
+}
+
+func TestBrowserSocketDirectoryHonorsShortPrivateTemp(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("Unix socket paths")
+	}
+	root, err := os.MkdirTemp("/tmp", "lp-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.RemoveAll(root) })
+	for _, relative := range []bool{false, true} {
+		t.Run(map[bool]string{false: "absolute", true: "relative"}[relative], func(t *testing.T) {
+			t.Chdir(root)
+			base := root
+			if relative {
+				base = "."
+			}
+			t.Setenv("TMPDIR", base)
+			seen := map[string]bool{}
+			for range 2 {
+				directory, err := playwrightSocketsDir()
+				if err != nil {
+					t.Fatal(err)
+				}
+				defer os.RemoveAll(directory)
+				if filepath.Dir(directory) != root || seen[directory] {
+					t.Fatalf("temporary root or unique ownership lost: %s", directory)
+				}
+				seen[directory] = true
+				if err := privatefs.CheckPath(directory, "directory", true); err != nil {
+					t.Fatal(err)
+				}
+				// Playwright's longest domain and hashed-name fallback must fit
+				// its portable 103-byte limit and bind a real OS socket.
+				socket := filepath.Join(directory, "dashboard", "0123456789abcdef.sock")
+				if len(socket) > 103 {
+					t.Fatalf("socket exceeds Playwright's byte limit: %d", len(socket))
+				}
+				if err := os.Mkdir(filepath.Dir(socket), 0700); err != nil {
+					t.Fatal(err)
+				}
+				listener, err := net.Listen("unix", socket)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err := listener.Close(); err != nil {
+					t.Fatal(err)
+				}
+			}
+		})
+	}
+}
+
+func TestBrowserSocketDirectoryMeasuresUTF8BytesAndPreservesInvalidRoot(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("Unix socket paths")
+	}
+	root, err := os.MkdirTemp("/tmp", "lp-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.RemoveAll(root) })
+	base := filepath.Join(root, strings.Repeat("é", 21))
+	if err := os.Mkdir(base, 0700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("TMPDIR", base)
+	directory, err := playwrightSocketsDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.RemoveAll(directory)
+	if filepath.Dir(directory) != "/tmp" {
+		t.Fatalf("byte-long root did not fall back: %s", directory)
+	}
+	if entries, err := os.ReadDir(base); err != nil || len(entries) != 0 {
+		t.Fatalf("fallback changed the caller's root or leaked a child: %v, %v", entries, err)
+	}
+	t.Setenv("TMPDIR", filepath.Join(root, "missing"))
+	if directory, err := playwrightSocketsDir(); !errors.Is(err, os.ErrNotExist) || directory != "" {
+		t.Fatalf("invalid explicit root silently fell back: %q, %v", directory, err)
 	}
 }
 

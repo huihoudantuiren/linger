@@ -204,6 +204,16 @@ export const commandExamples: Record<string, string[]> = {
     "--steer",
   ],
   stop_task: ["--task-id", "task_one"],
+  schedule_task: [
+    "--task-id",
+    "task_one",
+    "--expected-version",
+    "4",
+    "--priority",
+    "95",
+    "--reason",
+    "The Human moved submission earlier",
+  ],
   create_routine: [
     "--name",
     "Review",

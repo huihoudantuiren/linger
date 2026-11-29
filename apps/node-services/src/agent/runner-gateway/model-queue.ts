@@ -26,12 +26,28 @@ export interface ModelEndpoint {
 }
 
 export interface ModelWork {
-  /** Lowest first; see model-tasks. A raised Run priority re-ranks the wait. */
+  /** Lowest first; see model-tasks. A changed Run priority re-ranks the wait. */
   readonly priority: number | RunPriority;
   /** A call kind, a Run kind or compaction. */
   readonly kind: string;
   /** Names the work in the log. */
   readonly key: string;
+}
+
+/** Opt-in policy inputs; omitting these preserves native scheduling. */
+export interface ModelQueuePolicy {
+  readonly taskPreemption?: boolean;
+  /** An externally measured ceiling. Missing or invalid telemetry falls back
+   * to one slot; this callback can only lower the native adaptive limit. */
+  readonly resourceCap?: (endpoint: ModelEndpoint) => number | undefined;
+}
+
+export interface ModelQueueSnapshot {
+  readonly active: number;
+  readonly suspended: number;
+  readonly waiting: number;
+  readonly adaptiveLimit: number;
+  readonly resourceLimit: number;
 }
 
 /** How long interactive work waits for a place before the log says who
@@ -157,7 +173,21 @@ export class ModelQueue {
     private readonly canYieldBackground: (
       endpoint: ModelEndpoint,
     ) => boolean = () => true,
+    private readonly policy: ModelQueuePolicy = {},
   ) {}
+
+  snapshot(endpoint: ModelEndpoint): ModelQueueSnapshot {
+    const key = endpointKey(endpoint);
+    const state = this.#endpoints.get(key);
+    const adaptiveLimit = this.#limit(key, endpoint).value;
+    return {
+      active: state?.active ?? 0,
+      suspended: state?.suspended ?? 0,
+      waiting: state?.waiting.length ?? 0,
+      adaptiveLimit,
+      resourceLimit: this.#resourceLimit(endpoint, adaptiveLimit),
+    };
+  }
 
   /** A model request on endpoint finished, whoever holds its place. */
   observe(endpoint: ModelEndpoint, signal: ModelSignal): void {
@@ -236,13 +266,13 @@ export class ModelQueue {
     signal: AbortSignal,
   ): Promise<ModelLease> {
     signal.throwIfAborted();
-    const queuedAt = Date.now();
+    const queuedAt = this.now();
     const state = this.#state(endpoint);
     const { priority } = work;
-    // A raise keeps the arrival order within the new priority.
+    // Re-ranking keeps the arrival order within the new priority.
     const unsubscribe =
       priority instanceof RunPriority
-        ? priority.onRaise(() => this.#drain(state))
+        ? priority.onChange(() => this.#drain(state))
         : undefined;
     const value = () =>
       priority instanceof RunPriority ? priority.value : priority;
@@ -256,7 +286,7 @@ export class ModelQueue {
           priority: value(),
           computer_id: endpoint.computerId,
           runtime_type: endpoint.runtimeType,
-          waited_ms: Date.now() - queuedAt,
+          waited_ms: this.now() - queuedAt,
           active: state.active,
           waiting: state.waiting.length,
           limit: this.#limits.get(state.key)?.value,
@@ -307,8 +337,14 @@ export class ModelQueue {
     const priority = next?.priority();
     if (!state || !next || priority === undefined) return;
     const confirmed = this.#limit(state.key, endpoint).value;
-    const cap = admissionLimit(confirmed, priority);
-    if (priority <= INTERACTIVE_PRIORITY) {
+    const cap = Math.min(
+      admissionLimit(confirmed, priority),
+      this.#resourceLimit(endpoint, confirmed),
+    );
+    if (
+      priority <= INTERACTIVE_PRIORITY ||
+      (this.policy.taskPreemption && next.kind === "task")
+    ) {
       if (state.active >= cap) {
         this.onInteractiveWait?.(endpoint, priority, state.active - cap + 1);
       }
@@ -383,7 +419,19 @@ export class ModelQueue {
 
   /** Admission already counted the unit as active. */
   #lease(state: EndpointState, work: ModelWork, queuedAt: number): ModelLease {
-    const startedAt = Date.now();
+    const startedAt = this.now();
+    logAgentEvent("info", "model_queue.acquired", {
+      kind: work.kind,
+      key: work.key.slice(0, 200),
+      computer_id: state.endpoint.computerId,
+      runtime_type: state.endpoint.runtimeType,
+      queued_ms: startedAt - queuedAt,
+      active: state.active,
+      priority:
+        work.priority instanceof RunPriority
+          ? work.priority.value
+          : work.priority,
+    });
     const nonBackground = !isBackgroundModelCall(work.kind);
     let result: ModelLeaseResult | undefined;
     let borrowers = 0;
@@ -404,7 +452,7 @@ export class ModelQueue {
         runtime_type: state.endpoint.runtimeType,
         outcome: result.outcome,
         queued_ms: startedAt - queuedAt,
-        run_ms: Date.now() - startedAt,
+        run_ms: this.now() - startedAt,
         limit: this.#limits.get(state.key)?.value,
         ...(result.usage === undefined ? {} : { usage: result.usage }),
       });
@@ -456,7 +504,8 @@ export class ModelQueue {
     const backgroundOnly =
       state.activeNonBackground === 0 &&
       !state.waiting.some((waiter) => !isBackgroundModelCall(waiter.kind)) &&
-      this.canYieldBackground(state.endpoint);
+      this.canYieldBackground(state.endpoint) &&
+      this.#resourceLimit(state.endpoint, limit.value + 1) > limit.value;
     if (!backgroundOnly && limit.probing !== undefined) {
       const aborted = limit.abortProbe();
       if (aborted !== undefined)
@@ -487,10 +536,11 @@ export class ModelQueue {
     const probing = limit.probing;
     while (state.waiting.length > 0) {
       const next = state.waiting[0]!;
-      const cap =
+      const nativeCap =
         probing !== undefined && isBackgroundModelCall(next.kind)
           ? probing
           : admissionLimit(confirmed, next.priority());
+      const cap = this.#resourceLimit(state.endpoint, nativeCap);
       if (state.active >= cap) break;
       state.active += 1;
       if (!isBackgroundModelCall(next.kind)) state.activeNonBackground += 1;
@@ -500,6 +550,21 @@ export class ModelQueue {
     }
     this.recheckInteractiveWait(state.endpoint);
     this.#prune(state);
+  }
+
+  #resourceLimit(endpoint: ModelEndpoint, nativeLimit: number): number {
+    if (!this.policy.resourceCap) return nativeLimit;
+    let cap: number | undefined;
+    try {
+      cap = this.policy.resourceCap(endpoint);
+    } catch {
+      // Telemetry cannot fail admission open or break the queue's release path.
+      cap = undefined;
+    }
+    return Math.min(
+      nativeLimit,
+      cap !== undefined && Number.isSafeInteger(cap) && cap >= 1 ? cap : 1,
+    );
   }
 
   #prune(state: EndpointState): void {

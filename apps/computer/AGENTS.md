@@ -135,6 +135,10 @@
   `not_configured`.
 - Do not commit runtime state, PID files, sockets, logs, credentials, or build
   output.
+- Playwright socket directories use the daemon's temporary root when the full
+  Unix socket path fits the pinned Playwright limit; long roots fall back to
+  `/tmp`. Each Operation owns a unique private directory until child cleanup is
+  confirmed. Windows keeps its native temporary-directory behavior.
 
 ## Release Versioning
 

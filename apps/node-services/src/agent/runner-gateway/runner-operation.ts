@@ -1,5 +1,6 @@
 import { runPriorities, RunPriority, type RunKind } from "../../model-tasks.js";
 import { EventEmitter, once } from "node:events";
+import { sha256Hex } from "@linger/service-kit/node";
 import { isDeepStrictEqual } from "node:util";
 
 import { logAgentEvent } from "../observability/agent-log.js";
@@ -292,6 +293,8 @@ export class RunnerOperationState {
   #yieldTimer: ReturnType<typeof setTimeout> | undefined;
   #stopTimer: ReturnType<typeof setTimeout> | undefined;
   #observedNativeWork = false;
+  readonly #activeToolCalls = new Set<string>();
+  #resumeContextTokens: number | undefined;
   readonly #interactions = new Set<string>();
   #prepareCommand?: OperationPrepare;
   #prepareResumeObserved = false;
@@ -665,6 +668,21 @@ export class RunnerOperationState {
     }
   }
 
+  /** Unknown tool side effects are not interrupted by task-to-task scheduling. */
+  get taskSchedulingSafe(): boolean {
+    return (
+      this.#activeToolCalls.size === 0 && this.#backgroundTools.length === 0
+    );
+  }
+
+  get resumeContextTokens(): number | undefined {
+    return this.#resumeContextTokens;
+  }
+
+  get startedAtMs(): number {
+    return Date.now() - (performance.now() - this.#createdAt);
+  }
+
   /** The Run's current queue priority; smaller goes first. */
   get priority(): number {
     return this.#priority.value;
@@ -983,6 +1001,51 @@ export class RunnerOperationState {
       case "operation.accepted":
         break;
       case "operation.event":
+        // Boundary metadata is emitted after sequence deduplication. Never
+        // retain tool arguments, output, or provider session paths here.
+        if (
+          envelope.event.type === "run.started" ||
+          envelope.event.type === "tool.called" ||
+          envelope.event.type === "tool.returned"
+        ) {
+          const event = envelope.event;
+          const session =
+            event.type === "run.started" ? event.session?.threadId : undefined;
+          logAgentEvent("info", "runner.operation.runtime_boundary", {
+            operationId: this.start.operation_id,
+            executionRunRef: this.start.request.run_context.execution_run_ref,
+            executionContextKey: this.start.execution_context_key,
+            boundary: event.type,
+            sequence: envelope.seq,
+            ...(event.type === "run.started"
+              ? {
+                  turnId: event.turn_id,
+                  sessionRefSha256:
+                    typeof session === "string"
+                      ? sha256Hex(session)
+                      : undefined,
+                }
+              : {
+                  callId: event.call_id,
+                  toolName: event.tool_name,
+                  ...(event.type === "tool.returned"
+                    ? { isError: event.is_error }
+                    : {}),
+                }),
+          });
+        }
+        if (
+          envelope.event.type === "model.responded" &&
+          !envelope.event.agent
+        ) {
+          const usage = envelope.event.usage;
+          this.#resumeContextTokens =
+            usage.input + usage.cache_read + usage.cache_write + usage.output;
+        }
+        if (envelope.event.type === "tool.called")
+          this.#activeToolCalls.add(envelope.event.call_id);
+        if (envelope.event.type === "tool.returned")
+          this.#activeToolCalls.delete(envelope.event.call_id);
         if (envelope.event.type === "run.started") {
           this.#turnId = envelope.event.turn_id;
           const threadId = envelope.event.session?.threadId;

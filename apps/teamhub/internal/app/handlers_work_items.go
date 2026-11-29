@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/simplexai-labs/linger/apps/teamhub/internal/taskscheduling"
 	"github.com/simplexai-labs/linger/apps/teamhub/internal/workitem"
 	httpapi "github.com/simplexai-labs/linger/contracts-go/teamhubpublic"
 )
@@ -110,8 +111,19 @@ func (a *App) updateWorkItem(c *gin.Context) {
 		a.writeError(c, http.StatusBadRequest, "INVALID_REQUEST", "Work Item update is invalid")
 		return
 	}
+	if request.Scheduling != nil {
+		// The generated contract and domain model share a JSON schema boundary.
+		if err := taskscheduling.Validate(taskSchedulingFromContract(request.Scheduling)); err != nil {
+			a.writeError(c, http.StatusBadRequest, "INVALID_REQUEST", "Task scheduling policy is invalid")
+			return
+		}
+	}
 	input := workitem.UpdateInput{
 		ExpectedVersion: request.ExpectedVersion, Title: request.Title, Description: request.Description,
+	}
+	if request.Scheduling != nil {
+		value := taskSchedulingFromContract(request.Scheduling)
+		input.Scheduling = &value
 	}
 	if request.Priority != nil {
 		value := string(*request.Priority)
@@ -285,6 +297,22 @@ func workItemModel(item workitem.Item) httpapi.WorkItem {
 		}
 		model.TaskExecution = &summary
 	}
+	if item.Scheduling != nil {
+		schedule := taskSchedulingToContract(*item.Scheduling)
+		model.Scheduling = &schedule
+	}
+	if len(item.SchedulingHistory) > 0 {
+		history := make([]httpapi.TaskSchedulingEvent, 0, len(item.SchedulingHistory))
+		for _, event := range item.SchedulingHistory {
+			converted := httpapi.TaskSchedulingEvent{ActorId: event.ActorID, New: taskSchedulingToContract(event.New), OccurredAt: event.OccurredAt}
+			if event.Old != nil {
+				old := taskSchedulingToContract(*event.Old)
+				converted.Old = &old
+			}
+			history = append(history, converted)
+		}
+		model.SchedulingHistory = &history
+	}
 	model.ArchivedAt = item.ArchivedAt
 	return model
 }
@@ -325,4 +353,21 @@ func writeWorkItemNoContent(c *gin.Context, replay bool) {
 		c.Header("Idempotent-Replay", "true")
 	}
 	c.Status(http.StatusNoContent)
+}
+
+func taskSchedulingFromContract(value *httpapi.TaskScheduling) taskscheduling.Metadata {
+	return taskscheduling.Metadata{
+		BasePriority: value.BasePriority, Importance: value.Importance, Urgency: value.Urgency,
+		EventImpact: value.EventImpact, DependencyImpact: value.DependencyImpact, Deadline: value.Deadline,
+		OverridePriority: value.OverridePriority, OverrideExpiresAt: value.OverrideExpiresAt, Reason: value.Reason,
+	}
+}
+
+func taskSchedulingToContract(value taskscheduling.Metadata) httpapi.TaskScheduling {
+	return httpapi.TaskScheduling{
+		BasePriority: value.BasePriority, Importance: value.Importance, Urgency: value.Urgency,
+		EventImpact: value.EventImpact, DependencyImpact: value.DependencyImpact, Deadline: value.Deadline,
+		OverridePriority: value.OverridePriority, OverrideExpiresAt: value.OverrideExpiresAt, Reason: value.Reason,
+		UpdatedAt: value.UpdatedAt,
+	}
 }

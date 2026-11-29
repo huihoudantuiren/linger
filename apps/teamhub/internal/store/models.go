@@ -1806,6 +1806,21 @@ type TaskMetaMessage struct {
 	Source        string             `json:"source"`
 }
 
+type TaskScheduling struct {
+	WorkItemID string             `json:"work_item_id"`
+	Metadata   []byte             `json:"metadata"`
+	UpdatedAt  pgtype.Timestamptz `json:"updated_at"`
+}
+
+type TaskSchedulingEvent struct {
+	ID          int64              `json:"id"`
+	WorkItemID  string             `json:"work_item_id"`
+	ActorID     string             `json:"actor_id"`
+	OldMetadata []byte             `json:"old_metadata"`
+	NewMetadata []byte             `json:"new_metadata"`
+	OccurredAt  pgtype.Timestamptz `json:"occurred_at"`
+}
+
 type ThreadRoomListActor struct {
 	ThreadRoomID string `json:"thread_room_id"`
 	ActorID      string `json:"actor_id"`

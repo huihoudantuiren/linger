@@ -1,7 +1,8 @@
 -- name: GetDelegatedTaskForCoordinator :one
 -- Only the Meta of the Task's origin Room sees and manages it, so
 -- a Task is addressed by its Agent and its origin Room together.
-SELECT item.id AS task_id,item.tenant_id,item.title,item.created_at,
+SELECT item.id AS task_id,item.tenant_id,item.title,item.created_at,item.version,item.priority,
+       COALESCE(policy.metadata,'null'::jsonb)::jsonb AS scheduling,
        item.task_execution_generation::bigint AS generation,
        sqlc.arg(origin_room_id)::text AS origin_room_id,
        COALESCE(work_room.room_id,'')::text AS work_room_id
@@ -11,6 +12,7 @@ JOIN task_execution_generations generation
  AND generation.generation=item.task_execution_generation
  AND generation.result_agent_actor_id=sqlc.arg(agent_actor_id)::text
 
+LEFT JOIN task_scheduling policy ON policy.work_item_id=item.id
 LEFT JOIN work_item_room_links work_room
   ON work_room.work_item_id=item.id AND work_room.tenant_id=item.tenant_id
  AND work_room.link_type='work'

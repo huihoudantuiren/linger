@@ -7459,6 +7459,35 @@ export interface components {
       | "idle"
       | "failed"
       | "canceled";
+    /** @description Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes. */
+    TaskScheduling: {
+      /** Format: double */
+      base_priority: number;
+      /** Format: double */
+      importance?: number;
+      /** Format: double */
+      urgency?: number;
+      /** Format: double */
+      event_impact?: number;
+      /** Format: double */
+      dependency_impact?: number;
+      /** Format: date-time */
+      deadline?: string;
+      /** Format: double */
+      override_priority?: number;
+      /** Format: date-time */
+      override_expires_at?: string;
+      reason: string;
+      /** Format: date-time */
+      readonly updated_at?: string;
+    };
+    TaskSchedulingEvent: {
+      actor_id: components["schemas"]["Id"];
+      old?: components["schemas"]["TaskScheduling"];
+      new: components["schemas"]["TaskScheduling"];
+      /** Format: date-time */
+      occurred_at: string;
+    };
     /** @enum {string} */
     WorkItemResolution: "completed" | "failed" | "not_planned" | "duplicate";
     WorkItemAssignment: {
@@ -7502,6 +7531,9 @@ export interface components {
       title: string;
       description: string;
       referenced_actors: components["schemas"]["ActorRef"][];
+      /** @description Most recent committed scheduling changes, newest first. */
+      scheduling_history?: components["schemas"]["TaskSchedulingEvent"][];
+      scheduling?: components["schemas"]["TaskScheduling"];
       priority: components["schemas"]["WorkItemPriority"];
       state: components["schemas"]["WorkItemState"];
       /** @description Present only while state is resolved. */
@@ -8309,6 +8341,7 @@ export interface components {
       title?: string;
       description?: string;
       referenced_actor_ids?: components["schemas"]["Id"][];
+      scheduling?: components["schemas"]["TaskScheduling"];
       priority?: components["schemas"]["WorkItemPriority"];
     };
     WorkItemTransitionRequest: {

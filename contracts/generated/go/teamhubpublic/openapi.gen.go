@@ -9884,6 +9884,33 @@ type TaskRuntimePresentationRunPage struct {
 	WorkRoomId *Id `json:"work_room_id,omitempty"`
 }
 
+// TaskScheduling Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes.
+type TaskScheduling struct {
+	BasePriority      float64    `json:"base_priority"`
+	Deadline          *time.Time `json:"deadline,omitempty"`
+	DependencyImpact  *float64   `json:"dependency_impact,omitempty"`
+	EventImpact       *float64   `json:"event_impact,omitempty"`
+	Importance        *float64   `json:"importance,omitempty"`
+	OverrideExpiresAt *time.Time `json:"override_expires_at,omitempty"`
+	OverridePriority  *float64   `json:"override_priority,omitempty"`
+	Reason            string     `json:"reason"`
+	UpdatedAt         *time.Time `json:"updated_at,omitempty"`
+	Urgency           *float64   `json:"urgency,omitempty"`
+}
+
+// TaskSchedulingEvent defines model for TaskSchedulingEvent.
+type TaskSchedulingEvent struct {
+	// ActorId Opaque, case-sensitive identifier. Clients must not infer type or time from it.
+	ActorId Id `json:"actor_id"`
+
+	// New Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes.
+	New        TaskScheduling `json:"new"`
+	OccurredAt time.Time      `json:"occurred_at"`
+
+	// Old Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes.
+	Old *TaskScheduling `json:"old,omitempty"`
+}
+
 // TeamMdDocument One Room's parsed collaboration protocol document. TeamHub owns parsing so every consumer reads the same structure; raw_markdown is the verbatim submitted content.
 type TeamMdDocument struct {
 	// CollaboratePattern Collaboration pattern declared in the team.md frontmatter. TeamHub matches this value exactly; it does not normalize spelling, spacing, or case.
@@ -10689,12 +10716,18 @@ type WorkItem struct {
 	OriginMessageId *Id `json:"origin_message_id,omitempty"`
 
 	// OriginRoomId Opaque, case-sensitive identifier. Clients must not infer type or time from it.
-	OriginRoomId     *Id                           `json:"origin_room_id,omitempty"`
-	Priority         WorkItemPriority              `json:"priority"`
-	ReferencedActors []ActorRef                    `json:"referenced_actors"`
-	Resolution       *WorkItemResolution           `json:"resolution,omitempty"`
-	State            WorkItemState                 `json:"state"`
-	TaskExecution    *WorkItemTaskExecutionSummary `json:"task_execution,omitempty"`
+	OriginRoomId     *Id                 `json:"origin_room_id,omitempty"`
+	Priority         WorkItemPriority    `json:"priority"`
+	ReferencedActors []ActorRef          `json:"referenced_actors"`
+	Resolution       *WorkItemResolution `json:"resolution,omitempty"`
+
+	// Scheduling Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes.
+	Scheduling *TaskScheduling `json:"scheduling,omitempty"`
+
+	// SchedulingHistory Most recent committed scheduling changes, newest first.
+	SchedulingHistory *[]TaskSchedulingEvent        `json:"scheduling_history,omitempty"`
+	State             WorkItemState                 `json:"state"`
+	TaskExecution     *WorkItemTaskExecutionSummary `json:"task_execution,omitempty"`
 
 	// TenantId Opaque, case-sensitive identifier. Clients must not infer type or time from it.
 	TenantId Id     `json:"tenant_id"`
@@ -10929,7 +10962,10 @@ type WorkItemUpdateRequest struct {
 	ExpectedVersion    int64             `json:"expected_version"`
 	Priority           *WorkItemPriority `json:"priority,omitempty"`
 	ReferencedActorIds *[]Id             `json:"referenced_actor_ids,omitempty"`
-	Title              *string           `json:"title,omitempty"`
+
+	// Scheduling Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes.
+	Scheduling *TaskScheduling `json:"scheduling,omitempty"`
+	Title      *string         `json:"title,omitempty"`
 }
 
 // WorkItemVersionRequest defines model for WorkItemVersionRequest.

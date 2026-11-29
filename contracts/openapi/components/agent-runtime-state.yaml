@@ -369,6 +369,8 @@ components:
             The Room membership a Room-bound Meta Context is bound to. A new
             membership rebinds the Context; the Agent Service restarts what it
             prepared under the previous one.
+        task_scheduling:
+          $ref: "./work-items.yaml#/components/schemas/TaskScheduling"
         shared_task_scope:
           $ref: "#/components/schemas/AgentRuntimeSharedTaskScope"
     AgentRuntimeSharedTaskScope:

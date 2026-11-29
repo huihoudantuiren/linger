@@ -673,15 +673,27 @@ type playwrightLaunch struct {
 	run                                 func(context.Context, *exec.Cmd, time.Duration) error
 }
 
-// playwrightSocketsDir is the root Playwright appends a domain and socket
-// name to. TMPDIR can contain a long Computer state path, exceeding Unix
-// limits.
+// playwrightSocketsDir reserves the pinned Playwright limit of 103 bytes,
+// including its longest domain (dashboard) and 16-character hashed socket name.
+// A long TMPDIR falls back to /tmp; shorter private roots retain their capacity.
 func playwrightSocketsDir() (string, error) {
 	base := os.TempDir()
 	if runtime.GOOS != "windows" {
-		base = "/tmp"
+		var err error
+		if base, err = filepath.Abs(base); err != nil {
+			return "", err
+		}
 	}
-	return os.MkdirTemp(base, "linger-pw-")
+	directory, err := os.MkdirTemp(base, "linger-pw-")
+	if err != nil || runtime.GOOS == "windows" || len(filepath.Join(directory, "dashboard", "0123456789abcdef.sock")) <= 103 {
+		return directory, err
+	}
+	// No child has received this directory, so remove only the empty directory
+	// we just created; an unexpected entry must prevent fallback cleanup.
+	if err := os.Remove(directory); err != nil {
+		return "", err
+	}
+	return os.MkdirTemp("/tmp", "linger-pw-")
 }
 
 func (m *Manager) startPlaywright(ctx context.Context, launch playwrightLaunch) (*mcpClient, error) {

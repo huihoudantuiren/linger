@@ -3,6 +3,8 @@ package workitem
 import (
 	"errors"
 	"time"
+
+	"github.com/simplexai-labs/linger/apps/teamhub/internal/taskscheduling"
 )
 
 var (
@@ -47,28 +49,30 @@ type TaskExecutionSummary struct {
 }
 
 type Item struct {
-	ID                   string                `json:"id"`
-	TenantID             string                `json:"tenant_id"`
-	Number               int64                 `json:"number"`
-	Kind                 string                `json:"kind"`
-	Title                string                `json:"title"`
-	Description          string                `json:"description"`
-	ReferencedActors     []Actor               `json:"referenced_actors"`
-	Priority             string                `json:"priority"`
-	State                string                `json:"state"`
-	Resolution           *string               `json:"resolution,omitempty"`
-	Version              int64                 `json:"version"`
-	CreatedBy            Actor                 `json:"created_by"`
-	UpdatedBy            Actor                 `json:"updated_by"`
-	Assignees            []Assignment          `json:"assignees"`
-	ExplicitAccessGrants []AccessGrant         `json:"explicit_access_grants"`
-	OriginRoomID         *string               `json:"origin_room_id,omitempty"`
-	OriginMessageID      *string               `json:"origin_message_id,omitempty"`
-	WorkRoomID           *string               `json:"work_room_id,omitempty"`
-	TaskExecution        *TaskExecutionSummary `json:"task_execution,omitempty"`
-	ArchivedAt           *time.Time            `json:"archived_at,omitempty"`
-	CreatedAt            time.Time             `json:"created_at"`
-	UpdatedAt            time.Time             `json:"updated_at"`
+	SchedulingHistory    []taskscheduling.Event   `json:"scheduling_history,omitempty"`
+	Scheduling           *taskscheduling.Metadata `json:"scheduling,omitempty"`
+	ID                   string                   `json:"id"`
+	TenantID             string                   `json:"tenant_id"`
+	Number               int64                    `json:"number"`
+	Kind                 string                   `json:"kind"`
+	Title                string                   `json:"title"`
+	Description          string                   `json:"description"`
+	ReferencedActors     []Actor                  `json:"referenced_actors"`
+	Priority             string                   `json:"priority"`
+	State                string                   `json:"state"`
+	Resolution           *string                  `json:"resolution,omitempty"`
+	Version              int64                    `json:"version"`
+	CreatedBy            Actor                    `json:"created_by"`
+	UpdatedBy            Actor                    `json:"updated_by"`
+	Assignees            []Assignment             `json:"assignees"`
+	ExplicitAccessGrants []AccessGrant            `json:"explicit_access_grants"`
+	OriginRoomID         *string                  `json:"origin_room_id,omitempty"`
+	OriginMessageID      *string                  `json:"origin_message_id,omitempty"`
+	WorkRoomID           *string                  `json:"work_room_id,omitempty"`
+	TaskExecution        *TaskExecutionSummary    `json:"task_execution,omitempty"`
+	ArchivedAt           *time.Time               `json:"archived_at,omitempty"`
+	CreatedAt            time.Time                `json:"created_at"`
+	UpdatedAt            time.Time                `json:"updated_at"`
 }
 
 type Result[T any] struct {
@@ -109,11 +113,12 @@ type CreateInput struct {
 }
 
 type UpdateInput struct {
-	ExpectedVersion    int64     `json:"expected_version"`
-	Title              *string   `json:"title,omitempty"`
-	Description        *string   `json:"description,omitempty"`
-	ReferencedActorIDs *[]string `json:"referenced_actor_ids,omitempty"`
-	Priority           *string   `json:"priority,omitempty"`
+	Scheduling         *taskscheduling.Metadata `json:"scheduling,omitempty"`
+	ExpectedVersion    int64                    `json:"expected_version"`
+	Title              *string                  `json:"title,omitempty"`
+	Description        *string                  `json:"description,omitempty"`
+	ReferencedActorIDs *[]string                `json:"referenced_actor_ids,omitempty"`
+	Priority           *string                  `json:"priority,omitempty"`
 }
 
 type TransitionInput struct {

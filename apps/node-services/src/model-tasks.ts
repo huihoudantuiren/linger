@@ -48,15 +48,18 @@ export const runPriorities: Readonly<Record<RunKind, number>> = {
 export const INTERACTIVE_PRIORITY = 11;
 
 /**
- * A Run's queue priority. It only rises while the Run lives, as input someone
- * waits on more joins it, and every wait for a place re-ranks when it does.
+ * A Run's queue priority. Native steering only raises it; opt-in task scores
+ * also permit demotion inside the ordinary task band. Every wait re-ranks.
  */
 export class RunPriority {
   #value: number;
   readonly #listeners = new Set<() => void>();
+  readonly #changeListeners = new Set<() => void>();
+  readonly #taskBand: boolean;
 
   constructor(value: number) {
     this.#value = value;
+    this.#taskBand = value === runPriorities.task;
   }
 
   get value(): number {
@@ -68,6 +71,28 @@ export class RunPriority {
     if (priority >= this.#value) return;
     this.#value = priority;
     for (const listener of [...this.#listeners]) listener();
+    for (const listener of [...this.#changeListeners]) listener();
+  }
+
+  /** Re-ranks ordinary task work without crossing a reserved system class.
+   * Once a chat has joined a Run, task updates cannot demote that chat. */
+  setTaskScore(score: number): boolean {
+    if (!Number.isFinite(score) || score < 0 || score > 100)
+      throw new RangeError("Task priority must be between 0 and 100");
+    if (!this.#taskBand || this.#value < runPriorities.task) return false;
+    const priority = nativeTaskPriority(score);
+    if (priority === this.#value) return false;
+    const raised = priority < this.#value;
+    this.#value = priority;
+    if (raised) for (const listener of [...this.#listeners]) listener();
+    for (const listener of [...this.#changeListeners]) listener();
+    return true;
+  }
+
+  /** Observes both promotion and demotion; native raise listeners stay compatible. */
+  onChange(listener: () => void): () => void {
+    this.#changeListeners.add(listener);
+    return () => this.#changeListeners.delete(listener);
   }
 
   /** Calls listener after each raise until the returned function is called. */
@@ -75,6 +100,13 @@ export class RunPriority {
     this.#listeners.add(listener);
     return () => this.#listeners.delete(listener);
   }
+}
+
+/** Higher user scores sort earlier, below every reserved interactive class. */
+export function nativeTaskPriority(score: number): number {
+  if (!Number.isFinite(score) || score < 0 || score > 100)
+    throw new RangeError("Task priority must be between 0 and 100");
+  return runPriorities.task + (100 - score) / 100;
 }
 export interface ModelLeaseResult {
   readonly outcome: string;

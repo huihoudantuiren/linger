@@ -809,6 +809,21 @@ func (e AgentRoutineWeekday) Valid() bool {
 	}
 }
 
+// Defines values for AgentScheduleTaskResponseAccepted.
+const (
+	True AgentScheduleTaskResponseAccepted = true
+)
+
+// Valid indicates whether the value is a known member of the AgentScheduleTaskResponseAccepted enum.
+func (e AgentScheduleTaskResponseAccepted) Valid() bool {
+	switch e {
+	case True:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentSendDirectMessageRequestHandoffState.
 const (
 	AgentSendDirectMessageRequestHandoffStateCompleted      AgentSendDirectMessageRequestHandoffState = "completed"
@@ -2861,6 +2876,39 @@ type AgentRoutineScheduleKind string
 // AgentRoutineWeekday defines model for AgentRoutineWeekday.
 type AgentRoutineWeekday string
 
+// AgentScheduleTaskRequest defines model for AgentScheduleTaskRequest.
+type AgentScheduleTaskRequest struct {
+	// ClearDeadline Clear the deadline; mutually exclusive with deadline.
+	ClearDeadline   *bool      `json:"clear_deadline,omitempty"`
+	Deadline        *time.Time `json:"deadline,omitempty"`
+	ExpectedVersion int64      `json:"expected_version"`
+
+	// InvocationId Stable SHA-256 operation identity derived by the CLI from the Agent identity, command, and caller operation ID. Credential rotation and Runtime restarts do not change it.
+	InvocationId AgentInvocationId `json:"invocation_id"`
+	Priority     float64           `json:"priority"`
+	Reason       string            `json:"reason"`
+
+	// TaskId A delegated Task created by this Room's Meta.
+	TaskId AgentTaskId `json:"task_id"`
+}
+
+// AgentScheduleTaskResponse defines model for AgentScheduleTaskResponse.
+type AgentScheduleTaskResponse struct {
+	Accepted         AgentScheduleTaskResponseAccepted `json:"accepted"`
+	DuplicateRequest bool                              `json:"duplicate_request"`
+	Priority         float64                           `json:"priority"`
+
+	// SourceMessageId Human input verified against the calling Meta Run.
+	SourceMessageId string `json:"source_message_id"`
+
+	// TaskId A delegated Task created by this Room's Meta.
+	TaskId  AgentTaskId `json:"task_id"`
+	Version int64       `json:"version"`
+}
+
+// AgentScheduleTaskResponseAccepted defines model for AgentScheduleTaskResponse.Accepted.
+type AgentScheduleTaskResponseAccepted bool
+
 // AgentSearchAppToolsRequest defines model for AgentSearchAppToolsRequest.
 type AgentSearchAppToolsRequest struct {
 	AppKey       *string `json:"app_key,omitempty"`
@@ -3054,6 +3102,9 @@ type AgentTaskDetail struct {
 	// RecentActivity The latest state changes and inputs, newest first.
 	RecentActivity []AgentTaskActivity `json:"recent_activity"`
 
+	// Scheduling Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes.
+	Scheduling *TaskScheduling `json:"scheduling,omitempty"`
+
 	// Status A delegated Task's state. None is terminal: task send wakes every state but running.
 	Status AgentTaskStatus `json:"status"`
 
@@ -3062,6 +3113,9 @@ type AgentTaskDetail struct {
 
 	// TaskId A delegated Task created by this Room's Meta.
 	TaskId AgentTaskId `json:"task_id"`
+
+	// Version Metadata version for a scheduling compare-and-swap.
+	Version *int64 `json:"version,omitempty"`
 
 	// WorkRoomId The Task's execution Room; read-only for Humans.
 	WorkRoomId string `json:"work_room_id"`
@@ -3453,6 +3507,20 @@ type SkillSegment struct {
 	// Target Opaque, case-sensitive identifier. Clients must not infer type or time from it.
 	Target Id     `json:"target"`
 	Type   string `json:"type"`
+}
+
+// TaskScheduling Complete Task scheduling policy; omitted deadline or override clears that setting. All scores use 0 to 100, highest first. Does not override approval or system priority classes.
+type TaskScheduling struct {
+	BasePriority      float64    `json:"base_priority"`
+	Deadline          *time.Time `json:"deadline,omitempty"`
+	DependencyImpact  *float64   `json:"dependency_impact,omitempty"`
+	EventImpact       *float64   `json:"event_impact,omitempty"`
+	Importance        *float64   `json:"importance,omitempty"`
+	OverrideExpiresAt *time.Time `json:"override_expires_at,omitempty"`
+	OverridePriority  *float64   `json:"override_priority,omitempty"`
+	Reason            string     `json:"reason"`
+	UpdatedAt         *time.Time `json:"updated_at,omitempty"`
+	Urgency           *float64   `json:"urgency,omitempty"`
 }
 
 // TextSegment defines model for TextSegment.
@@ -4066,6 +4134,9 @@ type CreateAgentTaskJSONRequestBody = AgentCreateTaskRequest
 
 // CheckAgentTaskJSONRequestBody defines body for CheckAgentTask for application/json ContentType.
 type CheckAgentTaskJSONRequestBody = AgentCheckTaskRequest
+
+// ScheduleAgentTaskJSONRequestBody defines body for ScheduleAgentTask for application/json ContentType.
+type ScheduleAgentTaskJSONRequestBody = AgentScheduleTaskRequest
 
 // SendAgentTaskJSONRequestBody defines body for SendAgentTask for application/json ContentType.
 type SendAgentTaskJSONRequestBody = AgentSendTaskRequest
