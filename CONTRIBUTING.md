@@ -1,3 +1,19 @@
+# Contributing to the experimental scheduling fork
+
+For this fork, start with [the scheduling contribution guide](docs/fork/contributing.md),
+[CPU reproduction](docs/dynamic-scheduling/reproduce.md),
+[roadmap](ROADMAP.md) and [initial issue drafts](docs/fork/first-issues.md).
+Submit fork changes against `research/scheduling`. Upstream merge-queue and
+release policies in the preserved guide below describe upstream operations;
+this fork does not claim those protections are already configured.
+
+Preserve original attribution, LICENSE and NOTICE. Performance PRs must report
+ordinary-task and throughput regressions as well as urgent latency, all failed
+attempts, exact versions and limits. Do not run shared GPU workloads without
+the owner's authorization and a bounded resource budget.
+
+## Upstream contribution guide (preserved)
+
 # Contributing
 
 Thanks for helping improve Linger. This guide covers setting up a

@@ -1,0 +1,100 @@
+# Reproduce scheduling checks
+
+Start with CPU checks. No model, GPU, database or running Agent is needed for
+the first two sections. Install the versions in [the fork overview](../fork/overview.md).
+Keep generated files in `.linger-runtime/`; do not overwrite published evidence.
+
+## CPU tests and deterministic simulation
+
+From the repository root:
+
+```bash
+pnpm install --frozen-lockfile --prefer-offline
+mkdir -p .linger-runtime
+python3 -m unittest discover -s scripts/dynamic-scheduling -p 'test_*.py'
+pnpm --filter @linger/node-services exec vitest run tests/agent/dynamic-scheduling tests/agent/runner-gateway/dynamic-task-preemption.test.ts
+pnpm --filter @linger/node-services typecheck
+pnpm --filter @linger/node-services lint
+(cd apps/teamhub && go test ./internal/taskscheduling)
+pnpm --filter @linger/node-services exec tsx scripts/dynamic-scheduling-benchmark.ts ../../.linger-runtime/scheduling-demo
+```
+
+The simulation uses the production ModelQueue with synthetic work. It covers ten
+scenarios, nine policies/ablations and three deterministic repeats (270 rows).
+There are no independent random samples. The output contains task traces,
+policy settings, completion/waiting metrics and starvation observations. It does
+not measure LLM token generation, GPU utilization, KV memory or live recovery.
+
+## Recheck the published numbers
+
+```bash
+python3 scripts/dynamic-scheduling/check-published-data.py
+```
+
+This checks public file hashes, the 45-attempt denominator, the 34 accepted
+trials, all per-pair changes and the paired mean/SD readout. It does not validate
+private native transcripts. [Provenance](published-data/provenance.json) states
+which original bytes were retained and which attempt columns were excluded.
+Empty token fields mean unavailable, not zero. Read the
+[metric definitions and caveats](real-benchmark.md) before comparing values.
+
+## Optional real-workflow experiments
+
+These are advanced, explicit opt-in experiments, outside CI. The current driver
+retains the original research deployment's loopback port and directory layout;
+it is not a one-command portable live benchmark. Private runtime configurations
+and model weights are not distributed. Portability work is on the roadmap.
+
+1. Use an isolated checkout and a database/Computer/model service you own or are
+   expressly authorized to use. Review the upstream runtime trust model in
+   [SECURITY.md](../../SECURITY.md). Obtain an appropriate license before offering
+   Linger as a hosted service to others.
+2. Set up PostgreSQL 17 with pgvector, TeamHub, the Agent/Document service, Web and
+   a genuinely enrolled Computer. Use the native installer/runtime and public
+   enrollment flow. Do not seed fake readiness, Session identities or output files.
+   `phase2-stack.py` and `phase2-computer.py` preserve the original provisioning
+   recipes; inspect `--help` and their fixed ports before use. The migration 898
+   repair and its history-gate conflict are recorded in [release checks](../fork/release-checks.md).
+3. Configure your actual model ID, inference settings and an owned serial
+   measurement proxy. `measure-local-llm.py --help` describes its request budget.
+   Never point it at an unapproved shared endpoint. Keep account, environment,
+   state and proxy files mode 0600/0700 under `.linger-runtime/`.
+4. Declare the source commit, workload, policies, all attempted cells, model and
+   token limits, temperature, capacity, cache conditions and CPU/GPU observations
+   before the first call. Begin with one bounded qualification, not a full matrix.
+   Monitor available memory, GPU temperature and competing endpoint load; set an
+   explicit stop policy. Stop only owned work. Preserve every interrupted attempt.
+5. Use the existing native driver and collector. Task status alone is insufficient:
+   check actual Operations, cleanup acknowledgement, same-Session continuation,
+   committed files and visible result delivery. Never repair a failed workload or
+   retry it under the same sample identity.
+6. Separate workload proof from the stricter protocol/content/delivery audit.
+   Never combine different source or protocol versions in one performance estimate.
+   Publish redacted numeric outcomes and failure counts; inspect any proposed
+   raw trace export for secrets and private content first.
+
+These commands only create offline plans:
+
+```bash
+python3 scripts/dynamic-scheduling/real-benchmark.py plan --output .linger-runtime/v2-plan
+python3 scripts/dynamic-scheduling/research-protocol.py plan --output .linger-runtime/research-plan
+```
+
+For live runs, inspect `real-benchmark.py run --help`,
+`research-protocol.py pilot --help` and `research-audit.py --help` and supply your
+own `--account`, `--runtime-config`, `--computer-state`, `--logs`, `--requests` and
+new `--output` paths. The v3 pilot requires at least 120 requests of remaining
+headroom in its unchanged proxy epoch. This is not permission to use someone
+else's resources. The historical deployment's private files are not portable
+inputs and are intentionally absent from this fork.
+
+## Evidence required in a performance PR
+
+Include exact before/after commits and configuration; native versus simulated
+scope; hardware/model/runtime versions; attempted, failed and accepted counts;
+paired samples and uncertainty; urgent and ordinary latency; deadlines and
+starvation/fairness observations; throughput; complete workflow calls; token
+coverage; preemptions/resumes; content and delivery checks; and resource-stop
+conditions. A scheduler weight change without a controlled comparison is a
+hypothesis. Faster urgent completion with slower ordinary work must be reported
+as a tradeoff, not an overall speedup.

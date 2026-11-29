@@ -1,0 +1,231 @@
+{
+  "status": "research_snapshot_with_known_failures",
+  "review_date": "2026-11-29",
+  "date_timezone": "Asia/Shanghai",
+  "upstream_base": "1a3fb7cd087f7d95fcaf6034f43f8b748375fd98",
+  "research_commit": "8b4056efff130995d8c760ff74b45720e92e516a",
+  "gpu_experiments_run": 0,
+  "model_requests_sent_by_publication_checks": 0,
+  "resource_limits": {
+    "outer_check_jobs": 1,
+    "GOMAXPROCS": 2,
+    "GOFLAGS": "-p=2",
+    "nice": 10
+  },
+  "checks": [
+    {
+      "name": "dependency_install",
+      "command": "pnpm install --frozen-lockfile --prefer-offline --ignore-scripts",
+      "status": "passed",
+      "private_log_sha256": "98eb7fe247a5193599b570a25f02d54e3ca26326085f1b96ae32304a9bfbb1a3"
+    },
+    {
+      "name": "python_harness",
+      "command": "python3 -m unittest discover -s scripts/dynamic-scheduling -p 'test_*.py'",
+      "status": "passed",
+      "passed": 91,
+      "private_log_sha256": "c03260a767e1eb2c7f5b05502e3095aecbb0eda602233d3b2ac8873ed56f4128"
+    },
+    {
+      "name": "scheduling_node",
+      "command": "pnpm --filter @linger/node-services exec vitest run tests/agent/dynamic-scheduling tests/agent/runner-gateway/dynamic-task-preemption.test.ts",
+      "status": "passed",
+      "files": 9,
+      "passed": 68,
+      "private_log_sha256": "768717e7bb40ab295e4c1f8f800a56c3ba3bf748374d7620f06530aac6c5a3c9"
+    },
+    {
+      "name": "scheduling_go",
+      "command": "cd apps/teamhub && go test ./internal/taskscheduling",
+      "status": "passed",
+      "private_log_sha256": "28cda00b9970c9e809c94f3852462d5e37986abfe781083cf8ab9ff792dd5b5f"
+    },
+    {
+      "name": "cpu_simulation",
+      "command": "pnpm --filter @linger/node-services exec tsx scripts/dynamic-scheduling-benchmark.ts ../../.linger-runtime/scheduling-demo",
+      "status": "passed",
+      "rows": 270,
+      "scenarios": 10,
+      "policies": 9,
+      "independent_random_samples": false,
+      "private_log_sha256": "a29c2815f5efbe5326fad5d73f71a036828dac70630233961c92fc2047a1c2c1"
+    },
+    {
+      "name": "public_data",
+      "command": "python3 scripts/dynamic-scheduling/check-published-data.py",
+      "status": "passed",
+      "attempts": 45,
+      "accepted": 34,
+      "paired_changes_checked": 421,
+      "paired_readouts_checked": 30
+    },
+    {
+      "name": "full_fast_checks",
+      "command": "make -k check BASE=1a3fb7cd087f7d95fcaf6034f43f8b748375fd98 CHECK_JOBS=1",
+      "status": "failed",
+      "exit_code": 2,
+      "failed_targets": [
+        "check-repository (default Node heap exhausted; separate lint retry passed)",
+        "check-packages (native process identity test)",
+        "check-voice-runtime (terminal audio expectation)",
+        "check-computer (isolation prerequisites unavailable)"
+      ],
+      "private_log_sha256": "ad7ec61b86c6037a64c12139cdfd5b8756eada47e2b099ccc0784fddc62200d0"
+    },
+    {
+      "name": "root_lint_diagnostic",
+      "command": "NODE_OPTIONS=--max-old-space-size=8192 pnpm lint",
+      "status": "passed",
+      "note": "Process-local heap adjustment; original full-check result remains failed.",
+      "private_log_sha256": "050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1"
+    },
+    {
+      "name": "node_services_boundary",
+      "command": "make check-node-services",
+      "status": "passed",
+      "typecheck": "passed",
+      "lint": "passed",
+      "passed": 3028,
+      "skipped": 52,
+      "note": "Also passed in the complete fast-check invocation.",
+      "private_log_sha256": "a63407bdae6478b8914ac65b78fd227f55bdb598efb54d679cb08bf0159cc236"
+    },
+    {
+      "name": "web_boundary",
+      "command": "make check-web (within full fast checks)",
+      "status": "passed",
+      "passed": 3979,
+      "typecheck": "passed",
+      "lint": "passed",
+      "react_doctor_warnings": 2
+    },
+    {
+      "name": "teamhub_boundary",
+      "command": "make -C apps/teamhub check-code sqlc-verify (within full fast checks)",
+      "status": "passed",
+      "note": "Includes Go lint, unit tests, generated-source checks and cross-platform builds. Layout tests were checked separately."
+    },
+    {
+      "name": "contracts",
+      "command": "make check-contracts (within full fast checks)",
+      "status": "passed",
+      "passed": 75
+    },
+    {
+      "name": "teamhub_cli",
+      "command": "make check-teamhub-cli (within full fast checks)",
+      "status": "passed",
+      "passed": 1037,
+      "skipped": 15
+    },
+    {
+      "name": "installer",
+      "command": "make check-installer (within full fast checks)",
+      "status": "passed",
+      "passed": 239
+    },
+    {
+      "name": "desktop",
+      "command": "make check-desktop (within full fast checks)",
+      "status": "passed",
+      "passed": 803,
+      "skipped": 6,
+      "python_passed": 33
+    },
+    {
+      "name": "repository_scripts",
+      "command": "make check-scripts-fast (within full fast checks)",
+      "status": "passed",
+      "passed": 494,
+      "skipped": 4
+    },
+    {
+      "name": "teamhub_tooling",
+      "command": "make -C apps/teamhub test-scripts (within full fast checks)",
+      "status": "passed"
+    },
+    {
+      "name": "voice_runtime",
+      "command": "make check-voice-runtime (within full fast checks)",
+      "status": "failed",
+      "passed": 331,
+      "failed": 1,
+      "skipped": 6,
+      "failure": "keeps audio still in the track out of what an interrupted reply played"
+    },
+    {
+      "name": "local_installation",
+      "command": "package check within make check-packages",
+      "status": "failed",
+      "passed": 916,
+      "failed": 1,
+      "skipped": 15,
+      "failure": "logs an exit it does not restart (startup): Native web identity could not be verified"
+    },
+    {
+      "name": "process_identity_diagnostic",
+      "command": "pnpm --filter @linger/local-installation exec vitest run src/native-process.test.ts -t 'logs an exit it does not restart'",
+      "status": "passed",
+      "passed": 2,
+      "not_selected": 24,
+      "note": "Focused diagnostic only. Original suite failure retained; cause unresolved.",
+      "private_log_sha256": "1438b650215daea94203f7b25e4f9f0487699c93fdc0b36443064389cbe840f3"
+    },
+    {
+      "name": "computer_boundary",
+      "command": "make check-computer (within full fast checks)",
+      "status": "blocked_by_host",
+      "typecheck": "passed",
+      "lint": "passed",
+      "note": "Stopped at missing tini/docker-init; subsequent Computer process and Go checks not reached. No isolation bypass."
+    },
+    {
+      "name": "user_namespace_probe",
+      "command": "unshare --user --map-current-user --pid --fork --mount-proc --kill-child true",
+      "status": "failed",
+      "exit_code": 1,
+      "failure": "write failed /proc/self/uid_map: Operation not permitted",
+      "private_log_sha256": "6b50086233b9e3c0f8f5ac5e8094da06d7a05f1c3be0b88baf49578943392a94"
+    },
+    {
+      "name": "react_doctor_diagnostic",
+      "command": "pnpm react:doctor --base 1a3fb7cd087f7d95fcaf6034f43f8b748375fd98 --verbose",
+      "status": "passed_with_warnings",
+      "warnings": 2,
+      "note": "Eager date initializer and history-row index key in scheduling form; reviewed, not suppressed.",
+      "private_log_sha256": "012b320bb17a99a9a5e7ab0c3755e1154b62b959b3e3e94bcd2b3b8a38987ab9"
+    },
+    {
+      "name": "migration_history",
+      "command": "bash apps/teamhub/scripts/check-migration-history.sh 1a3fb7cd087f7d95fcaf6034f43f8b748375fd98 HEAD",
+      "status": "failed",
+      "failure": "Historical migration 00898_voice_settings.sql was modified by original development repair.",
+      "private_log_sha256": "728799ec96c6352fcd8a43289ad3943e36672077351e4d542cad86f135f03816"
+    },
+    {
+      "name": "teamhub_layout",
+      "command": "cd apps/teamhub && go test ./tests/integration/layout -count=1",
+      "status": "passed",
+      "private_log_sha256": "e09a74c7a5ba76fc8a9580e4ae84ee6267f0e41d0a9bcb45bdb42d55afe53f7b"
+    },
+    {
+      "name": "publication_repository_checks",
+      "command": "Changed-file format/lint/English-only, commitlint, doc links, diff whitespace and public-data integrity",
+      "status": "passed",
+      "private_log_sha256": "229a68a64a41f09758c0092f5a0e6a36918c181eda0b7bc7e74bd1752b81b815"
+    },
+    {
+      "name": "repository_gate",
+      "command": "make check-repository-gate BASE=1a3fb7cd087f7d95fcaf6034f43f8b748375fd98",
+      "status": "failed",
+      "private_log_sha256": "5dc64dfae3843c99512bd416cfc74b9959eea1788e26dfd254a93d58d08fe666",
+      "failure": "Existing migration-history gate rejects the historical migration 898 repair."
+    }
+  ],
+  "limitations": [
+    "No full-product end-to-end acceptance or GPU performance validation is claimed.",
+    "Existing skips and failed checks remain visible; no assertion was disabled for publication.",
+    "Private raw test logs contain local paths; hashes bind the summaries without exporting operational details.",
+    "Remote GitHub Actions status must be checked on the actual commit; local passes do not imply remote success."
+  ]
+}

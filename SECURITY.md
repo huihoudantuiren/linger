@@ -1,3 +1,16 @@
+# Security scope of this experimental fork
+
+This research fork has no production support or response-time commitment.
+Do not publish credentials, private transcripts or vulnerability details in public
+Issues. Use GitHub private vulnerability reporting if it is enabled on this fork;
+for inherited upstream issues, use [upstream private reporting](https://github.com/simplexai-labs/linger/security/advisories/new).
+Do not send private fork-specific data to upstream without authorization.
+
+The upstream policy below is preserved for its trust model and deployment guidance.
+Its support and acknowledgement commitments describe upstream, not this fork.
+
+## Upstream security policy (preserved)
+
 # Security Policy
 
 ## Reporting a vulnerability

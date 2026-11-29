@@ -1,3 +1,56 @@
+# Linger — Experimental Scheduling Fork
+
+This fork is based on [simplexai-labs/linger](https://github.com/simplexai-labs/linger),
+developed by SimplexAI and its contributors. The original copyright belongs to
+**SIMPLEX AI TECHNOLOGIES PTE. LTD.** Chao Liu
+([huihoudantuiren](https://github.com/huihoudantuiren)) maintains this experimental
+scheduling extension; the underlying Linger product is upstream work.
+
+**Experimental / Research Prototype — not recommended for production deployment.**
+This fork explores dynamic task priority, aging, deadlines, conservative resource
+admission and cost-aware cooperative interruption using Linger's existing queue
+and native Runtime Sessions. It does not implement a new inference engine.
+
+Small accepted paired samples relative to Native scheduling show:
+
+| Scenario         | Pairs | Urgent completion time | Ordinary A completion time | Throughput |
+| ---------------- | ----: | ---------------------: | -------------------------: | ---------: |
+| Queued urgent    |     2 |                 -73.3% |                     +66.2% |     +21.8% |
+| Mixed length     |     4 |                 -71.9% |                     +48.2% |      -6.8% |
+| Competing urgent |     2 |                 -50.5% |                    +105.6% |      -9.3% |
+
+These are conditional small-sample observations from 45 attempts (34 accepted,
+11 failed), not a universal improvement. **There is no stable end-to-end overall
+speedup or stable overall advantage over the historical Dynamic comparator.**
+A later prompt optimization was interrupted at its 88 C thermal limit and
+reverted; it contributes no successful performance claim.
+[Definitions, hardware, data and limitations](docs/dynamic-scheduling/real-benchmark.md).
+
+Repository checks are not all passing: the historical migration repair conflicts
+with upstream policy, and broader runtime tests have unresolved failures. The
+CPU workflow keeps the migration failure visible; see the verification record.
+
+- [Overview, architecture, installation and CPU quick start](docs/fork/overview.md)
+- [Strategies and authenticated urgent-task updates](docs/fork/overview.md#strategies-and-configuration)
+- [Benchmark reproduction](docs/dynamic-scheduling/reproduce.md)
+- [Contributing and upstream synchronization](docs/fork/contributing.md)
+- [Roadmap](ROADMAP.md) · [First contribution tasks](docs/fork/first-issues.md)
+- [Origin and contribution boundaries](docs/fork/provenance.md)
+- [Current verification and deployment limitations](docs/fork/release-checks.md)
+
+The upstream [LICENSE](LICENSE) is a **modified Apache License 2.0** with additional
+conditions, including hosted-service and frontend attribution restrictions. It
+is not MIT or unmodified Apache-2.0. LICENSE, NOTICE, original author history and
+third-party terms are preserved. This fork does not grant additional rights.
+
+## Upstream README (preserved)
+
+The original project description, links, benchmarks, releases and contribution
+credits below describe upstream Linger. They are not new results or releases
+of this scheduling fork.
+
+---
+
 <p align="center"><img src="assets/logo-horizontal.svg" width="360" alt="Linger"></p>
 
 <p align="center"><b>Linger is an open-source personal agent with a Claude-class brain running locally on your PC.</b></p>

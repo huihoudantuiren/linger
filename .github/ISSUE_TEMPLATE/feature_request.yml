@@ -21,3 +21,8 @@ body:
     attributes:
       label: Alternatives
       description: Other ways you considered or work around it today.
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: Evaluation and tradeoffs
+      description: For scheduling ideas, name the current failure, equal-workload baseline, correctness checks and latency/fairness/throughput metrics. Expected gains are hypotheses.

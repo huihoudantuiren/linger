@@ -1,0 +1,18 @@
+# Experimental dynamic scheduling
+
+This extension is maintained in the [experimental Linger fork](../fork/overview.md).
+It preserves the upstream TeamHub, Context Run loop, ModelQueue and native
+Computer Session boundaries. Scheduling is disabled by default.
+
+- [Algorithm and safety boundaries](algorithm.md)
+- [Real benchmark results and limitations](real-benchmark.md)
+- [CPU and optional real-workflow reproduction](reproduce.md)
+- [Published numeric data provenance](published-data/provenance.json)
+- [Fork attribution and contribution boundaries](../fork/provenance.md)
+- [Roadmap](../../ROADMAP.md)
+
+Raw operational logs, screenshots, server configuration and original native
+Session archives are retained privately in the original development checkout.
+They are not included in this publication. Published tables are a reviewed
+subset, not a replacement for those records or an independently auditable full
+native execution archive.

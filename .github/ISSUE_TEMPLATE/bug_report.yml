@@ -28,6 +28,7 @@ body:
     attributes:
       label: Area
       options:
+        - Experimental scheduling or benchmark
         - Rooms and messages
         - Agents and runs
         - Documents and library
@@ -56,3 +57,8 @@ body:
       label: Logs
       description: Relevant log lines, with secrets removed.
       render: text
+  - type: textarea
+    id: scheduling-evidence
+    attributes:
+      label: Scheduling configuration and evidence (if applicable)
+      description: Include baseline/changed commit, policy JSON, model/runtime, failed and accepted counts, urgent and ordinary latency, and resource limits. Redact private data.

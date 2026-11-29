@@ -1,0 +1,55 @@
+name: Scheduling CPU checks
+
+on:
+  push:
+    branches: [research/scheduling]
+  pull_request:
+    branches: [research/scheduling]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduling-cpu-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scheduling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASE: 1a3fb7cd087f7d95fcaf6034f43f8b748375fd98
+      GOMAXPROCS: "2"
+      GOFLAGS: -p=2
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - name: Prepare ignored test workspace
+        run: mkdir -p .linger-runtime
+      - name: Scheduling configuration, policy and native queue tests
+        run: pnpm --filter @linger/node-services exec vitest run tests/agent/dynamic-scheduling tests/agent/runner-gateway/dynamic-task-preemption.test.ts
+      - name: Agent static checks
+        run: |
+          pnpm --filter @linger/node-services typecheck
+          pnpm --filter @linger/node-services lint
+      - name: Python harness tests and published arithmetic
+        run: |
+          python3 -m unittest discover -s scripts/dynamic-scheduling -p 'test_*.py'
+          python3 scripts/dynamic-scheduling/check-published-data.py
+      - name: Persisted scheduling metadata tests
+        working-directory: apps/teamhub
+        run: go test ./internal/taskscheduling
+      - name: Repository checks
+        run: |
+          bash scripts/ci/check-changed-files.sh "$BASE" HEAD scripts/ci/app-linted-paths.txt
+          pnpm env:inventory:check
+          node scripts/check-doc-links.mjs
+          pnpm exec commitlint --from "$BASE" --to HEAD
+          git diff --check "$BASE" HEAD
+      # Keep the research branch's historical migration conflict visible.
+      # Do not convert a policy failure into a skipped or allowed failure.
+      - name: Upstream migration history
+        run: bash apps/teamhub/scripts/check-migration-history.sh "$BASE" HEAD

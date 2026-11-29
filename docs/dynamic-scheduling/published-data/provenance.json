@@ -1,0 +1,32 @@
+{
+  "kind": "public_derived_benchmark_data",
+  "source_version": "f9741000d4d3f625e335a56a7e8f82e47009158493ca5b99b01fe7cee8a9190b",
+  "scope": "Numeric data only. Original operational evidence, host paths, identities, credentials, screenshots and runtime archives remain private and unchanged. Public tables can be recomputed; native execution cannot be independently re-audited from this subset.",
+  "files": {
+    "trials.csv": {
+      "source_sha256": "2e44ec69356c8dacc240e3e6f116ad086baa9e412aa9356cb7de722716454aae",
+      "published_sha256": "63f1af1600794dbedc9e70194ebba344b03722491365d5a211efb99d16e95581",
+      "transformation": "Normalize CRLF to LF only; CSV values and row order unchanged"
+    },
+    "paired.csv": {
+      "source_sha256": "1a0d88b00974612c7e3d2a1d646f8163b13428a6ff21f7b1591bd09c40a7899d",
+      "published_sha256": "eb6c59135685c35e571cbcdc48a408e12e4c01867281b462054deed91f2a477c",
+      "transformation": "Normalize CRLF to LF only; CSV values and row order unchanged"
+    },
+    "paired-readout.csv": {
+      "source_sha256": "1a752c6320fcce4f28bee88fcb2e867418f57cde278689def905d67954dba98a",
+      "published_sha256": "ec0cf0079c2ddd02395f6fe2b2f9afddc1a4d2ac71ac0437a7a24ff45b8e84e4",
+      "transformation": "Normalize CRLF to LF only; CSV values and row order unchanged"
+    },
+    "summary.csv": {
+      "source_sha256": "569f229095eeb40f79e85919b2b6bb77ed1ec81a0b130b2cd9a9c8104d8efce2",
+      "published_sha256": "d263dc8bd454a337cf173f8c422f060a66c217c02a3ce386dc048570ed7d5e5c",
+      "transformation": "Normalize CRLF to LF only; CSV values and row order unchanged"
+    },
+    "attempts.csv": {
+      "source_sha256": "e7877af5f781c6d064788355eaba9ae7cf7e89ac61b61e7475cdbfc08f206f16",
+      "published_sha256": "98a742f5c5538fc584da9e9d6bcfb9f6f9c20cc421008eb4a5a46401552cefe0",
+      "transformation": "Select declared outcome and synthetic-label columns; omit host archive paths and absolute observation timestamps; normalize line endings to LF"
+    }
+  }
+}

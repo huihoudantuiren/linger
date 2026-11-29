@@ -45,3 +45,39 @@ __pycache__/
 /apps/computer/local-daemon/cmd/linger-computer-daemon/linger-computer-daemon
 
 .idea/
+
+# Local research environments and downloads (published numeric evidence stays tracked).
+.venv/
+venv/
+env/
+.conda/
+conda-env/
+__pypackages__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.nv/
+.cuda-cache/
+.huggingface/
+/models/
+/model-weights/
+/datasets/
+/data-cache/
+*.gguf
+*.safetensors
+*.ckpt
+.env.*.local
+*.pem.local
+*.key.local
+# Original operational evidence is private; reviewed tables live in published-data.
+/docs/dynamic-scheduling/results/
+/benchmark-runs/
+
+.env.*
+!.env.example
+
+# Local crash dumps can contain process memory.
+/core
+/core.*
+*.core

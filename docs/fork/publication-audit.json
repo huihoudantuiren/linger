@@ -1,0 +1,62 @@
+{
+  "status": "reviewed_source_publication_subset",
+  "source_files_identical_to_development": 150,
+  "original_staged_tree_unchanged": true,
+  "tracked_files": 6269,
+  "new_secret_pattern_matches": [],
+  "new_machine_specific_paths": [],
+  "upstream_test_fixture_exceptions": [
+    {
+      "path": "apps/computer/local-daemon/internal/provider/native/codex_fake_test.go",
+      "sha256": "b96e7b9006718b70946ac34a276ea5d60ebafcf8888b7a9ac80b3f289a3083c8",
+      "reason": "Unchanged upstream test-only fixture or redaction test"
+    },
+    {
+      "path": "apps/computer/local-daemon/internal/provider/native/codex_runtime_test.go",
+      "sha256": "92e14066f92ca829f2c01deaf8b71d4907f934071a28c4ecba332fc31865e699",
+      "reason": "Unchanged upstream test-only fixture or redaction test"
+    },
+    {
+      "path": "apps/computer/local-daemon/internal/provider/redact/sanitize_test.go",
+      "sha256": "c5a7c1f3952a627a11de4719d693f93cd07f95c311d3ac22380b8d42dd855964",
+      "reason": "Unchanged upstream test-only fixture or redaction test"
+    },
+    {
+      "path": "apps/node-services/tests/agent/fixtures/local-runner-stage-c-teamhub-fixture.mjs",
+      "sha256": "ef6d97e6d8f236845e6b919e8b7e37a03cb0434c472dbc6b03742bf518b699fa",
+      "reason": "Unchanged upstream test-only fixture or redaction test"
+    },
+    {
+      "path": "apps/node-services/tests/agent/fixtures/mcp-http2/localhost-key.pem",
+      "sha256": "7473e8870f792574310b0f47e33e59417360bcbfb6b27dabe18f8c41fbe0b181",
+      "reason": "Unchanged upstream test-only fixture or redaction test"
+    },
+    {
+      "path": "apps/node-services/tests/sensitive-text.test.ts",
+      "sha256": "92c56e993decbd3c9481ebb3a8ef70493cd3d0041ca9f8ee9cb577b75af6cc9a",
+      "reason": "Unchanged upstream test-only fixture or redaction test"
+    },
+    {
+      "path": "packages/local-installation/src/localmodels-failure.test.ts",
+      "sha256": "7deb932b249dcebbcfb16f522e9993f7507516e2e0b7004f9856e6041a0030d9",
+      "reason": "Unchanged upstream redaction fixture matched by initial credential-pattern scan"
+    }
+  ],
+  "large_files": [
+    {
+      "path": "assets/linger-story.mp4",
+      "bytes": 5744402,
+      "unchanged_upstream": true
+    },
+    {
+      "path": "assets/linger-story.webp",
+      "bytes": 6070684,
+      "unchanged_upstream": true
+    }
+  ],
+  "license_notice_dependency_manifests_unchanged": true,
+  "raw_operational_records_included": false,
+  "scope": "Tracked publication tree and changed source. Exact credential scan also performed privately. Existing upstream history is preserved, not rewritten; no binary/model distribution is being licensed here.",
+  "github_credential_exact_match_paths": [],
+  "final_tree_scan_passed": true
+}
