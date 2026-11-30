@@ -139,6 +139,12 @@ tests are not evidence of safe native Session interruption or crash recovery.
 
 ## Integration findings and next decision
 
+The follow-up [real Pi integration proof](pi-request-admission.md) now covers
+the pinned request hooks, native tool waiting and cancellation with owned CPU
+backends. It demonstrates that hook exceptions do not prevent dispatch and
+that local process exit does not establish backend completion. It adds no
+real-model performance claim.
+
 The local Pi extension already has `before_provider_headers` and
 `before_provider_request` hooks in
 [pi-mcp.mjs](../../apps/computer/tools/pi-mcp.mjs), currently used for prefix

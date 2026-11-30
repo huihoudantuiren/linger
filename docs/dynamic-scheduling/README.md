@@ -8,6 +8,7 @@ Computer Session boundaries. Scheduling is disabled by default.
 - [Real benchmark results and limitations](real-benchmark.md)
 - [Offline headroom diagnosis and controlled CPU sensitivity](offline-headroom.md)
 - [Tool-wait overlap: CPU protocol, stronger baselines and counterexamples](tool-wait-overlap.md)
+- [Request admission through real Pi processes: CPU integration proof](pi-request-admission.md)
 - [CPU and optional real-workflow reproduction](reproduce.md)
 - [Published numeric data provenance](published-data/provenance.json)
 - [Fork attribution and contribution boundaries](../fork/provenance.md)

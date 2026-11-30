@@ -98,6 +98,16 @@ headroom in its unchanged proxy epoch. This is not permission to use someone
 else's resources. The historical deployment's private files are not portable
 inputs and are intentionally absent from this fork.
 
+## Optional real Pi protocol checks with CPU backends
+
+The [native request-admission proof](pi-request-admission.md#reproduce-without-a-model-or-gpu)
+uses the installed Pi, existing Native Runtime, private child processes and
+owned loopback fake backends. It needs no GPU or shared model. Its optional
+`pi_integration` build tag is separate from ordinary Go unit tests; the
+document distinguishes the focused host-process run from the full Computer
+gate and its PID-namespace requirements. These cases verify protocol behavior,
+not performance or the complete TeamHub workflow.
+
 ## Evidence required in a performance PR
 
 Include exact before/after commits and configuration; native versus simulated
