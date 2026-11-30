@@ -30,6 +30,11 @@ and runtime-visible cost inputs, see [offline headroom](offline-headroom.md).
 It also documents the read-only diagnostic for an existing qualified pilot.
 Neither is a new measured speedup or a causal replay of the native workflow.
 
+[Tool-wait overlap](tool-wait-overlap.md) adds a separate asynchronous CPU
+protocol experiment with fixed mock model replies, real private file effects,
+and a serial request gate. It compares one, two and three admitted workflows
+and includes cancellation/cleanup tests. It never contacts a shared model.
+
 ## Recheck the published numbers
 
 ```bash

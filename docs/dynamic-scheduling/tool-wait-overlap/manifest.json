@@ -1,0 +1,387 @@
+{
+  "evidence": "CPU_async_mock_backend_and_real_private_file_effects_NOT_LLM_performance",
+  "baseCommit": "66c034590726d5f34b9c34e044c99554db814159",
+  "node": "v26.5.0",
+  "repeats": 5,
+  "physicalModelSlots": 1,
+  "cleanupMs": 0,
+  "fixtures": [
+    {
+      "id": "model-only",
+      "tasks": [
+        {
+          "id": "A",
+          "arrivalMs": 0,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "arrivalMs": 0,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "arrivalMs": 0,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tool-heavy",
+      "tasks": [
+        {
+          "id": "A",
+          "arrivalMs": 0,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "arrivalMs": 0,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "arrivalMs": 0,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed-urgent",
+      "tasks": [
+        {
+          "id": "A",
+          "arrivalMs": 0,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 80
+            },
+            {
+              "modelMs": 40,
+              "toolMs": 0
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "arrivalMs": 20,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 25,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 25,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 25,
+              "toolMs": 0
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "arrivalMs": 60,
+          "priority": 95,
+          "turns": [
+            {
+              "modelMs": 20,
+              "toolMs": 20
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 0
+            }
+          ],
+          "urgent": true
+        }
+      ]
+    },
+    {
+      "id": "no-arrival-overlap",
+      "tasks": [
+        {
+          "id": "A",
+          "arrivalMs": 0,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 0
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "arrivalMs": 220,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 0
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "arrivalMs": 440,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dependent-workflows",
+      "tasks": [
+        {
+          "id": "A",
+          "arrivalMs": 0,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 0
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "arrivalMs": 0,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 0
+            }
+          ],
+          "dependsOn": ["A"]
+        },
+        {
+          "id": "C",
+          "arrivalMs": 0,
+          "priority": 50,
+          "turns": [
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 40
+            },
+            {
+              "modelMs": 20,
+              "toolMs": 0
+            }
+          ],
+          "dependsOn": ["B"]
+        }
+      ]
+    }
+  ],
+  "arms": [
+    {
+      "id": "operation-serial",
+      "operationSlots": 1,
+      "requestPriority": false
+    },
+    {
+      "id": "overlap-two-fifo",
+      "operationSlots": 2,
+      "requestPriority": false
+    },
+    {
+      "id": "overlap-all-fifo",
+      "operationSlots": 3,
+      "requestPriority": false
+    },
+    {
+      "id": "overlap-all-priority",
+      "operationSlots": 3,
+      "requestPriority": true
+    }
+  ],
+  "sourceSha256": {
+    "tool-wait-benchmark.ts": "ff373bd9d0d5a04a9b4adf5a1711193cd631378bec04663fea342a097c86e4e6",
+    "model-queue.ts": "4260f581bbc8d978944155b9b5057733ef6f2db9ef5fcc0fe6263d592e95a5ef",
+    "model-tasks.ts": "2add361e82928a25a1f117274502c3536066c63b201920d917843ee00a2aa8b2"
+  },
+  "limitations": [
+    "Fixed timer-based model replies, no LLM, GPU, native Computer, Session or production service execution.",
+    "All arms include the same serial physical request gate; only admitted Task count and per-request ordering vary.",
+    "File effects are private and independent except for explicit fixture dependencies. Arbitrary user tools may not be safe to overlap.",
+    "A start adapter must expose a true physical-stop acknowledgement, including after errors; native Pi has not been integrated with this adapter.",
+    "Unknown termination retains the permit. This is not a complete production timeout, disconnect or recovery protocol.",
+    "No oracle progress, batching, model-content variation, cache effects, process memory costs or controller RPC delays are modeled.",
+    "Five ordered rounds on one shared host; timing summaries are descriptive, not evidence of real-workload gains or confidence intervals."
+  ]
+}
