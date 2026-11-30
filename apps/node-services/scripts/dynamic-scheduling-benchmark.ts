@@ -13,6 +13,7 @@ import {
   defaultPriorityConfig,
   scorePriority,
   selectPreemptionCandidate,
+  type PreemptionConfig,
 } from "../src/agent/dynamic-scheduling/policy.js";
 import { isMainModule } from "../src/paths.js";
 
@@ -49,6 +50,15 @@ export type Strategy =
   | "no_resource"
   | "explicit_only"
   | "no_cooldown";
+/** A sensitivity screen, not a replay of the native Runtime. Supplying this
+ * removes oracle progress/remaining-time inputs and uses production scoring
+ * horizons. The original benchmark remains unchanged when it is omitted. */
+export interface SensitivityControls {
+  preemption: PreemptionConfig;
+  cleanupMs: number;
+  refreshEveryMs: number;
+  resumeTokens?: number;
+}
 interface SimulationTask {
   input: SyntheticTask;
   priority: RunPriority;
@@ -63,6 +73,7 @@ interface SimulationTask {
   lastPreemptedAtMs?: number;
   cleanupAtMs?: number;
   writes: number;
+  appliedEventAtMs?: number;
 }
 interface TraceRow {
   atMs: number;
@@ -94,7 +105,7 @@ export interface BenchmarkResult {
   starvationRate: number;
   recomputedTokens: null;
   totalTokens: null;
-  syntheticRecomputedTokens: number;
+  syntheticRecomputedTokens: number | null;
   duplicateToolWrites: number;
   gpuUtilization: null;
   kvCacheUsage: null;
@@ -125,7 +136,38 @@ export async function simulateScenario(
   scenario: Scenario,
   strategy: Strategy,
   seed = 1,
+  controls?: SensitivityControls,
 ): Promise<BenchmarkResult> {
+  if (controls) {
+    if (
+      scenario.hardLimit !== 1 ||
+      scenario.overloadUntilMs !== undefined ||
+      !["native", "proposed"].includes(strategy) ||
+      !scenario.tasks.length ||
+      [controls.cleanupMs, controls.refreshEveryMs].some(
+        (value) => !Number.isInteger(value / tickMs) || value < tickMs,
+      ) ||
+      scenario.tasks.some(
+        (task) =>
+          !Number.isInteger(task.arrivalMs / tickMs) ||
+          task.arrivalMs < 0 ||
+          !Number.isInteger(task.durationMs / tickMs) ||
+          task.durationMs <= 0,
+      ) ||
+      new Set(scenario.tasks.map((task) => task.id)).size !==
+        scenario.tasks.length ||
+      scenario.events.some(
+        (event, index) =>
+          !Number.isInteger(event.atMs / tickMs) ||
+          event.atMs < 0 ||
+          event.atMs < (scenario.events[index - 1]?.atMs ?? 0) ||
+          !scenario.tasks.some(
+            (task) => task.id === event.taskId && task.arrivalMs <= event.atMs,
+          ),
+      )
+    )
+      throw new Error("Sensitivity fixtures require serial, tick-aligned work");
+  }
   const wallStart = performance.now();
   let now = 0;
   let callbackPriority: number | undefined;
@@ -228,11 +270,25 @@ export async function simulateScenario(
         task.lease = undefined;
       }
     }
+    const appliedEvents: SimulationTask[] = [];
     for (const task of tasks) {
-      if (dynamic && (!task.input.kind || task.input.kind === "task")) {
+      if (
+        dynamic &&
+        (!task.input.kind || task.input.kind === "task") &&
+        (!controls ||
+          task.status === "new" ||
+          now % controls.refreshEveryMs === 0)
+      ) {
+        const latest = scenario.events
+          .filter(
+            (event) => event.taskId === task.input.id && event.atMs <= now,
+          )
+          .at(-1);
         task.score = scorePriority(
           {
-            basePriority: task.input.priority,
+            basePriority: controls
+              ? (latest?.priority ?? task.input.priority)
+              : task.input.priority,
             waitingMs: strategy === "no_aging" ? 0 : task.waitingMs,
             deadlineMs:
               now >= (task.input.deadlineActivatedAtMs ?? 0)
@@ -240,18 +296,19 @@ export async function simulateScenario(
                 : undefined,
           },
           now,
-          {
-            ...defaultPriorityConfig,
-            agingHorizonMs: 30_000,
-            starvationAfterMs: starvationMs,
-          },
+          controls
+            ? defaultPriorityConfig
+            : {
+                ...defaultPriorityConfig,
+                agingHorizonMs: 30_000,
+                starvationAfterMs: starvationMs,
+              },
         ).effectivePriority;
-        const latest = scenario.events
-          .filter(
-            (event) => event.taskId === task.input.id && event.atMs <= now,
-          )
-          .at(-1);
-        if (latest) task.score = latest.priority;
+        if (latest && !controls) task.score = latest.priority;
+        if (controls && latest && latest.atMs !== task.appliedEventAtMs) {
+          task.appliedEventAtMs = latest.atMs;
+          appliedEvents.push(task);
+        }
         task.priority.setTaskScore(task.score);
       }
       if (task.status === "new" && task.input.arrivalMs <= now) enqueue(task);
@@ -261,7 +318,9 @@ export async function simulateScenario(
       record(
         task,
         dynamic
-          ? "priority_event_applied"
+          ? controls
+            ? "priority_event_received"
+            : "priority_event_applied"
           : "priority_event_unsupported_by_baseline",
       );
       if (event.priority >= 80)
@@ -271,6 +330,7 @@ export async function simulateScenario(
           ...(task.status === "running" ? { resourceAtMs: now } : {}),
         });
     }
+    for (const task of appliedEvents) record(task, "priority_event_applied");
     await settle();
     queue.refreshEndpoint(endpoint);
     await settle();
@@ -300,12 +360,16 @@ export async function simulateScenario(
             startedAtMs: task.startedAtMs,
             preemptionCount: task.preemptions,
             lastPreemptedAtMs: task.lastPreemptedAtMs,
-            progress: 1 - task.remainingMs / task.input.durationMs,
-            estimatedRemainingMs: task.remainingMs,
-            resumeTokens: 1_000,
+            ...(controls
+              ? { resumeTokens: controls.resumeTokens }
+              : {
+                  progress: 1 - task.remainingMs / task.input.durationMs,
+                  estimatedRemainingMs: task.remainingMs,
+                  resumeTokens: 1_000,
+                }),
           })),
           now,
-          {
+          controls?.preemption ?? {
             ...defaultPreemptionConfig,
             lambda: strategy === "no_cost" ? 0 : defaultPreemptionConfig.lambda,
             cooldownMs:
@@ -322,7 +386,7 @@ export async function simulateScenario(
         victim.status = "preempting";
         victim.preemptions++;
         victim.lastPreemptedAtMs = now;
-        victim.cleanupAtMs = now + tickMs;
+        victim.cleanupAtMs = now + (controls?.cleanupMs ?? tickMs);
         record(victim, "synthetic_yield_requested");
       }
     }
@@ -370,11 +434,14 @@ export async function simulateScenario(
     preemptions,
     resumeSuccessRate: preemptions ? resumes / preemptions : null,
     starvationRate:
-      tasks.filter((task) => task.waitingMs >= starvationMs).length /
-      tasks.length,
+      tasks.filter(
+        (task) =>
+          task.waitingMs >=
+          (controls ? defaultPriorityConfig.starvationAfterMs : starvationMs),
+      ).length / tasks.length,
     recomputedTokens: null,
     totalTokens: null,
-    syntheticRecomputedTokens: preemptions * 1_000,
+    syntheticRecomputedTokens: controls ? null : preemptions * 1_000,
     duplicateToolWrites: tasks.reduce(
       (sum, task) => sum + Math.max(0, task.writes - 1),
       0,

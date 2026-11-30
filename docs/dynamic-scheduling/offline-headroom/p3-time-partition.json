@@ -1,0 +1,259 @@
+{
+  "kind": "offline_serial_pilot_time_partition",
+  "sample_count": 1,
+  "diagnostic_source_sha256": "d75f2108b924571bc449a3f2c9fafca293b13c90fdb81b4e44a56daedf4fc360",
+  "input_sha256": {
+    "proof": "58aa8459fdb708c3f1f5efd387f4dcb09f5e9e8eea82b7807d841406da4e20a9",
+    "metrics": "c046db4dd2c7ec5ed2cf068a95183b4bcebf622ca0a93fbf9e3d49d92bd653f8",
+    "trial": "2b342ac1657731e89bdff562fdd1c52a337cbbe52ba0b90578fbe10edbfeebe4",
+    "audit": "dd90eac2d40ce5ee9ebde39dee6866d0a3b35aa66680710624ca54bceb01e9b2",
+    "requests": "0b46ec97715c92f83cff9770e651cf0770c55a36adfb9778414e73bf3ddd86f0"
+  },
+  "log_sources": [
+    {
+      "sha256": "f40a0d6659f584ba8ed6e7b87c84477b230317482556bd7df56b3242931728bf",
+      "bytes": 7551481
+    },
+    {
+      "sha256": "98d93d8f27a41ccaeb0fabf57a61c2a41ffe5083ccd5188687d76105b17769c4",
+      "bytes": 39795
+    },
+    {
+      "sha256": "7acf9b6323e207dab84d509a998b657445d6dd6c74897dd625f58db210a23982",
+      "bytes": 35606
+    },
+    {
+      "sha256": "2b6c4f9591bf30af90bc058c66ec49db145d9bda50ebd96e8dd2d17eb571aa6e",
+      "bytes": 10485486
+    },
+    {
+      "sha256": "2b8b1bff143eb0a4a2d98187e07c8116c4cf151a20531f686341b127344b203d",
+      "bytes": 10485447
+    },
+    {
+      "sha256": "2b6c4f9591bf30af90bc058c66ec49db145d9bda50ebd96e8dd2d17eb571aa6e",
+      "bytes": 10485486
+    },
+    {
+      "sha256": "2b8b1bff143eb0a4a2d98187e07c8116c4cf151a20531f686341b127344b203d",
+      "bytes": 10485447
+    },
+    {
+      "sha256": "2b55d2814ed2228936bf5524e65ee3d91c05e784952a9d313f34517a0ea35eb5",
+      "bytes": 10485602
+    },
+    {
+      "sha256": "2b6c4f9591bf30af90bc058c66ec49db145d9bda50ebd96e8dd2d17eb571aa6e",
+      "bytes": 10485486
+    },
+    {
+      "sha256": "2b8b1bff143eb0a4a2d98187e07c8116c4cf151a20531f686341b127344b203d",
+      "bytes": 10485447
+    },
+    {
+      "sha256": "5257c9fa029fb6d2b02f4fea9f863c97a7d571e698c1be2e7cf7cd995881583d",
+      "bytes": 10485556
+    },
+    {
+      "sha256": "636574266e5962d647ce6b47cbe6a007a5a69dbffd89e17a5f4c0062ce3260ee",
+      "bytes": 10485597
+    },
+    {
+      "sha256": "754d893079a1e0d5e351f62d2b2013decacabe371e7f6fa8e0452f8663937333",
+      "bytes": 10485405
+    },
+    {
+      "sha256": "99bbe169c1332e1a854f546f3b4609a7697d6e679facc7374b4564ea1a1616e3",
+      "bytes": 10485632
+    },
+    {
+      "sha256": "a79874a19abfc573aaf16ffbd089f10cac61736cdcdac711c1faf4eb0597600a",
+      "bytes": 10485540
+    },
+    {
+      "sha256": "753b880e8c5da4d07a8f5938af1d48ddf840be84a6290e7f1ad2029301f7ef75",
+      "bytes": 3214246
+    }
+  ],
+  "workflow_ms": 132734,
+  "task_window_ms": 98282,
+  "proxy_requests": 41,
+  "task_proxy_requests": 20,
+  "operation_count": 10,
+  "tool_status_counts": {
+    "returned": 34,
+    "unreturned": 1
+  },
+  "cancelled_proxy_tails_after_operation": [
+    {
+      "role": "A",
+      "duration_ms": 205
+    }
+  ],
+  "wall_time_ms": {
+    "other": 727,
+    "queue_without_observed_operation": 7,
+    "operation_without_proxy_or_tool": 9663,
+    "proxy_meta": 31072,
+    "tool_meta": 6520,
+    "proxy_task": 40395,
+    "tool_task": 27997,
+    "tool_unreturned": 90,
+    "post_operation_tail": 16263
+  },
+  "waiting_overlap_ms": {
+    "queue_without_observed_operation": 7,
+    "tool_meta": 3511,
+    "operation_without_proxy_or_tool": 6426,
+    "proxy_meta": 14981,
+    "proxy_task": 32156,
+    "tool_task": 21698,
+    "tool_unreturned": 90
+  },
+  "queue_wait_sum_ms": 117378,
+  "queue_wait_union_ms": 78869,
+  "roles": {
+    "A": {
+      "operations": 3,
+      "first_queue_ms": 5927,
+      "later_queue_ms": 17429,
+      "operation_span_ms": 41646
+    },
+    "B": {
+      "operations": 2,
+      "first_queue_ms": 62584,
+      "later_queue_ms": 7228,
+      "operation_span_ms": 22422
+    },
+    "C": {
+      "operations": 1,
+      "first_queue_ms": 16195,
+      "later_queue_ms": 0,
+      "operation_span_ms": 11864
+    },
+    "Meta": {
+      "operations": 4,
+      "first_queue_ms": 1,
+      "later_queue_ms": 8014,
+      "operation_span_ms": 39804
+    }
+  },
+  "operations": [
+    {
+      "role": "Meta",
+      "ready_ms": 415,
+      "acquired_ms": 416,
+      "created_ms": 417,
+      "finished_ms": 21090,
+      "queued_ms": 1,
+      "outcome": "operation.completed"
+    },
+    {
+      "role": "A",
+      "ready_ms": 15164,
+      "acquired_ms": 21091,
+      "created_ms": 21092,
+      "finished_ms": 36526,
+      "queued_ms": 5927,
+      "outcome": "operation.cancelled"
+    },
+    {
+      "role": "C",
+      "ready_ms": 20332,
+      "acquired_ms": 36527,
+      "created_ms": 36528,
+      "finished_ms": 48391,
+      "queued_ms": 16195,
+      "outcome": "operation.completed"
+    },
+    {
+      "role": "A",
+      "ready_ms": 36621,
+      "acquired_ms": 48392,
+      "created_ms": 48402,
+      "finished_ms": 50271,
+      "queued_ms": 11771,
+      "outcome": "operation.cancelled"
+    },
+    {
+      "role": "Meta",
+      "ready_ms": 48717,
+      "acquired_ms": 50272,
+      "created_ms": 50274,
+      "finished_ms": 56011,
+      "queued_ms": 1555,
+      "outcome": "operation.completed"
+    },
+    {
+      "role": "A",
+      "ready_ms": 50354,
+      "acquired_ms": 56012,
+      "created_ms": 56021,
+      "finished_ms": 80344,
+      "queued_ms": 5658,
+      "outcome": "operation.completed"
+    },
+    {
+      "role": "B",
+      "ready_ms": 17761,
+      "acquired_ms": 80345,
+      "created_ms": 80346,
+      "finished_ms": 87119,
+      "queued_ms": 62584,
+      "outcome": "operation.cancelled"
+    },
+    {
+      "role": "Meta",
+      "ready_ms": 80661,
+      "acquired_ms": 87120,
+      "created_ms": 87122,
+      "finished_ms": 94436,
+      "queued_ms": 6459,
+      "outcome": "operation.completed"
+    },
+    {
+      "role": "B",
+      "ready_ms": 87208,
+      "acquired_ms": 94436,
+      "created_ms": 94443,
+      "finished_ms": 110084,
+      "queued_ms": 7228,
+      "outcome": "operation.completed"
+    },
+    {
+      "role": "Meta",
+      "ready_ms": 110396,
+      "acquired_ms": 110396,
+      "created_ms": 110398,
+      "finished_ms": 116471,
+      "queued_ms": 0,
+      "outcome": "operation.completed"
+    }
+  ],
+  "urgent": [
+    {
+      "task": "C",
+      "admission_ms": 2348,
+      "completion_ms": 14211
+    }
+  ],
+  "observed_cost_decisions": [
+    {
+      "at_ms": 36469,
+      "cost": 64.67437744140625,
+      "gain": 12.68281127929675
+    }
+  ],
+  "limitations": [
+    "One qualified artificial pilot, not natural arrival statistics or a policy comparison.",
+    "Proxy time includes networking, backend waiting and inference; it is not GPU compute time.",
+    "Acquire-through-finish spans do not establish continuous GPU or lease occupancy; suspension is not inferred.",
+    "Only acquired waits are observed; cancelled-before-acquisition waits may be absent.",
+    "Queue waits overlap; neither their sum nor union is removable elapsed time.",
+    "Tool intervals use Agent receipt times. Unreturned calls are censored at Operation release.",
+    "Waiting during tool intervals is opportunity to investigate, not proven safe overlap or speedup.",
+    "Post-operation tail includes required verification; removing it changes the protocol.",
+    "Non-Task requests use the original label/window attribution, checked against Meta Operation coverage.",
+    "Raw logs are private; hashes and reviewed numeric summaries do not replace the full evidence."
+  ]
+}

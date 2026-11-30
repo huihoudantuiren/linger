@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Agentix (earlier Autellix)",
+    "evidence": "NSDI 2026",
+    "url": "https://www.usenix.org/conference/nsdi26/presentation/luo",
+    "relevance": "Program attained service, critical paths, engine-level scheduling and locality; compare against an optimized baseline under matched latency constraints."
+  },
+  {
+    "title": "Parrot",
+    "evidence": "OSDI 2024",
+    "url": "https://www.usenix.org/conference/osdi24/presentation/lin-chaofan",
+    "relevance": "Expose cross-call dependencies; request priority alone omits workflow information."
+  },
+  {
+    "title": "FastServe",
+    "evidence": "NSDI 2026",
+    "url": "https://www.usenix.org/conference/nsdi26/presentation/wu-bingyang",
+    "relevance": "Token-iteration preemption and GPU/host state management; different control authority from interrupting a native Agent operation."
+  },
+  {
+    "title": "Sarathi-Serve",
+    "evidence": "OSDI 2024",
+    "url": "https://www.usenix.org/conference/osdi24/presentation/agrawal",
+    "relevance": "Chunked prefill and batching change service efficiency; unavailable to the current external Task scheduler."
+  },
+  {
+    "title": "DistServe",
+    "evidence": "OSDI 2024",
+    "url": "https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin",
+    "relevance": "Prefill/decode disaggregation and SLO-constrained serving capacity; requires owned cluster placement."
+  },
+  {
+    "title": "QoServe",
+    "evidence": "ASPLOS 2026",
+    "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2025/10/QoServe_CC_final_v2.pdf",
+    "relevance": "QoS classes, dynamic chunking, selective preemption and overload handling; urgent latency, fairness and capacity are distinct objectives."
+  },
+  {
+    "title": "JITServe",
+    "evidence": "NSDI 2026",
+    "url": "https://www.usenix.org/conference/nsdi26/presentation/zhang-wei",
+    "relevance": "SLO goodput with uncertainty-aware service estimates and batch control; pessimistic constants alone are not calibrated estimates."
+  },
+  {
+    "title": "Virtual Token Counter",
+    "evidence": "OSDI 2024",
+    "url": "https://www.usenix.org/conference/osdi24/presentation/sheng",
+    "relevance": "Service-based fairness for backlogged clients; token fairness is not identical to workflow slowdown."
+  },
+  {
+    "title": "Helium",
+    "evidence": "2026 preprint",
+    "url": "https://arxiv.org/html/2603.16104v1",
+    "relevance": "Workflow plans, reuse, caching and batch-aware scheduling; broad headline speedups must be separated from stronger baseline comparisons."
+  },
+  {
+    "title": "TOPAS",
+    "evidence": "2026 preprint",
+    "url": "https://arxiv.org/abs/2608.25523",
+    "relevance": "Joint longest-path progress and prefix retention in SGLang; needs cache-state control."
+  },
+  {
+    "title": "Duru",
+    "evidence": "2026-11 preprint",
+    "url": "https://arxiv.org/abs/2611.23558",
+    "relevance": "Agent slowdown relative to standalone execution; useful measurement direction, not a validated improvement for Linger."
+  },
+  {
+    "title": "Decoupling Readiness from Release",
+    "evidence": "2026-09 preprint",
+    "url": "https://arxiv.org/html/2609.10964v1",
+    "relevance": "External turn release under congestion; uses matched trace replay and one fixed arrival seed per point, so treat reported gains cautiously."
+  },
+  {
+    "title": "vLLM optimization",
+    "evidence": "Official documentation, accessed 2026-11-29",
+    "url": "https://docs.vllm.ai/en/stable/configuration/optimization/",
+    "relevance": "Preemption can require recomputation and worsen latency; distinguish engine memory-pressure handling from user urgency."
+  },
+  {
+    "title": "Dynamo / SGLang agent workloads",
+    "evidence": "Official documentation, accessed 2026-11-29",
+    "url": "https://docs.nvidia.com/dynamo/latest/knowledge-base/modular-components/backends/sg-lang/agents-on-sg-lang",
+    "relevance": "Queue priority, cache eviction and session control require explicit engine capabilities; hints alone do not confer control."
+  },
+  {
+    "title": "Ray Serve LLM routing",
+    "evidence": "Official documentation, accessed 2026-11-29",
+    "url": "https://docs.ray.io/en/latest/serve/llm/architecture/routing-policies.html",
+    "relevance": "Balances locality against queue load across replicas; cannot infer benefits with one controlled endpoint."
+  },
+  {
+    "title": "Anthropic multi-agent research system",
+    "evidence": "Engineering report, 2025",
+    "url": "https://www.anthropic.com/research/multi-agent-research-system",
+    "relevance": "Parallelism and model/tool work have workload-specific latency and token tradeoffs; delegation is not free."
+  }
+]

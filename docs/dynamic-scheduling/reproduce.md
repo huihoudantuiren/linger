@@ -25,6 +25,11 @@ There are no independent random samples. The output contains task traces,
 policy settings, completion/waiting metrics and starvation observations. It does
 not measure LLM token generation, GPU utilization, KV memory or live recovery.
 
+For a separate four-policy sensitivity screen using production scoring horizons
+and runtime-visible cost inputs, see [offline headroom](offline-headroom.md).
+It also documents the read-only diagnostic for an existing qualified pilot.
+Neither is a new measured speedup or a causal replay of the native workflow.
+
 ## Recheck the published numbers
 
 ```bash

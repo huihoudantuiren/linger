@@ -6,6 +6,7 @@ Computer Session boundaries. Scheduling is disabled by default.
 
 - [Algorithm and safety boundaries](algorithm.md)
 - [Real benchmark results and limitations](real-benchmark.md)
+- [Offline headroom diagnosis and controlled CPU sensitivity](offline-headroom.md)
 - [CPU and optional real-workflow reproduction](reproduce.md)
 - [Published numeric data provenance](published-data/provenance.json)
 - [Fork attribution and contribution boundaries](../fork/provenance.md)
