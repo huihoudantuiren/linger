@@ -35,6 +35,14 @@ protocol experiment with fixed mock model replies, real private file effects,
 and a serial request gate. It compares one, two and three admitted workflows
 and includes cancellation/cleanup tests. It never contacts a shared model.
 
+[KV persistence and static warm-up](kv-offload-and-warmup.md) adds an opt-in
+real-model CPU experiment with pinned Qwen3-0.6B and llama.cpp artifacts. It
+compares native RAM caching, forced recomputation, manual save/restore,
+tool-time prefetch and static warm-up, including warm-up cost. Its owned Unix
+socket cannot target a shared server. The report also documents a read-only
+cache-counter audit of an existing qualified trace. Neither is a GPU offload
+or full-workflow speedup claim; model execution is outside default CI.
+
 ## Recheck the published numbers
 
 ```bash

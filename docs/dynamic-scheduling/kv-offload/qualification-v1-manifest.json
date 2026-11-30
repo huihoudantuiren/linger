@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "planned": 6,
+    "attempted": 5,
+    "passed": 4,
+    "failed": 1,
+    "not_run": 1,
+    "attempted_inference_calls": 13
+  },
+  "plan": {
+    "rounds": 1,
+    "arms": [
+      "native-ram",
+      "recompute",
+      "offload-demand",
+      "offload-prefetch",
+      "warm-native-ram",
+      "warm-offload-prefetch"
+    ],
+    "planned": 6,
+    "source_sha256": "ad08eafd48e5a748ccb99cc7acc27feed4dc08d3f7f9d6bd8f39bbfb2f458c2b",
+    "tool_source_sha256": "cd99dd89331a30d2e68819a9c4679408ee99e34ae55b14abf48a246a8b924882",
+    "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+    "scope": "real CPU model/KV state; no GPU transfer or full Linger workflow claim"
+  },
+  "incomplete": true,
+  "statistics": "Medians and geometric means of paired ratios; ranges are descriptive, not confidence intervals",
+  "scope": "CPU inference and buffered KV persistence; no GPU transfer or full Linger speedup claim"
+}

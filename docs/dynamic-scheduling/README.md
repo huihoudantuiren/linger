@@ -11,6 +11,7 @@ Computer Session boundaries. Scheduling is disabled by default.
 - [Request admission through real Pi processes: CPU integration proof](pi-request-admission.md)
 - [Tool execution literature: dependency graphs, asynchronous calls and resource limits](tool-related-work.md)
 - [Real SQLite tools with scripted inference: batching, overlap and counterexamples](tool-granularity-results.md)
+- [KV persistence and warm-up: real CPU inference, native-cache baseline and historical cache counters](kv-offload-and-warmup.md)
 - [CPU and optional real-workflow reproduction](reproduce.md)
 - [Published numeric data provenance](published-data/provenance.json)
 - [Fork attribution and contribution boundaries](../fork/provenance.md)

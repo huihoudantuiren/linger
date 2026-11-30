@@ -1,0 +1,48 @@
+{
+  "input_sha256": {
+    "proof": "58aa8459fdb708c3f1f5efd387f4dcb09f5e9e8eea82b7807d841406da4e20a9",
+    "metrics": "c046db4dd2c7ec5ed2cf068a95183b4bcebf622ca0a93fbf9e3d49d92bd653f8",
+    "trial": "2b342ac1657731e89bdff562fdd1c52a337cbbe52ba0b90578fbe10edbfeebe4",
+    "audit": "dd90eac2d40ce5ee9ebde39dee6866d0a3b35aa66680710624ca54bceb01e9b2",
+    "requests": "0b46ec97715c92f83cff9770e651cf0770c55a36adfb9778414e73bf3ddd86f0"
+  },
+  "partition_sha256": "2413143644436501ba1180f888c548309e5d77c8a52563729e1c546249cb9a02",
+  "audit_source_sha256": "bda37cc438dd6f852ddea218bfaa4b01b2ccd55c3f35c8c1ba9d4701482a8a15",
+  "summary": {
+    "all": {
+      "requests": 41,
+      "with_usage": 39,
+      "without_usage": 2,
+      "prompt_tokens_with_usage": 481658,
+      "cached_tokens_with_usage": 448981,
+      "uncached_tokens_with_usage": 32677,
+      "token_weighted_cached_fraction": 0.932157256808773,
+      "median_request_cached_fraction": 0.9897630886224043,
+      "requests_with_zero_cached_tokens": 0
+    },
+    "Task": {
+      "requests": 20,
+      "with_usage": 18,
+      "without_usage": 2,
+      "prompt_tokens_with_usage": 173679,
+      "cached_tokens_with_usage": 153333,
+      "uncached_tokens_with_usage": 20346,
+      "token_weighted_cached_fraction": 0.8828528492218403,
+      "median_request_cached_fraction": 0.982106089125689,
+      "requests_with_zero_cached_tokens": 0
+    },
+    "Meta": {
+      "requests": 21,
+      "with_usage": 21,
+      "without_usage": 0,
+      "prompt_tokens_with_usage": 307979,
+      "cached_tokens_with_usage": 295648,
+      "uncached_tokens_with_usage": 12331,
+      "token_weighted_cached_fraction": 0.9599615558203644,
+      "median_request_cached_fraction": 0.99104797641383,
+      "requests_with_zero_cached_tokens": 0
+    }
+  },
+  "scope": "Reported cached prompt tokens in one historical qualification; not KV location, transfer savings or an A/B result",
+  "missing_usage": "Retained as unknown, excluded only from token-fraction denominator"
+}
