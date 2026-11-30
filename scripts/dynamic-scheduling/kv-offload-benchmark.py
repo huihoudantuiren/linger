@@ -82,13 +82,17 @@ class OwnedServer:
             raise ValueError("choose a short owned temporary parent for the Unix socket")
         self.states = self.directory / "states"
         self.states.mkdir(mode=0o700)
+        cache_ram_mib = getattr(self.args, "cache_ram_mib", 128)
+        if type(cache_ram_mib) is not int or not 1 <= cache_ram_mib <= 128:
+            self.temporary.cleanup()
+            raise ValueError("owned native RAM cache must be between 1 and 128 MiB")
         command = [str(self.args.server), "--model", str(self.args.model),
                    "--host", str(self.socket), "--offline", "--no-webui",
                    "--device", "none", "--n-gpu-layers", "0", "--no-kv-offload",
                    "--threads", "1", "--threads-batch", "1", "--threads-http", "2",
                    "--poll", "0", "--poll-batch", "0", "--parallel", "1",
                    "--ctx-size", "1024", "--batch-size", "128", "--ubatch-size", "128",
-                   "--cache-ram", "128" if self.native_ram else "0",
+                   "--cache-ram", str(cache_ram_mib) if self.native_ram else "0",
                    "--cache-idle-slots" if self.native_ram else "--no-cache-idle-slots",
                    "--slots", "--slot-save-path", str(self.states), "--n-predict", "4"]
         environment = {k: v for k, v in os.environ.items() if not k.startswith("LLAMA_ARG_")}

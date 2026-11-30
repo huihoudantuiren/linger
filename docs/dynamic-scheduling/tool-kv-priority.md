@@ -4,7 +4,10 @@ This optional policy adjusts the existing Task `RunPriority` using native
 tool events and reported cache-read counters. It is **disabled by default**.
 It changes existing queue ordering and safe-yield decisions; it does not
 create a second queue, execute tools itself, or manipulate backend KV state.
-No new overall performance gain is established by this implementation.
+No complete Linger workflow speedup is established by this implementation.
+The subsequent [capacity experiment](cache-priority-results.md) observed lower
+total time with a constrained native cache and higher cold-Task latency;
+its measured matrix is incomplete and does not establish a general speedup.
 
 The [KV experiment](kv-offload-and-warmup.md) found substantial existing cache
 reuse and no stable combined-offload benefit over native RAM caching. This

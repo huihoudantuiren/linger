@@ -13,6 +13,7 @@ Computer Session boundaries. Scheduling is disabled by default.
 - [Real SQLite tools with scripted inference: batching, overlap and counterexamples](tool-granularity-results.md)
 - [KV persistence and warm-up: real CPU inference, native-cache baseline and historical cache counters](kv-offload-and-warmup.md)
 - [Optional dynamic priority from tool boundaries and cache-read history](tool-kv-priority.md)
+- [Cache-sensitive ordering: real CPU gains under constrained capacity, tradeoffs and incomplete measurements](cache-priority-results.md)
 - [CPU and optional real-workflow reproduction](reproduce.md)
 - [Published numeric data provenance](published-data/provenance.json)
 - [Fork attribution and contribution boundaries](../fork/provenance.md)
