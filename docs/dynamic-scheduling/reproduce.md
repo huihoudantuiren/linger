@@ -108,6 +108,13 @@ document distinguishes the focused host-process run from the full Computer
 gate and its PID-namespace requirements. These cases verify protocol behavior,
 not performance or the complete TeamHub workflow.
 
+The subsequent [tool-granularity experiment](tool-granularity-results.md#evidence-and-reproduction)
+uses actual bounded SQLite tools and scripted model responses to compare native
+batching with workflow overlap. It has an additional `pi_tool_benchmark` tag,
+requires a fresh result directory and preserves every failed or unrun cell.
+It remains opt-in CPU work, outside the default CI; it does not measure a real
+model or change the production scheduler.
+
 ## Evidence required in a performance PR
 
 Include exact before/after commits and configuration; native versus simulated

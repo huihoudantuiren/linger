@@ -9,6 +9,8 @@ Computer Session boundaries. Scheduling is disabled by default.
 - [Offline headroom diagnosis and controlled CPU sensitivity](offline-headroom.md)
 - [Tool-wait overlap: CPU protocol, stronger baselines and counterexamples](tool-wait-overlap.md)
 - [Request admission through real Pi processes: CPU integration proof](pi-request-admission.md)
+- [Tool execution literature: dependency graphs, asynchronous calls and resource limits](tool-related-work.md)
+- [Real SQLite tools with scripted inference: batching, overlap and counterexamples](tool-granularity-results.md)
 - [CPU and optional real-workflow reproduction](reproduce.md)
 - [Published numeric data provenance](published-data/provenance.json)
 - [Fork attribution and contribution boundaries](../fork/provenance.md)
