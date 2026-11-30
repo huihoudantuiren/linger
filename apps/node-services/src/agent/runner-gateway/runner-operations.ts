@@ -3,12 +3,15 @@ import {
   type PriorityWatch,
 } from "../dynamic-scheduling/watch.js";
 import { selectPreemptionCandidate } from "../dynamic-scheduling/policy.js";
+import type { RuntimePriorityState } from "../dynamic-scheduling/runtime-priority.js";
+import { ProviderRunYieldedError } from "../executor/provider.js";
 import type { ModelLease } from "../../model-tasks.js";
 import type {
   DaemonToAgentEnvelope,
   OperationPrepare,
   OperationPrepared,
   RunnerHello,
+  RuntimeConfig,
 } from "@linger/wire-contracts/runner-gateway/types";
 import { isRecord } from "@linger/service-kit";
 import { isDeepStrictEqual } from "node:util";
@@ -50,6 +53,17 @@ type ModelResponded = Extract<
   Extract<DaemonToAgentEnvelope, { type: "operation.event" }>["event"],
   { type: "model.responded" }
 >;
+
+interface RuntimePriorityMemory {
+  readonly runnerId: string;
+  readonly runtimeInstanceId: string;
+  readonly contextKey: string;
+  readonly runRef: string;
+  runtime: RuntimeConfig;
+  session: unknown;
+  yielded: boolean;
+  readonly state: RuntimePriorityState;
+}
 
 /** Runtime failure codes that mean the model endpoint refused the work. */
 const OVERLOAD_FAILURES = new Set(["rate_limited", "model_service_error"]);
@@ -96,6 +110,10 @@ const invalidEvent = (
 export class RunnerOperations {
   readonly #priorityWatches = new Map<string, PriorityWatch>();
   readonly #waitingAge = new WeakMap<RunPriority, { accumulatedMs: number }>();
+  readonly #runtimePriorities = new WeakMap<
+    RunPriority,
+    RuntimePriorityMemory
+  >();
   readonly #operationPriorities = new Map<string, RunPriority>();
   readonly #preemptionHistory = new WeakMap<
     RunPriority,
@@ -199,9 +217,12 @@ export class RunnerOperations {
       target.capacityPermit ??
       (await this.acquireOperationCapacity(target, waitSignal));
     let watch: PriorityWatch | undefined;
+    let runtime: RuntimePriorityMemory | undefined;
     let handedOff = false;
     try {
       if (this.context.options.dynamicScheduling && target.runKind === "task") {
+        if (this.context.options.dynamicScheduling.policy?.runtime?.enabled)
+          runtime = this.#runtimePriorityMemory(target, priority);
         let waiting = this.#waitingAge.get(priority);
         if (!waiting) {
           waiting = { accumulatedMs: 0 };
@@ -209,6 +230,7 @@ export class RunnerOperations {
         }
         watch = watchTaskPriority({
           waiting,
+          ...(runtime ? { runtime: runtime.state } : {}),
           refreshed: () =>
             this.owners.queue().refreshEndpoint({
               computerId: target.runnerId,
@@ -218,11 +240,18 @@ export class RunnerOperations {
           contextKey: target.executionContextKey,
           priority,
           signal: waitSignal,
-          changed: (previous, next) => {
+          changed: (previous, next, adjustment) => {
             logAgentEvent("info", "task_scheduling.priority_changed", {
               context_key: target.executionContextKey,
               previous,
               next,
+              ...(runtime && adjustment
+                ? {
+                    semantic_priority: adjustment.semanticPriority,
+                    tool_adjustment: adjustment.toolAdjustment,
+                    cache_history_adjustment: adjustment.cacheAdjustment,
+                  }
+                : {}),
             });
             this.owners.queue().refreshEndpoint({
               computerId: target.runnerId,
@@ -276,13 +305,25 @@ export class RunnerOperations {
           watch.setRunning(true);
           this.#priorityWatches.set(operation.operationId, watch);
           this.#operationPriorities.set(operation.operationId, priority);
+          const started = this.#operations.get(operation.operationId);
+          if (runtime && started) {
+            runtime.runtime = started.start.request.runtime;
+            runtime.yielded = false;
+            watch.updateRuntime(started.runtimePrioritySignals);
+          }
           handedOff = true;
-          const settled = () => {
+          const settled = (error?: unknown) => {
             watch?.stop();
             this.#priorityWatches.delete(operation.operationId);
             this.#operationPriorities.delete(operation.operationId);
+            if (runtime && this.#runtimePriorities.get(priority) === runtime) {
+              if (error instanceof ProviderRunYieldedError) {
+                runtime.session = error.session;
+                runtime.yielded = true;
+              } else this.#runtimePriorities.delete(priority);
+            }
           };
-          void operation.result.then(settled, settled);
+          void operation.result.then(() => settled(), settled);
         }
         return operation;
       } catch (error) {
@@ -293,6 +334,36 @@ export class RunnerOperations {
       if (!handedOff) watch?.stop();
       permit.release();
     }
+  }
+
+  #runtimePriorityMemory(
+    target: RunnerOperationTarget,
+    priority: RunPriority,
+  ): RuntimePriorityMemory {
+    const previous = this.#runtimePriorities.get(priority);
+    if (
+      previous?.yielded &&
+      target.request.run_context.resume_after_yield === true &&
+      previous.runnerId === target.runnerId &&
+      previous.runtimeInstanceId === target.runtimeInstanceId &&
+      previous.contextKey === target.executionContextKey &&
+      previous.runRef === target.request.run_context.execution_run_ref &&
+      isDeepStrictEqual(previous.runtime, target.request.runtime) &&
+      isDeepStrictEqual(previous.session, target.request.session)
+    )
+      return previous;
+    const memory: RuntimePriorityMemory = {
+      runnerId: target.runnerId,
+      runtimeInstanceId: target.runtimeInstanceId,
+      contextKey: target.executionContextKey,
+      runRef: target.request.run_context.execution_run_ref,
+      runtime: target.request.runtime,
+      session: target.request.session,
+      yielded: false,
+      state: {},
+    };
+    this.#runtimePriorities.set(priority, memory);
+    return memory;
   }
 
   /** The running Operations on a Computer, or one of its Runtimes, and why
@@ -793,6 +864,7 @@ export class RunnerOperations {
       operation.yieldBlocker === undefined &&
       (!this.context.options.dynamicScheduling || operation.taskSchedulingSafe);
     const previousPhase = operation.phase;
+    const previousRuntimeSignals = operation.runtimePrioritySignals;
     const acknowledgement = await operation.receive(envelope);
     if (!operation.terminal && operation.phase !== previousPhase) {
       const lease = this.#leases.get(operation.start.operation_id);
@@ -802,6 +874,14 @@ export class RunnerOperations {
         lease?.resume();
       }
     }
+    // Re-ranking observes the native lease's updated occupancy.
+    if (
+      !operation.terminal &&
+      operation.runtimePrioritySignals !== previousRuntimeSignals
+    )
+      this.#priorityWatches
+        .get(operation.start.operation_id)
+        ?.updateRuntime(operation.runtimePrioritySignals);
     if (
       envelope.type === "operation.event" &&
       envelope.event.type === "model.responded"

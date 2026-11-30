@@ -1,10 +1,19 @@
 import type { SchedulingPolicyConfiguration } from "./configuration.js";
 import type { RunPriority } from "../../model-tasks.js";
-import { scorePriority, type PriorityInput } from "./policy.js";
+import {
+  scorePriority,
+  type PriorityInput,
+  type PriorityScore,
+} from "./policy.js";
+import {
+  adjustRuntimePriority,
+  type RuntimePriorityAdjustment,
+  type RuntimePrioritySignals,
+  type RuntimePriorityState,
+} from "./runtime-priority.js";
 
-// A Run retains its last accepted score across successive Operation watches.
-// The native task value (12) otherwise looks like the highest dynamic score.
-const initializedPriorities = new WeakSet<RunPriority>();
+// Transient runtime hints must not become the fallback semantic priority.
+const acceptedScores = new WeakMap<RunPriority, PriorityScore>();
 
 /** TeamHub remains authoritative; polling never writes task state. */
 export interface DynamicSchedulingOptions {
@@ -22,6 +31,7 @@ export interface PriorityWatch {
   readonly ready: Promise<void>;
   stop(): void;
   setRunning(running: boolean): void;
+  updateRuntime(signals: RuntimePrioritySignals): void;
 }
 
 /** Serial refreshes avoid stale responses overwriting newer priorities. */
@@ -30,16 +40,23 @@ export function watchTaskPriority(options: {
   readonly contextKey: string;
   readonly priority: RunPriority;
   readonly signal: AbortSignal;
-  readonly changed: (previous: number, next: number) => void;
+  readonly changed: (
+    previous: number,
+    next: number,
+    adjustment?: RuntimePriorityAdjustment,
+  ) => void;
   readonly failed: () => void;
   readonly now?: () => number;
   readonly waiting?: { accumulatedMs: number };
   readonly refreshed?: () => void;
+  readonly runtime?: RuntimePriorityState;
 }): PriorityWatch {
   const now = options.now ?? Date.now;
   const controller = new AbortController();
   const signal = AbortSignal.any([controller.signal, options.signal]);
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let runtimeTimer: ReturnType<typeof setTimeout> | undefined;
+  let semanticScore = acceptedScores.get(options.priority);
   let waitingSince = now();
   const waiting = options.waiting ?? { accumulatedMs: 0 };
   let running = false;
@@ -50,17 +67,44 @@ export function watchTaskPriority(options: {
     }
     controller.abort();
     clearTimeout(timer);
+    clearTimeout(runtimeTimer);
     options.signal.removeEventListener("abort", stop);
   };
   options.signal.addEventListener("abort", stop, { once: true });
-  const applyScore = (score: number) => {
+  const applyScore = (
+    score: number,
+    adjustment?: RuntimePriorityAdjustment,
+  ) => {
     const previous = options.priority.value;
     options.priority.setTaskScore(score);
     if (previous !== options.priority.value)
-      options.changed(previous, options.priority.value);
+      options.changed(previous, options.priority.value, adjustment);
+  };
+  const applyCurrent = () => {
+    clearTimeout(runtimeTimer);
+    if (signal.aborted) return;
+    if (!semanticScore) {
+      applyScore(0);
+      return;
+    }
+    const adjustment = adjustRuntimePriority(
+      semanticScore,
+      options.runtime?.signals,
+      now(),
+      options.scheduling.policy?.runtime,
+    );
+    // Install expiry before notifying queue listeners, which may stop this watch.
+    if (adjustment.expiresAtMs !== undefined) {
+      runtimeTimer = setTimeout(
+        applyCurrent,
+        Math.max(1, adjustment.expiresAtMs - now()),
+      );
+      runtimeTimer.unref?.();
+    }
+    applyScore(adjustment.effectivePriority, adjustment);
   };
   const retainOrDefault = () => {
-    if (!initializedPriorities.has(options.priority)) applyScore(0);
+    applyCurrent();
   };
   const refresh = async () => {
     if (signal.aborted) return;
@@ -80,8 +124,9 @@ export function watchTaskPriority(options: {
           now(),
           options.scheduling.policy?.priority,
         );
-        applyScore(score.effectivePriority);
-        initializedPriorities.add(options.priority);
+        semanticScore = score;
+        acceptedScores.set(options.priority, score);
+        applyCurrent();
       } else retainOrDefault();
     } catch {
       if (!signal.aborted) {
@@ -106,6 +151,11 @@ export function watchTaskPriority(options: {
       if (value) waiting.accumulatedMs += now() - waitingSince;
       else waitingSince = now();
       running = value;
+    },
+    updateRuntime(signals) {
+      if (signal.aborted || !options.runtime) return;
+      options.runtime.signals = signals;
+      applyCurrent();
     },
   };
 }
