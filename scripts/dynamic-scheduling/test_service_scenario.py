@@ -151,6 +151,30 @@ class ServiceScenarioTests(unittest.TestCase):
                 with self.assertRaises(FileExistsError):
                     scenario.main()
 
+    def test_attention_mode_is_explicit_and_rejected_when_unbounded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            args = SimpleNamespace(server=path / "unused", model=path / "unused",
+                                   temp_parent=path, flash_attn="off")
+            server = service.kv.OwnedServer(args, path, True)
+            with patch.object(service.kv.subprocess, "Popen", side_effect=RuntimeError("capture launch")) as launch:
+                with self.assertRaisesRegex(RuntimeError, "capture launch"):
+                    server.__enter__()
+                argv = launch.call_args.args[0]
+                self.assertEqual(argv[argv.index("--flash-attn") + 1], "off")
+                self.assertEqual(argv[argv.index("--n-gpu-layers") + 1], "0")
+                self.assertEqual(argv[argv.index("--threads") + 1], "1")
+            args.flash_attn = "invalid"
+            with patch.object(service.kv.subprocess, "Popen") as launch:
+                with self.assertRaisesRegex(ValueError, "flash attention"):
+                    service.kv.OwnedServer(args, path, True).__enter__()
+                launch.assert_not_called()
+            output = path / "plan.json"
+            with patch("sys.argv", ["service-scenario.py", "plan", "--config", str(EXAMPLE),
+                                    "--flash-attn", "off", "--output", str(output)]), patch("builtins.print"):
+                scenario.main()
+            self.assertEqual(json.loads(output.read_text())["backend_settings"], {"flash_attn": "off"})
+
     def run_fixture(self, root, one_shot=False):
         workload = service.workloads.read(EXAMPLE)
         workload["tasks"] = workload["tasks"][:2]
@@ -247,6 +271,10 @@ class ServiceScenarioTests(unittest.TestCase):
             _, summary, manifest = analysis.analyze(root, allow_incomplete=True)
             self.assertEqual(summary, [])
             self.assertEqual((manifest["passed"], manifest["failed"], manifest["inference_calls_attempted"]), (1, 1, 6))
+            plan["backend_settings"] = {"flash_attn": "off"}
+            (root / "plan.json").write_text(json.dumps(plan))
+            with self.assertRaisesRegex(ValueError, "backend settings differ"):
+                analysis.analyze(root, allow_incomplete=True)
 
 
 if __name__ == "__main__":

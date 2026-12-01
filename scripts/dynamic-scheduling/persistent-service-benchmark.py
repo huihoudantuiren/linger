@@ -121,6 +121,7 @@ def run_trial(args, cell, expected, workload=None):
                               else settings(cell["scenario"])))
     if configured:
         row.update(workload=workload, workload_sha256=workloads.digest(workload))
+        row["backend_settings"] = {"flash_attn": getattr(args, "flash_attn", "auto")}
     server = queue = None
     generation = {}
     effects = {}

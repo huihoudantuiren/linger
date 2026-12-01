@@ -190,6 +190,10 @@ def analyze(root, allow_incomplete=False):
         if (plan.get("workload_sha256") != workloads.digest(workload)
                 or plan["cells"] != workloads.cells(workload, plan["phase"], rounds)):
             raise ValueError("inconsistent scenario identity or planned comparisons")
+    backend_settings = plan.get("backend_settings")
+    if backend_settings is not None and backend_settings not in (
+            {"flash_attn": "auto"}, {"flash_attn": "off"}):
+        raise ValueError("invalid planned backend settings")
     keys = {(c["round"], c["scenario"], c["arm"]) for c in plan["cells"]}
     if len(keys) != len(plan["cells"]) or plan["planned"] != len(keys):
         raise ValueError("inconsistent planned denominator")
@@ -205,6 +209,8 @@ def analyze(root, allow_incomplete=False):
                 raise ValueError("trial identity differs from plan")
             if raw["status"] not in ("passed", "failed"):
                 raise ValueError("invalid attempt status")
+            if backend_settings is not None and raw.get("backend_settings") != backend_settings:
+                raise ValueError("backend settings differ from the frozen plan")
             row.update(status=raw["status"], error_types=";".join(e["type"] for e in raw["errors"]))
             for filename in ("trial.json", "requests.json", "queue-events.json", "server.log", "queue.log"):
                 if (directory / filename).is_file():
@@ -229,6 +235,8 @@ def analyze(root, allow_incomplete=False):
     if workload is not None:
         manifest.update(workload=workload, workload_sha256=workloads.digest(workload),
                         config_file_sha256=plan["config_file_sha256"], **workloads.budget(workload))
+    if backend_settings is not None:
+        manifest["backend_settings"] = backend_settings
     return rows, paired_summary(rows), manifest
 
 

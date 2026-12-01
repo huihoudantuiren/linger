@@ -4,8 +4,9 @@ The [mixed persistent-service configuration](service-scenario.md) is implemented
 and its CPU tests pass. Its first real qualification on 2026-12-01 completed all
 24 planned model calls, but **the runtime cell failed generated-output equality**.
 There are **zero valid performance pairs**. This run does not establish a speedup
-or a slowdown, and the configuration is not yet qualified for measured comparison
-on this backend.
+or a slowdown, and it did not qualify the original automatic-attention setting
+for measured comparison. A [separate follow-up](service-cache-tuning-results.md)
+uses explicit CPU attention settings; the failed run here remains excluded.
 
 The workload combines four synthetic personal-agent Tasks with staggered arrivals,
 different semantic priorities, two to four dependent calls, one- or two-token
@@ -66,7 +67,8 @@ Rows from the failed arm remain marked `failed`, even where numeric diagnostics
 are available. No paired percentage-change table is published. Raw requests,
 pre-run plan, source snapshot, queue/server logs and admission records remain
 in ignored local storage. The public extracts and hashes are not access to the
-complete raw archive. Frozen driver/configuration hashes match this checkout;
+complete raw archive. Frozen driver/configuration hashes match publication
+commit `34ea9bd9b222d7aa84067d0e95b0af514a6fdfcd`;
 the new regression test was added after qualification and did not change those
 measured sources. Historical persistent-service results remain unchanged.
 

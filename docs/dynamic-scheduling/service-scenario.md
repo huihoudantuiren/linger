@@ -49,6 +49,12 @@ cells. It starts no model, tool or queue process. Add `--output <new-file>` to
 save the plan; existing files are never overwritten. Use `--phase measured`
 and `--rounds 1`, `2` or `3` to plan a different bounded measured phase.
 
+`--flash-attn auto` retains the engine default. `--flash-attn off` explicitly
+disables Flash Attention on the owned CPU backend, identically in both arms.
+The setting is recorded in plans and trials, checked by the analyzer and must
+stay fixed on resume. It is not a general determinism guarantee: generated
+outputs must still agree. Do not pool observations across attention settings.
+
 ## Configuration contract
 
 Every field is explicit. Unknown, missing or duplicate JSON fields are rejected,

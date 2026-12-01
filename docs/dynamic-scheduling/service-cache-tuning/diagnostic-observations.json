@@ -1,0 +1,551 @@
+[
+  {
+    "mode": "default",
+    "history": "cold",
+    "calls": 3,
+    "generated_tokens": 6,
+    "target_tokens": [220, 16],
+    "target_prompt_sha256": "64049f923b94c941c1731207033b2de5cfdbedae06527039fb01f6c8c565fe32",
+    "target_top_logprobs": [
+      {
+        "id": 220,
+        "token": " ",
+        "bytes": [32],
+        "logprob": -2.82505464553833
+      },
+      {
+        "id": 5212,
+        "token": " {\"",
+        "bytes": [32, 123, 34],
+        "logprob": -2.8771843910217285
+      },
+      {
+        "id": 330,
+        "token": " \"",
+        "bytes": [32, 34],
+        "logprob": -2.9110522270202637
+      },
+      {
+        "id": 508,
+        "token": " [",
+        "bytes": [32, 91],
+        "logprob": -3.1055283546447754
+      },
+      {
+        "id": 314,
+        "token": " {",
+        "bytes": [32, 123],
+        "logprob": -3.313671588897705
+      },
+      {
+        "id": 715,
+        "token": " \n",
+        "bytes": [32, 10],
+        "logprob": -3.4033751487731934
+      },
+      {
+        "id": 358,
+        "token": " I",
+        "bytes": [32, 73],
+        "logprob": -3.713901996612549
+      },
+      {
+        "id": 5209,
+        "token": " Please",
+        "bytes": [32, 80, 108, 101, 97, 115, 101],
+        "logprob": -3.963554859161377
+      },
+      {
+        "id": 279,
+        "token": " the",
+        "bytes": [32, 116, 104, 101],
+        "logprob": -4.143848896026611
+      },
+      {
+        "id": 576,
+        "token": " The",
+        "bytes": [32, 84, 104, 101],
+        "logprob": -4.211008548736572
+      }
+    ],
+    "all_tokens": {
+      "follow-0": [5239, 5785],
+      "interposed": [715, 785],
+      "follow-1": [220, 16]
+    },
+    "cache_counts": {
+      "follow-0": {
+        "cache_n": 0,
+        "prompt_n": 160
+      },
+      "interposed": {
+        "cache_n": 64,
+        "prompt_n": 154
+      },
+      "follow-1": {
+        "cache_n": 161,
+        "prompt_n": 26
+      }
+    }
+  },
+  {
+    "mode": "default",
+    "history": "shared",
+    "calls": 4,
+    "generated_tokens": 8,
+    "target_tokens": [5212, 1830],
+    "target_prompt_sha256": "64049f923b94c941c1731207033b2de5cfdbedae06527039fb01f6c8c565fe32",
+    "target_top_logprobs": [
+      {
+        "id": 5212,
+        "token": " {\"",
+        "bytes": [32, 123, 34],
+        "logprob": -2.8433382511138916
+      },
+      {
+        "id": 220,
+        "token": " ",
+        "bytes": [32],
+        "logprob": -2.877392053604126
+      },
+      {
+        "id": 330,
+        "token": " \"",
+        "bytes": [32, 34],
+        "logprob": -2.999335527420044
+      },
+      {
+        "id": 508,
+        "token": " [",
+        "bytes": [32, 91],
+        "logprob": -3.0763790607452393
+      },
+      {
+        "id": 314,
+        "token": " {",
+        "bytes": [32, 123],
+        "logprob": -3.283092737197876
+      },
+      {
+        "id": 715,
+        "token": " \n",
+        "bytes": [32, 10],
+        "logprob": -3.4507312774658203
+      },
+      {
+        "id": 358,
+        "token": " I",
+        "bytes": [32, 73],
+        "logprob": -3.6728193759918213
+      },
+      {
+        "id": 5209,
+        "token": " Please",
+        "bytes": [32, 80, 108, 101, 97, 115, 101],
+        "logprob": -3.9537947177886963
+      },
+      {
+        "id": 279,
+        "token": " the",
+        "bytes": [32, 116, 104, 101],
+        "logprob": -4.194761276245117
+      },
+      {
+        "id": 5430,
+        "token": " Task",
+        "bytes": [32, 84, 97, 115, 107],
+        "logprob": -4.216226577758789
+      }
+    ],
+    "all_tokens": {
+      "mail-0": [20, 624],
+      "follow-0": [5239, 5785],
+      "interposed": [715, 785],
+      "follow-1": [5212, 1830]
+    },
+    "cache_counts": {
+      "mail-0": {
+        "cache_n": 0,
+        "prompt_n": 256
+      },
+      "follow-0": {
+        "cache_n": 64,
+        "prompt_n": 96
+      },
+      "interposed": {
+        "cache_n": 64,
+        "prompt_n": 154
+      },
+      "follow-1": {
+        "cache_n": 161,
+        "prompt_n": 26
+      }
+    }
+  },
+  {
+    "mode": "no-flash",
+    "history": "cold",
+    "calls": 3,
+    "generated_tokens": 6,
+    "target_tokens": [330, 5501],
+    "target_prompt_sha256": "64049f923b94c941c1731207033b2de5cfdbedae06527039fb01f6c8c565fe32",
+    "target_top_logprobs": [
+      {
+        "id": 330,
+        "token": " \"",
+        "bytes": [32, 34],
+        "logprob": -2.7914464473724365
+      },
+      {
+        "id": 5212,
+        "token": " {\"",
+        "bytes": [32, 123, 34],
+        "logprob": -2.83027720451355
+      },
+      {
+        "id": 220,
+        "token": " ",
+        "bytes": [32],
+        "logprob": -2.8433892726898193
+      },
+      {
+        "id": 508,
+        "token": " [",
+        "bytes": [32, 91],
+        "logprob": -2.9921720027923584
+      },
+      {
+        "id": 314,
+        "token": " {",
+        "bytes": [32, 123],
+        "logprob": -3.2999560832977295
+      },
+      {
+        "id": 715,
+        "token": " \n",
+        "bytes": [32, 10],
+        "logprob": -3.4120852947235107
+      },
+      {
+        "id": 358,
+        "token": " I",
+        "bytes": [32, 73],
+        "logprob": -3.6372573375701904
+      },
+      {
+        "id": 5209,
+        "token": " Please",
+        "bytes": [32, 80, 108, 101, 97, 115, 101],
+        "logprob": -3.9443881511688232
+      },
+      {
+        "id": 279,
+        "token": " the",
+        "bytes": [32, 116, 104, 101],
+        "logprob": -4.177687168121338
+      },
+      {
+        "id": 576,
+        "token": " The",
+        "bytes": [32, 84, 104, 101],
+        "logprob": -4.231200218200684
+      }
+    ],
+    "all_tokens": {
+      "follow-0": [5239, 5785],
+      "interposed": [715, 785],
+      "follow-1": [330, 5501]
+    },
+    "cache_counts": {
+      "follow-0": {
+        "cache_n": 0,
+        "prompt_n": 160
+      },
+      "interposed": {
+        "cache_n": 64,
+        "prompt_n": 154
+      },
+      "follow-1": {
+        "cache_n": 161,
+        "prompt_n": 26
+      }
+    }
+  },
+  {
+    "mode": "no-flash",
+    "history": "shared",
+    "calls": 4,
+    "generated_tokens": 8,
+    "target_tokens": [330, 5501],
+    "target_prompt_sha256": "64049f923b94c941c1731207033b2de5cfdbedae06527039fb01f6c8c565fe32",
+    "target_top_logprobs": [
+      {
+        "id": 330,
+        "token": " \"",
+        "bytes": [32, 34],
+        "logprob": -2.7914464473724365
+      },
+      {
+        "id": 5212,
+        "token": " {\"",
+        "bytes": [32, 123, 34],
+        "logprob": -2.83027720451355
+      },
+      {
+        "id": 220,
+        "token": " ",
+        "bytes": [32],
+        "logprob": -2.8433892726898193
+      },
+      {
+        "id": 508,
+        "token": " [",
+        "bytes": [32, 91],
+        "logprob": -2.9921720027923584
+      },
+      {
+        "id": 314,
+        "token": " {",
+        "bytes": [32, 123],
+        "logprob": -3.2999560832977295
+      },
+      {
+        "id": 715,
+        "token": " \n",
+        "bytes": [32, 10],
+        "logprob": -3.4120852947235107
+      },
+      {
+        "id": 358,
+        "token": " I",
+        "bytes": [32, 73],
+        "logprob": -3.6372573375701904
+      },
+      {
+        "id": 5209,
+        "token": " Please",
+        "bytes": [32, 80, 108, 101, 97, 115, 101],
+        "logprob": -3.9443881511688232
+      },
+      {
+        "id": 279,
+        "token": " the",
+        "bytes": [32, 116, 104, 101],
+        "logprob": -4.177687168121338
+      },
+      {
+        "id": 576,
+        "token": " The",
+        "bytes": [32, 84, 104, 101],
+        "logprob": -4.231200218200684
+      }
+    ],
+    "all_tokens": {
+      "mail-0": [20, 624],
+      "follow-0": [5239, 5785],
+      "interposed": [715, 785],
+      "follow-1": [330, 5501]
+    },
+    "cache_counts": {
+      "mail-0": {
+        "cache_n": 0,
+        "prompt_n": 256
+      },
+      "follow-0": {
+        "cache_n": 64,
+        "prompt_n": 96
+      },
+      "interposed": {
+        "cache_n": 64,
+        "prompt_n": 154
+      },
+      "follow-1": {
+        "cache_n": 161,
+        "prompt_n": 26
+      }
+    }
+  },
+  {
+    "mode": "no-repack",
+    "history": "cold",
+    "calls": 3,
+    "generated_tokens": 6,
+    "target_tokens": [220, 16],
+    "target_prompt_sha256": "64049f923b94c941c1731207033b2de5cfdbedae06527039fb01f6c8c565fe32",
+    "target_top_logprobs": [
+      {
+        "id": 220,
+        "token": " ",
+        "bytes": [32],
+        "logprob": -2.82505464553833
+      },
+      {
+        "id": 5212,
+        "token": " {\"",
+        "bytes": [32, 123, 34],
+        "logprob": -2.8771843910217285
+      },
+      {
+        "id": 330,
+        "token": " \"",
+        "bytes": [32, 34],
+        "logprob": -2.9110522270202637
+      },
+      {
+        "id": 508,
+        "token": " [",
+        "bytes": [32, 91],
+        "logprob": -3.1055283546447754
+      },
+      {
+        "id": 314,
+        "token": " {",
+        "bytes": [32, 123],
+        "logprob": -3.313671588897705
+      },
+      {
+        "id": 715,
+        "token": " \n",
+        "bytes": [32, 10],
+        "logprob": -3.4033751487731934
+      },
+      {
+        "id": 358,
+        "token": " I",
+        "bytes": [32, 73],
+        "logprob": -3.713901996612549
+      },
+      {
+        "id": 5209,
+        "token": " Please",
+        "bytes": [32, 80, 108, 101, 97, 115, 101],
+        "logprob": -3.963554859161377
+      },
+      {
+        "id": 279,
+        "token": " the",
+        "bytes": [32, 116, 104, 101],
+        "logprob": -4.143848896026611
+      },
+      {
+        "id": 576,
+        "token": " The",
+        "bytes": [32, 84, 104, 101],
+        "logprob": -4.211008548736572
+      }
+    ],
+    "all_tokens": {
+      "follow-0": [5239, 5785],
+      "interposed": [715, 785],
+      "follow-1": [220, 16]
+    },
+    "cache_counts": {
+      "follow-0": {
+        "cache_n": 0,
+        "prompt_n": 160
+      },
+      "interposed": {
+        "cache_n": 64,
+        "prompt_n": 154
+      },
+      "follow-1": {
+        "cache_n": 161,
+        "prompt_n": 26
+      }
+    }
+  },
+  {
+    "mode": "no-repack",
+    "history": "shared",
+    "calls": 4,
+    "generated_tokens": 8,
+    "target_tokens": [5212, 1830],
+    "target_prompt_sha256": "64049f923b94c941c1731207033b2de5cfdbedae06527039fb01f6c8c565fe32",
+    "target_top_logprobs": [
+      {
+        "id": 5212,
+        "token": " {\"",
+        "bytes": [32, 123, 34],
+        "logprob": -2.8433382511138916
+      },
+      {
+        "id": 220,
+        "token": " ",
+        "bytes": [32],
+        "logprob": -2.877392053604126
+      },
+      {
+        "id": 330,
+        "token": " \"",
+        "bytes": [32, 34],
+        "logprob": -2.999335527420044
+      },
+      {
+        "id": 508,
+        "token": " [",
+        "bytes": [32, 91],
+        "logprob": -3.0763790607452393
+      },
+      {
+        "id": 314,
+        "token": " {",
+        "bytes": [32, 123],
+        "logprob": -3.283092737197876
+      },
+      {
+        "id": 715,
+        "token": " \n",
+        "bytes": [32, 10],
+        "logprob": -3.4507312774658203
+      },
+      {
+        "id": 358,
+        "token": " I",
+        "bytes": [32, 73],
+        "logprob": -3.6728193759918213
+      },
+      {
+        "id": 5209,
+        "token": " Please",
+        "bytes": [32, 80, 108, 101, 97, 115, 101],
+        "logprob": -3.9537947177886963
+      },
+      {
+        "id": 279,
+        "token": " the",
+        "bytes": [32, 116, 104, 101],
+        "logprob": -4.194761276245117
+      },
+      {
+        "id": 5430,
+        "token": " Task",
+        "bytes": [32, 84, 97, 115, 107],
+        "logprob": -4.216226577758789
+      }
+    ],
+    "all_tokens": {
+      "mail-0": [20, 624],
+      "follow-0": [5239, 5785],
+      "interposed": [715, 785],
+      "follow-1": [5212, 1830]
+    },
+    "cache_counts": {
+      "mail-0": {
+        "cache_n": 0,
+        "prompt_n": 256
+      },
+      "follow-0": {
+        "cache_n": 64,
+        "prompt_n": 96
+      },
+      "interposed": {
+        "cache_n": 64,
+        "prompt_n": 154
+      },
+      "follow-1": {
+        "cache_n": 161,
+        "prompt_n": 26
+      }
+    }
+  }
+]

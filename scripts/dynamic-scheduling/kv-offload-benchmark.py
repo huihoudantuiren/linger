@@ -75,6 +75,9 @@ class OwnedServer:
         self.log = None
 
     def __enter__(self):
+        flash_attn = getattr(self.args, "flash_attn", "auto")
+        if flash_attn not in ("auto", "off"):
+            raise ValueError("owned CPU flash attention must be auto or off")
         self.temporary = tempfile.TemporaryDirectory(prefix="kv-", dir=self.args.temp_parent)
         self.socket = Path(self.temporary.name) / "s.sock"
         if len(str(self.socket).encode()) >= 100:
@@ -92,6 +95,7 @@ class OwnedServer:
                    "--threads", "1", "--threads-batch", "1", "--threads-http", "2",
                    "--poll", "0", "--poll-batch", "0", "--parallel", "1",
                    "--ctx-size", "1024", "--batch-size", "128", "--ubatch-size", "128",
+                   "--flash-attn", flash_attn,
                    "--cache-ram", str(cache_ram_mib) if self.native_ram else "0",
                    "--cache-idle-slots" if self.native_ram else "--no-cache-idle-slots",
                    "--slots", "--slot-save-path", str(self.states), "--n-predict", "4"]
