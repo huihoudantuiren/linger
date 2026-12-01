@@ -32,6 +32,14 @@ The current extension is experimental and has no stable overall speedup.
   claiming that per-Computer telemetry prevents shared-model overcommit.
 - Calibrate interruption cost only against observed data; unknown progress,
   recomputation and cache retention remain unknown.
+- Evaluate returning personal-agent Tasks against native cache retention, using
+  measured eviction and computed-token counters rather than historical hits as
+  proof of residency. Include stable-prefix and already-resident controls.
+- Bound interactive first-response waiting before testing more aggressive
+  continuation preference. Extend the finite
+  [persistent-service experiment](docs/dynamic-scheduling/persistent-service-results.md)
+  to sustained arrivals and realistic output lengths; report any lost cache
+  savings alongside fairness gains.
 
 ## Product and upstream integration
 

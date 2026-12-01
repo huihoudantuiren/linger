@@ -43,6 +43,13 @@ socket cannot target a shared server. The report also documents a read-only
 cache-counter audit of an existing qualified trace. Neither is a GPU offload
 or full-workflow speedup claim; model execution is outside default CI.
 
+[Persistent-service measurements](persistent-service-results.md#reproduction)
+keep the same owned CPU model and production queue alive across three Tasks'
+dependent calls. Native caching remains enabled in both arms; the controls vary
+cache capacity, tool delay and prefix identity. This is an opt-in supplied
+workflow, not the full TeamHub/Pi path. The report includes every qualification
+and measured attempt, first-response waiting and complete-service time.
+
 ## Recheck the published numbers
 
 ```bash

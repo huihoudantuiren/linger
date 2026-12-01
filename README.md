@@ -58,6 +58,16 @@ not a full Linger workflow or GPU speedup. The throughput boundary excludes
 the earlier inference and tool work; complete-sequence time includes it.
 [Protocol, all attempts, numeric data and reproduction](docs/dynamic-scheduling/cache-priority-results.md).
 
+A subsequent persistent-service CPU experiment completed **24/24 measured
+cells**, three paired rounds in each of four scenarios. Returning Tasks saved
+25.03% of computed inputs at a 32 MiB cache budget, reducing complete-service
+time by 22.45% with short tools and 18.42% with 2 s tools. The constrained
+short-tool case delayed the last Task's first response by 205.74%. With 128 MiB,
+native continuation reuse was already 91.83% and reordering saved no computed
+inputs; changing prefixes increased total time by 10.06%. These are supplied,
+one-token workflows with production queue components, not full application or
+GPU results. [Research, all attempts and reproduction](docs/dynamic-scheduling/persistent-service-results.md).
+
 Earlier real CPU KV persistence/prefetch/warm-up measurements found no stable
 gain over native RAM caching (combined total time: -0.6% across three pairs).
 The fork also includes offline headroom analysis, native Pi admission checks

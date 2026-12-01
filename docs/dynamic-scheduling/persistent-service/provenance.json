@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "6e47c6035d953b1e58ab2ec41a50e826e3eb7ead",
+  "scope": "persistent production queue, real CPU inference, supplied closed-loop workflow",
+  "statistics": "Three planned paired rounds per scenario; geometric mean of within-round ratios; qualifications excluded; all failed and unrun cells retained",
+  "baseline": "Production semantic priority and aging, with native RAM caching enabled and runtime hints disabled; FIFO only for tied scores",
+  "candidate": "Same cache capacity and production policy with unchanged default runtime tool/cache adjustments enabled",
+  "backend": {
+    "repository": "https://github.com/ggml-org/llama.cpp",
+    "release_tag": "b12774",
+    "reported_build": "1.1.0-dev build 12774 (171527522)",
+    "artifact": "llama-b12774-bin-ubuntu-x64.tar.gz",
+    "artifact_bytes": 23454685,
+    "artifact_sha256": "ab5837cca2317cfb7ecb5f85b550934e7355cd9df74cdde6e106581457034dbb",
+    "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+    "license": "MIT"
+  },
+  "model": {
+    "repository": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF",
+    "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+    "artifact": "Qwen3-0.6B-Q8_0.gguf",
+    "bytes": 639446688,
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "license": "Apache-2.0"
+  },
+  "host": {
+    "cpu": "2 x Intel Xeon Gold 5220R",
+    "physical_cores": 48,
+    "logical_cpus": 96,
+    "ram_gib_approx": 503,
+    "os": "Ubuntu 24.04.2",
+    "python": "3.12.8"
+  },
+  "phase_counts": {
+    "qualification-v1": {
+      "planned": 8,
+      "passed": 5,
+      "failed": 1,
+      "not_run": 2,
+      "inference_calls_attempted": 64,
+      "generated_tokens": 64
+    },
+    "qualification-v2": {
+      "planned": 8,
+      "passed": 8,
+      "failed": 0,
+      "not_run": 0,
+      "inference_calls_attempted": 96,
+      "generated_tokens": 96
+    },
+    "measured": {
+      "planned": 24,
+      "passed": 24,
+      "failed": 0,
+      "not_run": 0,
+      "inference_calls_attempted": 288,
+      "generated_tokens": 288
+    }
+  },
+  "all_phase_inference_calls": 448,
+  "all_phase_generated_tokens": 448,
+  "planned_call_ceiling_including_amendment": 480,
+  "measured_resource_ranges": {
+    "root_free_gib": {
+      "min": 3.991992950439453,
+      "max": 4.051258087158203
+    },
+    "work_free_gib": {
+      "min": 856.1816101074219,
+      "max": 856.3427772521973
+    },
+    "mem_available_gib": {
+      "min": 439.73351669311523,
+      "max": 444.13977813720703
+    },
+    "load_1": {
+      "min": 6.57177734375,
+      "max": 16.36083984375
+    },
+    "logical_cpus": {
+      "min": 96,
+      "max": 96
+    },
+    "cpu_psi_some_avg10_percent": {
+      "min": 1.39,
+      "max": 9.27
+    },
+    "io_psi_some_avg10_percent": {
+      "min": 31.84,
+      "max": 55.98
+    },
+    "memory_psi_some_avg10_percent": {
+      "min": 0.0,
+      "max": 0.14
+    }
+  },
+  "peak_owned_server_rss_kib": 949252,
+  "per_request_guards": {
+    "root_free_gib": 1,
+    "work_free_gib": 5,
+    "mem_available_gib": 8,
+    "load_1_fraction_logical_cpus": 0.5
+  },
+  "between_cell_admission": {
+    "root_free_floor_gib": 3,
+    "admit_within_seconds_after_observed_external_disk_recovery": 390,
+    "inside_trial_waiting_or_hint_reset": false,
+    "first_log_at_unix_ms": 1796130731977,
+    "last_log_at_unix_ms": 1796132487808,
+    "controller_sha256": "ee3a35ec3e96bf356fb9cc790b3e7ab4e8912424a8c7dc034e9a20de879d8792",
+    "private_launch_log_sha256": "1ce3a4081f2fbf6a430e0c249d2ef8dcd5dd5a36c15110f9781855b93ea7510a",
+    "description": "Host-specific read-only resource admission, outside per-cell timing; all in-cell guards unchanged; no failed-cell retry"
+  },
+  "qualification_v1_source_audit": {
+    "restored_harness_sha256": "0c4dc8636e91d6a607add1481ba80cbf100550f1cd0c0dbf25d561beabb3eda9",
+    "matches_original_pre_run_plan": true,
+    "other_source_hashes_match": {
+      "scripts/dynamic-scheduling/persistent-service-queue.ts": true,
+      "docs/dynamic-scheduling/persistent-service-protocol.md": true,
+      "scripts/dynamic-scheduling/cache-priority-benchmark.py": true,
+      "scripts/dynamic-scheduling/kv-offload-benchmark.py": true,
+      "apps/node-services/src/model-tasks.ts": true,
+      "apps/node-services/src/agent/dynamic-scheduling/configuration.ts": true,
+      "apps/node-services/src/agent/dynamic-scheduling/policy.ts": true,
+      "apps/node-services/src/agent/dynamic-scheduling/resources.ts": true,
+      "apps/node-services/src/agent/dynamic-scheduling/runtime-priority.ts": true,
+      "apps/node-services/src/agent/dynamic-scheduling/watch.ts": true,
+      "apps/node-services/src/agent/runner-gateway/model-queue.ts": true
+    }
+  },
+  "measured_source_matches_published_checkout": {
+    "scripts/dynamic-scheduling/persistent-service-benchmark.py": true,
+    "scripts/dynamic-scheduling/persistent-service-queue.ts": false,
+    "docs/dynamic-scheduling/persistent-service-protocol.md": true,
+    "docs/dynamic-scheduling/persistent-service-amendment.md": true,
+    "scripts/dynamic-scheduling/cache-priority-benchmark.py": true,
+    "scripts/dynamic-scheduling/kv-offload-benchmark.py": true,
+    "apps/node-services/src/model-tasks.ts": true,
+    "apps/node-services/src/agent/dynamic-scheduling/configuration.ts": true,
+    "apps/node-services/src/agent/dynamic-scheduling/policy.ts": true,
+    "apps/node-services/src/agent/dynamic-scheduling/resources.ts": true,
+    "apps/node-services/src/agent/dynamic-scheduling/runtime-priority.ts": true,
+    "apps/node-services/src/agent/dynamic-scheduling/watch.ts": true,
+    "apps/node-services/src/agent/runner-gateway/model-queue.ts": true
+  },
+  "measured_source_matches_preserved_archive": {
+    "scripts/dynamic-scheduling/persistent-service-benchmark.py": true,
+    "scripts/dynamic-scheduling/persistent-service-queue.ts": true,
+    "docs/dynamic-scheduling/persistent-service-protocol.md": true,
+    "docs/dynamic-scheduling/persistent-service-amendment.md": true,
+    "scripts/dynamic-scheduling/cache-priority-benchmark.py": true,
+    "scripts/dynamic-scheduling/kv-offload-benchmark.py": true,
+    "apps/node-services/src/model-tasks.ts": true,
+    "apps/node-services/src/agent/dynamic-scheduling/configuration.ts": true,
+    "apps/node-services/src/agent/dynamic-scheduling/policy.ts": true,
+    "apps/node-services/src/agent/dynamic-scheduling/resources.ts": true,
+    "apps/node-services/src/agent/dynamic-scheduling/runtime-priority.ts": true,
+    "apps/node-services/src/agent/dynamic-scheduling/watch.ts": true,
+    "apps/node-services/src/agent/runner-gateway/model-queue.ts": true
+  },
+  "post_measurement_source_change": {
+    "description": "The queue fixture now supplies an explicit neutral waitingForTools=false signal when an admission omits signals, satisfying the strict watcher API. The measured version passed undefined at initial admission; both produce no runtime adjustment for this workload. No production source changed.",
+    "restoration_patch": "measured-source.patch",
+    "restoration_patch_sha256": "cb92fa6cd90f0b9dcc851a5fbc477c428e3bb5321569a8c9994aa2473e148770",
+    "published_driver_sha256": "cc937f69f4a1e517bc712a8524d36880ed84f41597ce085667ee7cfdb4f4740b"
+  },
+  "retention": "Original requests, trial records, server/queue logs, failed qualification source, pre-run plans, and host-specific admission logs remain in ignored local runtime storage. Public extracts contain numeric measurements, generated token IDs, deterministic tool hashes, and raw/source hashes; they are not access to the full raw archive.",
+  "limitations": [
+    "Three finite four-call Tasks, one output token per call, controlled synthetic tool waits; not day-long personal traffic or a quality benchmark",
+    "Production queue/watch components with supplied workflow and per-completion lease release; no full Gateway/Pi/TeamHub workflow or GPU inference",
+    "One CPU slot, explicit 32/128 MiB native RAM state budgets, not a mature GPU engine comparison",
+    "32 MiB limits both aggregate reuse and admission of later individual states; active-slot reuse may bypass a rejected RAM snapshot",
+    "Shared host has high I/O pressure and recurring unrelated root-disk disturbance; timing ratios are exploratory",
+    "No offload, prefetch, warmup, retention controller, new scheduler weights or production behavior changes"
+  ],
+  "verification": {
+    "selected_make_check": "passed",
+    "targets": ["check-repository", "check-docs", "check-scripts-fast"],
+    "script_tests_passed": 503,
+    "existing_script_conditional_skips": 4,
+    "python_tests_passed": 136,
+    "focused_queue_tests_passed_included_in_script_count": 9,
+    "initial_gate_failure": "Installer cache-ancestry safety test rejected a temporary path below group-writable workspace ancestors; unchanged test and full gate passed with owned private home temp storage",
+    "additional_strict_import_graph_typecheck": "failed identically on baseline and new fixture: unchanged local-backend.ts:153 JSON callback expects a narrower value than unknown",
+    "public_evidence_audit": {
+      "public_numeric_semantics_preserved": true,
+      "public_requests": 288,
+      "public_tasks": 72,
+      "public_tools": 216,
+      "public_paired_summary_recomputed": true,
+      "upstream_readme_bytes_preserved": true,
+      "measured_source_reconstruction_verified": true,
+      "additional_typecheck_matches_baseline_failure": true
+    },
+    "log_sha256": {
+      "make-check.log": "7aeb14ae1e4f7000a152fc626e20ce6039f80dcfca4baf0cb949a17cc764321c",
+      "make-check-private-temp.log": "5053ef152af718dad83fa33f2ec1111489395e23b354fd9574a29624a572af96",
+      "python-suite.log": "dedd5e0d7d7ad1a9e7bcbeed12c5502bce28214601198bae1a9edb70d1a9f323",
+      "focused-node-final.log": "95d4a86ed1b60e1d9a1855acfb054e0d66ab747b81f17d71d53a1647ec528071",
+      "focused-typecheck-baseline.log": "2f653836ed75d2d2526a91493f253b5a6942452bc6fd66001dca97eaf3561755",
+      "focused-typecheck-final.log": "2f653836ed75d2d2526a91493f253b5a6942452bc6fd66001dca97eaf3561755",
+      "install-environment-check.log": "71953c48b50ba12cf530547ef91e17cd90158a2ff8403d966891704233f46792"
+    }
+  }
+}
