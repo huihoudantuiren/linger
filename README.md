@@ -68,6 +68,24 @@ inputs; changing prefixes increased total time by 10.06%. These are supplied,
 one-token workflows with production queue components, not full application or
 GPU results. [Research, all attempts and reproduction](docs/dynamic-scheduling/persistent-service-results.md).
 
+A [configurable persistent-service scenario](docs/dynamic-scheduling/service-scenario.md)
+now combines staggered arrivals, Task priorities, input/output sizes, tool delays
+and prefix stability in one JSON workload. Its planning mode needs no model;
+real CPU inference remains opt-in. The included mixed scenario makes twelve
+dependent calls across four Tasks and carries no new speedup claim.
+Its [first qualification](docs/dynamic-scheduling/service-scenario-qualification.md)
+completed all calls but failed paired output equality, leaving no valid
+performance comparison.
+
+A separate [cache-budget follow-up](docs/dynamic-scheduling/service-cache-tuning-results.md)
+passed output equality with explicit CPU attention settings. Across two paired
+rounds, increasing native cache from 64 to 128 MiB reduced complete-service time
+by 27.05% under semantic scheduling and 26.56% with runtime hints, costing about
+71–73 MiB more peak model-server RSS. At equal 128 MiB capacity, runtime hints
+saved another 5.99% time but increased maximum Task first-response latency by
+47.13%. These are bounded CPU configuration results, with a memory cost and
+latency tradeoffs, not a new production scheduling algorithm or universal gain.
+
 Earlier real CPU KV persistence/prefetch/warm-up measurements found no stable
 gain over native RAM caching (combined total time: -0.6% across three pairs).
 The fork also includes offline headroom analysis, native Pi admission checks

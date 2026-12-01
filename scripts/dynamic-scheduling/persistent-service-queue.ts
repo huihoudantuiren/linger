@@ -21,6 +21,18 @@ export interface ServiceDispatch {
   readonly atUnixMs: number;
 }
 
+export interface ServiceTaskDefinition {
+  readonly id: string;
+  readonly turns: number;
+  readonly basePriority: number;
+}
+
+const defaultTasks: readonly ServiceTaskDefinition[] = [
+  "amber",
+  "birch",
+  "coral",
+].map((id) => ({ id, turns: 4, basePriority: 50 }));
+
 interface PendingRequest {
   readonly turn: number;
   active: boolean;
@@ -38,8 +50,34 @@ interface ServiceTask {
 export async function createPersistentService(
   enabled: boolean,
   dispatch: (event: ServiceDispatch) => void,
+  definitions: readonly ServiceTaskDefinition[] = defaultTasks,
 ) {
   if (typeof enabled !== "boolean") throw new TypeError("Invalid policy flag");
+  if (
+    !Array.isArray(definitions) ||
+    definitions.length < 1 ||
+    definitions.length > 16 ||
+    definitions.some(
+      (task) =>
+        !task ||
+        typeof task.id !== "string" ||
+        !/^[a-z][a-z0-9-]{0,39}$/.test(task.id) ||
+        !Number.isInteger(task.turns) ||
+        task.turns < 1 ||
+        task.turns > 8 ||
+        !Number.isInteger(task.basePriority) ||
+        task.basePriority < 0 ||
+        task.basePriority > 100,
+    ) ||
+    new Set(definitions.map((task) => task.id)).size !== definitions.length ||
+    definitions.reduce((sum, task) => sum + task.turns, 0) > 48
+  )
+    throw new TypeError("Invalid or unbounded service task definitions");
+  const declared = new Map(definitions.map((task) => [task.id, { ...task }]));
+  const expectedCompletions = definitions.reduce(
+    (sum, task) => sum + task.turns,
+    0,
+  );
   const controller = new AbortController();
   const queue = new ModelQueue(() => ({ initial: 1, max: 1 }));
   const endpoint = {
@@ -49,32 +87,32 @@ export async function createPersistentService(
   const policy = parseSchedulingPolicy(
     JSON.stringify({ runtime: { enabled } }),
   );
-  const tasks = new Map<string, ServiceTask>(
-    ["amber", "birch", "coral"].map((id) => {
-      const priority = new RunPriority(12);
-      const watch = watchTaskPriority({
-        contextKey: id,
-        priority,
-        signal: controller.signal,
-        runtime: {},
-        scheduling: {
-          maxConcurrency: 1,
-          policy,
-          refreshMs: 1_000,
-          read: async () => ({ basePriority: 50 }),
-        },
-        changed: () => queue.refreshEndpoint(endpoint),
-        failed: () =>
-          controller.abort(new Error("Fixture metadata unavailable")),
-      });
-      return [id, { priority, watch, nextTurn: 0 }] as const;
-    }),
-  );
+  const tasks = new Map<string, ServiceTask>();
+  function startTask(definition: ServiceTaskDefinition): ServiceTask {
+    const id = definition.id;
+    const priority = new RunPriority(12);
+    const watch = watchTaskPriority({
+      contextKey: id,
+      priority,
+      signal: controller.signal,
+      runtime: {},
+      scheduling: {
+        maxConcurrency: 1,
+        policy,
+        refreshMs: 1_000,
+        read: async () => ({ basePriority: definition.basePriority }),
+      },
+      changed: () => queue.refreshEndpoint(endpoint),
+      failed: () => controller.abort(new Error("Fixture metadata unavailable")),
+    });
+    const task = { priority, watch, nextTurn: 0 };
+    tasks.set(id, task);
+    return task;
+  }
   const pending = new Map<string, PendingRequest>();
   const jobs: Promise<void>[] = [];
   let failure: unknown;
   let completed = 0;
-  await Promise.all([...tasks.values()].map(({ watch }) => watch.ready));
 
   function stop() {
     controller.abort();
@@ -84,15 +122,18 @@ export async function createPersistentService(
   }
 
   function admit(request: ServiceRequest) {
-    const task = tasks.get(request.id);
+    const definition = declared.get(request.id);
+    let task = tasks.get(request.id);
     if (
       controller.signal.aborted ||
-      !task ||
+      !definition ||
       pending.has(request.id) ||
-      request.turn !== task.nextTurn ||
-      request.turn >= 4
+      request.turn !== (task?.nextTurn ?? 0) ||
+      request.turn >= definition.turns
     )
       throw new Error("Invalid or duplicate service admission");
+    // A future arrival must not accrue waiting age before its first admission.
+    task ??= startTask(definition);
     task.nextTurn++;
     task.watch.updateRuntime(request.signals ?? { waitingForTools: false });
     let finish!: () => void;
@@ -106,6 +147,7 @@ export async function createPersistentService(
     const row = { turn: request.turn, active: false, resolve: finish, reject };
     pending.set(request.id, row);
     const job = (async () => {
+      await task.watch.ready;
       const lease = await queue.acquire(
         endpoint,
         { priority: task.priority, kind: "task", key: request.id },
@@ -149,7 +191,8 @@ export async function createPersistentService(
     await Promise.all(jobs);
     stop();
     if (failure) throw failure;
-    if (completed !== 12) throw new Error("Incomplete service workload");
+    if (completed !== expectedCompletions)
+      throw new Error("Incomplete service workload");
   }
   return { admit, complete, close, stop };
 }
@@ -171,12 +214,13 @@ async function main() {
   const service = await createPersistentService(
     configuration.enabled,
     (event) => emit({ type: "dispatch", ...event }),
+    configuration.tasks,
   );
   try {
     for (;;) {
       const command = await next();
       if (command.type === "enqueue") {
-        if (!Array.isArray(command.requests) || command.requests.length > 3)
+        if (!Array.isArray(command.requests) || command.requests.length > 16)
           throw new Error("Invalid service request batch");
         for (const request of command.requests) service.admit(request);
       } else if (command.type === "complete")

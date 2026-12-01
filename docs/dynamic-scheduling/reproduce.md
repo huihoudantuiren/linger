@@ -50,6 +50,18 @@ cache capacity, tool delay and prefix identity. This is an opt-in supplied
 workflow, not the full TeamHub/Pi path. The report includes every qualification
 and measured attempt, first-response waiting and complete-service time.
 
+The [configurable service scenario](service-scenario.md) combines these variables
+in one JSON workload with staggered arrivals and heterogeneous Tasks. Its
+`service-scenario.py plan --config <file>` entrypoint validates the entire
+workload without a model. Live execution uses the same owned CPU backend and
+versioned evidence; old fixed-scenario data remains separately reproducible.
+
+The [cache-budget follow-up](service-cache-tuning-results.md#reproduction-and-checks)
+compares 64 and 128 MiB native cache with both existing policies, using
+`--flash-attn off` consistently. Its four qualification cells and eight measured
+cells passed generated-work equality. Cache-memory cost and first-response
+tradeoffs are reported separately from throughput.
+
 ## Recheck the published numbers
 
 ```bash

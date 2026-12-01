@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "personal-agent-mixed-128m",
+  "cache_ram_mib": 128,
+  "shared_prefix_tokens": 64,
+  "tool_workers": 4,
+  "tasks": [
+    {
+      "id": "mail-digest",
+      "arrival_ms": 0,
+      "base_priority": 40,
+      "private_tokens": 192,
+      "turns": 4,
+      "output_tokens": 2,
+      "tool_delays_ms": [20, 2000, 100],
+      "prefix_mode": "stable"
+    },
+    {
+      "id": "calendar",
+      "arrival_ms": 1000,
+      "base_priority": 50,
+      "private_tokens": 128,
+      "turns": 3,
+      "output_tokens": 2,
+      "tool_delays_ms": [1500, 20],
+      "prefix_mode": "stable"
+    },
+    {
+      "id": "document-index",
+      "arrival_ms": 2500,
+      "base_priority": 40,
+      "private_tokens": 256,
+      "turns": 3,
+      "output_tokens": 1,
+      "tool_delays_ms": [20, 500],
+      "prefix_mode": "rotating"
+    },
+    {
+      "id": "follow-up",
+      "arrival_ms": 8000,
+      "base_priority": 70,
+      "private_tokens": 96,
+      "turns": 2,
+      "output_tokens": 2,
+      "tool_delays_ms": [100],
+      "prefix_mode": "stable"
+    }
+  ]
+}

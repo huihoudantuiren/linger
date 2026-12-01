@@ -1,0 +1,3 @@
+round,scenario,arm,id,status,error_types,total_ms,throughput_per_s,mean_job_ms,max_job_ms,max_first_response_ms,mean_flow_ms,max_wait_ms,computed_prompt_tokens,cached_tokens,cache_fraction,continuation_computed_tokens,continuation_cache_fraction,startup_ms,server_peak_rss_kib,inference_calls,generated_tokens,max_admission_lag_ms,max_ready_wait_ms
+0,personal-agent-mixed,baseline,r0-personal-agent-mixed-baseline,passed,,46121.221577748656,0.26018391511532385,27727.749672252685,46117.47828591615,9728.711256757379,8885.138852444166,14083.456347696483,2592,636,0.1970260223048327,1788,0.22125435540069685,909.6896024420857,882200,12,21,2.0845243707299232,14084.088713862002
+0,personal-agent-mixed,runtime,r0-personal-agent-mixed-runtime,failed,ValueError,,,,,,,,,,,,,,,,,,

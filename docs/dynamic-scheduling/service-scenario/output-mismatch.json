@@ -1,0 +1,20 @@
+{
+  "request": "follow-up-1",
+  "differing_calls": 1,
+  "compared_calls": 12,
+  "baseline_tokens": [5212, 1830],
+  "runtime_tokens": [220, 16],
+  "same_backend_reported_prompt": true,
+  "prompt_sha256": "64049f923b94c941c1731207033b2de5cfdbedae06527039fb01f6c8c565fe32",
+  "same_generation_settings": true,
+  "seed": 0,
+  "temperature": 0.0,
+  "prior_generated_tokens": [5239, 5785],
+  "same_tool_effects": true,
+  "baseline_prior_call_cache_n": 64,
+  "runtime_prior_call_cache_n": 0,
+  "baseline_call_cache_n": 161,
+  "runtime_call_cache_n": 161,
+  "root_cause": "Unresolved; different preceding cache histories are an observation, not an isolated cause",
+  "performance_comparison_valid": false
+}
