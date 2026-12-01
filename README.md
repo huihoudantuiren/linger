@@ -68,6 +68,15 @@ inputs; changing prefixes increased total time by 10.06%. These are supplied,
 one-token workflows with production queue components, not full application or
 GPU results. [Research, all attempts and reproduction](docs/dynamic-scheduling/persistent-service-results.md).
 
+A [configurable persistent-service scenario](docs/dynamic-scheduling/service-scenario.md)
+now combines staggered arrivals, Task priorities, input/output sizes, tool delays
+and prefix stability in one JSON workload. Its planning mode needs no model;
+real CPU inference remains opt-in. The included mixed scenario makes twelve
+dependent calls across four Tasks and carries no new speedup claim.
+Its [first qualification](docs/dynamic-scheduling/service-scenario-qualification.md)
+completed all calls but failed paired output equality, leaving no valid
+performance comparison.
+
 Earlier real CPU KV persistence/prefetch/warm-up measurements found no stable
 gain over native RAM caching (combined total time: -0.6% across three pairs).
 The fork also includes offline headroom analysis, native Pi admission checks

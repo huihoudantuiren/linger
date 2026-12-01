@@ -1,0 +1,99 @@
+{
+  "phase": "qualification",
+  "planned": 2,
+  "passed": 1,
+  "failed": 1,
+  "not_run": 0,
+  "inference_calls_attempted": 24,
+  "plan_sha256": "1d8cac34e215e5c699c5cd7806bc3677572bbec4c917ac5de522ed70b0d3e966",
+  "source_sha256": {
+    "scripts/dynamic-scheduling/service-scenario.py": "1597c298de65fd0ac36764b667d5e2d7fedae44efbdb4482973668399e296b34",
+    "scripts/dynamic-scheduling/persistent-service-benchmark.py": "34398261942b7d639c49c230c6dc6441e19e3d6eb300694496a2006acb533c13",
+    "scripts/dynamic-scheduling/service-workload.py": "876d67503a3ba407c8746cd21bc40be8a927d2edcaf5ed078d48ba6ece0a3fb7",
+    "scripts/dynamic-scheduling/persistent-service-queue.ts": "57b7c4dad6e356e11ec1cfae37e4fc647e4e11f3cd622caf22477fed85198962",
+    "docs/dynamic-scheduling/persistent-service-protocol.md": "e10a74e329a0b08c0fb40896912a33df66cb82f579b51dea4006eac66ddf779e",
+    "docs/dynamic-scheduling/persistent-service-amendment.md": "b1bdf71c87c5543c8b7e992d4babeabfae72bf785af1f255208b48ff9ba97817",
+    "scripts/dynamic-scheduling/cache-priority-benchmark.py": "5e7875d8307f7b85fd4fa9c1928c50360710c36eb45572a59632825c9a21ed82",
+    "scripts/dynamic-scheduling/kv-offload-benchmark.py": "83d3cefd39b4670e164709eb734d31419bc57662a4cf70db336fee7cbbeef86e",
+    "apps/node-services/src/model-tasks.ts": "2add361e82928a25a1f117274502c3536066c63b201920d917843ee00a2aa8b2",
+    "apps/node-services/src/agent/dynamic-scheduling/configuration.ts": "965c920e7ace53ef7264ed312ad37dbe1384b637f72355cff98957d4439733e3",
+    "apps/node-services/src/agent/dynamic-scheduling/policy.ts": "3919a6fd9f5a878f394fbfce05ec80d03a9e2e37f9ea847916440fd60413c205",
+    "apps/node-services/src/agent/dynamic-scheduling/resources.ts": "1ff111c2d287dc5cfb5dfc95699268e5aa9fd19ca12e08abb1591ab99626929b",
+    "apps/node-services/src/agent/dynamic-scheduling/runtime-priority.ts": "84199708360094e3e550a4c48e775f11143ebdf158894dd3180f0c3d3e75ecf2",
+    "apps/node-services/src/agent/dynamic-scheduling/watch.ts": "a25b0d5f2152f400c4f20d7b99e3a32a85d2004dd3c28af63e0f7fc503d9006f",
+    "apps/node-services/src/agent/runner-gateway/model-queue.ts": "4260f581bbc8d978944155b9b5057733ef6f2db9ef5fcc0fe6263d592e95a5ef",
+    "docs/dynamic-scheduling/service-scenario.md": "82eaf7af57ae3510b003984cc95e97c1e781f47028ecc57b80d01e7b661ef043"
+  },
+  "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+  "raw_sha256": {
+    "r0-personal-agent-mixed-baseline/trial.json": "27f12d06e86cc8e08ee2a6b1abf91b64dcf9945e256a9fdefce125cc9af7e9e9",
+    "r0-personal-agent-mixed-baseline/requests.json": "5759a848f6116f168c06076a6c336ce989f84988c8583b45335d3ec027489562",
+    "r0-personal-agent-mixed-baseline/queue-events.json": "3753679ab9e03d54bb746474b0ae5d955216f630c28b6e52f31cd7df1386f0d3",
+    "r0-personal-agent-mixed-baseline/server.log": "43625894cbabecd64afe52fa9e2dd37ed5874342aa1e2cfd9f4dda697e9410e5",
+    "r0-personal-agent-mixed-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r0-personal-agent-mixed-runtime/trial.json": "a33361086ec65c382ec8dad3a36eb5c8946562354c3e356b379fa56dadee7a60",
+    "r0-personal-agent-mixed-runtime/requests.json": "701b213775f843340adb6230fa0a26ca7d374b14c3e968dd83fe48820e21ec3e",
+    "r0-personal-agent-mixed-runtime/queue-events.json": "6620e9aeb111884b60bb8cefde6487d9b5c61d9755f994d48132f3c4c04b27f2",
+    "r0-personal-agent-mixed-runtime/server.log": "cef478babc09f7cd1b12db26dea9e58b751f312cb08d5e68e22d306b0551c960",
+    "r0-personal-agent-mixed-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "analysis_sha256": "bbc5e4931b02c35f0d8ce57c9be61206c7100f297540ea4d8d50a861c8fa44f4",
+  "scope": "configurable supplied workflow, persistent production queue, real owned CPU inference",
+  "workload": {
+    "version": 1,
+    "name": "personal-agent-mixed",
+    "cache_ram_mib": 64,
+    "shared_prefix_tokens": 64,
+    "tool_workers": 4,
+    "tasks": [
+      {
+        "id": "mail-digest",
+        "arrival_ms": 0,
+        "base_priority": 40,
+        "private_tokens": 192,
+        "turns": 4,
+        "output_tokens": 2,
+        "tool_delays_ms": [20, 2000, 100],
+        "prefix_mode": "stable"
+      },
+      {
+        "id": "calendar",
+        "arrival_ms": 1000,
+        "base_priority": 50,
+        "private_tokens": 128,
+        "turns": 3,
+        "output_tokens": 2,
+        "tool_delays_ms": [1500, 20],
+        "prefix_mode": "stable"
+      },
+      {
+        "id": "document-index",
+        "arrival_ms": 2500,
+        "base_priority": 40,
+        "private_tokens": 256,
+        "turns": 3,
+        "output_tokens": 1,
+        "tool_delays_ms": [20, 500],
+        "prefix_mode": "rotating"
+      },
+      {
+        "id": "follow-up",
+        "arrival_ms": 8000,
+        "base_priority": 70,
+        "private_tokens": 96,
+        "turns": 2,
+        "output_tokens": 2,
+        "tool_delays_ms": [100],
+        "prefix_mode": "stable"
+      }
+    ]
+  },
+  "workload_sha256": "b591a23b9dd05ac63fabb50344de5ea0eee9a23102020dbc673056b993c30490",
+  "config_file_sha256": "a541e0462e3abba4b871c3f1294968ce73689641a4329aaf72a3c656a0fd6feb",
+  "tasks_per_cell": 4,
+  "requests_per_cell": 12,
+  "tools_per_cell": 8,
+  "generated_token_cap_per_cell": 21,
+  "last_scheduled_arrival_ms": 8000
+}

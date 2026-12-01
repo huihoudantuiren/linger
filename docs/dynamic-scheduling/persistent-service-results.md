@@ -159,8 +159,11 @@ hashes. After measurement, one fixture call was made type-safe by explicitly
 supplying neutral signals on an admission without observations; both forms
 produce no runtime adjustment for the measured initial Tasks. No production
 source changed. The small [restoration patch](persistent-service/measured-source.patch)
-recovers the exact measured driver bytes in a disposable checkout; provenance
-records both driver hashes. All other measured-source hashes match the checkout.
+recovers the exact measured driver bytes in a disposable checkout of publication
+commit `c14e61ba27778b6070e0c6878cafc43bca49d0c8`; provenance records both driver
+hashes. Use that commit for byte-identical historical reproduction. Newer
+configurable harness versions can read these records, but their source hashes
+differ; the published measurements and raw evidence remain unchanged.
 
 ## Reproduction
 

@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "ba3d88dde7c43573f220a298ccde6e0ea1b3905d",
+  "scope": "configurable supplied workflow, persistent production queue, real owned CPU inference",
+  "phase": "qualification",
+  "performance_claim": false,
+  "valid_pairs": 0,
+  "qualification_failure": "follow-up-1 generated different tokens across arms; the failure remains excluded from performance ratios",
+  "statistics": "One baseline/runtime pair, no repetition or confidence interval; functional qualification only",
+  "baseline": "Production semantic priority and aging, with native RAM caching enabled and runtime hints disabled; FIFO only for tied scores",
+  "candidate": "Same cache capacity and production policy with unchanged default runtime tool/cache adjustments enabled",
+  "model": {
+    "repository": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF",
+    "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+    "artifact": "Qwen3-0.6B-Q8_0.gguf",
+    "bytes": 639446688,
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "license": "Apache-2.0"
+  },
+  "backend": {
+    "repository": "https://github.com/ggml-org/llama.cpp",
+    "release_tag": "b12774",
+    "reported_build": "1.1.0-dev build 12774 (171527522)",
+    "artifact": "llama-b12774-bin-ubuntu-x64.tar.gz",
+    "artifact_bytes": 23454685,
+    "artifact_sha256": "ab5837cca2317cfb7ecb5f85b550934e7355cd9df74cdde6e106581457034dbb",
+    "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+    "license": "MIT"
+  },
+  "host": {
+    "cpu": "2 x Intel Xeon Gold 5220R",
+    "physical_cores": 48,
+    "logical_cpus": 96,
+    "ram_gib_approx": 503,
+    "os": "Ubuntu 24.04.2",
+    "python": "3.12.8"
+  },
+  "configuration": "scripts/dynamic-scheduling/scenarios/personal-agent-mixed.json",
+  "workload_sha256": "b591a23b9dd05ac63fabb50344de5ea0eee9a23102020dbc673056b993c30490",
+  "config_file_sha256": "a541e0462e3abba4b871c3f1294968ce73689641a4329aaf72a3c656a0fd6feb",
+  "planned_cells": [
+    {
+      "round": 0,
+      "scenario": "personal-agent-mixed",
+      "arm": "baseline"
+    },
+    {
+      "round": 0,
+      "scenario": "personal-agent-mixed",
+      "arm": "runtime"
+    }
+  ],
+  "counts": {
+    "planned": 2,
+    "passed": 1,
+    "failed": 1,
+    "not_run": 0,
+    "inference_calls_attempted": 24
+  },
+  "generated_tokens": 42,
+  "planned_generated_token_ceiling": 42,
+  "completed_tools": 16,
+  "resource_ranges": {
+    "root_free_gib": {
+      "min": 3.9389495849609375,
+      "max": 3.9389495849609375
+    },
+    "work_free_gib": {
+      "min": 855.9537124633789,
+      "max": 856.0057983398438
+    },
+    "mem_available_gib": {
+      "min": 439.783504486084,
+      "max": 440.1473693847656
+    },
+    "load_1": {
+      "min": 1.1484375,
+      "max": 1.37939453125
+    },
+    "logical_cpus": {
+      "min": 96,
+      "max": 96
+    },
+    "cpu_psi_some_avg10_percent": {
+      "min": 5.41,
+      "max": 10.67
+    },
+    "io_psi_some_avg10_percent": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "memory_psi_some_avg10_percent": {
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "passed_cell_server_peak_rss_kib": 882200,
+  "failed_cell_server_peak_rss_kib": null,
+  "failed_cell_rss_note": "The trial failed the work-equality guard before the final RSS field was collected",
+  "cleanup_confirmed": true,
+  "per_request_guards": {
+    "root_free_gib": 1,
+    "work_free_gib": 5,
+    "mem_available_gib": 8,
+    "load_1_fraction_logical_cpus": 0.5
+  },
+  "admission": {
+    "root_free_floor_gib": 3,
+    "stable_for_seconds": 5,
+    "within_seconds_of_observed_external_disk_recovery": [10, 390],
+    "or_no_external_recurrence_for_seconds": 1300,
+    "controller_deadline_seconds": 900,
+    "failed_cell_retries": 0,
+    "inside_cell_pauses": false,
+    "description": "Read-only host checks between cells; existing in-cell guards unchanged"
+  },
+  "source_matches_frozen_archive_and_checkout": true,
+  "post_qualification_test_change": "Added a CPU regression test that retains a generation-mismatch failure and emits no paired speedup; measured driver sources are unchanged",
+  "private_operational_sha256": {
+    "qualification-admission.jsonl": "dedee759dbf7ecd8a0bd2c340e79e984ae3ed469fde12a6a817f37c6eac1abf6",
+    "run-qualification.py": "ef02f7a814205abeb5cf4f8edb01469977492ef371c6e147f1ab0e2435151197",
+    "make-check.log": "0ce740ec2d2556db090f45c5ad845eddf88dc8cc2f234c76103f024101444749",
+    "typecheck.log": "2f653836ed75d2d2526a91493f253b5a6942452bc6fd66001dca97eaf3561755",
+    "python-suite-final.log": "13ac12bbb9abae400982fd67117502af1df91c957203627fd8b6c8bb50aa27bc",
+    "focused-python-final.log": "91d78accde73ad71d07ae2dff64ea2d1cbd08aa8f3eb625b8aa202783506ac20"
+  },
+  "retention": "Raw requests, plans, server and queue logs, source snapshots and host-specific admission records remain in ignored runtime storage. Public files contain numeric extracts, deterministic work, and hashes, not the full raw archive.",
+  "limitations": [
+    "The runtime cell failed exact generated-output equality; there is no valid performance pair",
+    "One pair of a bounded supplied workflow cannot establish stable speedup even if it passes",
+    "Four finite Task-class jobs, 12 calls per arm, 1-2 generated tokens per call, eight synthetic tools; no indefinite workload or interactive chat lane",
+    "Multiple variables intentionally differ between Tasks; this case does not isolate which variable causes a result",
+    "Production ModelQueue and existing tool/cache policy; no complete Gateway/Pi/TeamHub journey or GPU inference",
+    "Same 64 MiB native RAM state cache in both arms; no new scheduler, KV offload, prefetch or warmup logic",
+    "Shared-host timing remains sensitive to external I/O and recurring unrelated root-disk disturbance"
+  ],
+  "verification": {
+    "make_check_base": "ba3d88dde7c43573f220a298ccde6e0ea1b3905d",
+    "selected_make_check": "passed",
+    "targets": ["check-repository", "check-docs", "check-scripts-fast"],
+    "script_tests_passed": 506,
+    "existing_conditional_skips": 4,
+    "python_tests_passed": 144,
+    "focused_queue_tests_passed_included_in_script_count": 12,
+    "historical_24_cell_reanalysis_csv_byte_identical": true,
+    "additional_strict_import_graph_typecheck": "Failed identically to the baseline: unchanged local-backend.ts:153 JSON callback parameter is narrower than unknown; no production source changed",
+    "github_actions": "Not run for this new local branch"
+  }
+}

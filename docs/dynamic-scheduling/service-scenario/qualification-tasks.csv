@@ -1,0 +1,9 @@
+round,scenario,arm,status,id,arrival_ms,base_priority,first_response_ms,completion_ms
+0,personal-agent-mixed,baseline,passed,mail-digest,0,40,4308.592517860234,46117.47828591615
+0,personal-agent-mixed,baseline,passed,calendar,1000,50,5549.1439662873745,17407.252414152026
+0,personal-agent-mixed,baseline,passed,document-index,2500,40,9728.711256757379,37738.07879444212
+0,personal-agent-mixed,baseline,passed,follow-up,8000,70,6037.6654816791415,9648.189194500446
+0,personal-agent-mixed,runtime,failed,mail-digest,0,40,4403.094465844333,36517.97712594271
+0,personal-agent-mixed,runtime,failed,calendar,1000,50,5678.175432607532,19366.430626250803
+0,personal-agent-mixed,runtime,failed,document-index,2500,40,10651.658886112273,40472.63330407441
+0,personal-agent-mixed,runtime,failed,follow-up,8000,70,8017.263262532651,11611.71186901629

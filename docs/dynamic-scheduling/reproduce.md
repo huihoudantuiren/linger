@@ -50,6 +50,12 @@ cache capacity, tool delay and prefix identity. This is an opt-in supplied
 workflow, not the full TeamHub/Pi path. The report includes every qualification
 and measured attempt, first-response waiting and complete-service time.
 
+The [configurable service scenario](service-scenario.md) combines these variables
+in one JSON workload with staggered arrivals and heterogeneous Tasks. Its
+`service-scenario.py plan --config <file>` entrypoint validates the entire
+workload without a model. Live execution uses the same owned CPU backend and
+versioned evidence; old fixed-scenario data remains separately reproducible.
+
 ## Recheck the published numbers
 
 ```bash

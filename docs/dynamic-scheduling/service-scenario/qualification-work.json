@@ -1,0 +1,64 @@
+[
+  {
+    "round": 0,
+    "scenario": "personal-agent-mixed",
+    "arm": "baseline",
+    "status": "passed",
+    "fixture_sha256": "ae73df9ace190fe58ced7cd4c9a132cf4badcc072465b9eb4c1c456b160ac306",
+    "generation": {
+      "mail-digest-0": [20, 624],
+      "calendar-0": [5785, 220],
+      "document-index-0": [897],
+      "follow-up-0": [5239, 5785],
+      "calendar-1": [715, 785],
+      "follow-up-1": [5212, 1830],
+      "calendar-2": [715, 785],
+      "mail-digest-1": [5212, 1830],
+      "document-index-1": [220],
+      "mail-digest-2": [5212, 1830],
+      "document-index-2": [715],
+      "mail-digest-3": [5212, 1830]
+    },
+    "effects": {
+      "mail-digest-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "calendar-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "document-index-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "follow-up-1": "c95acb97015ba22e40d70bce3db58106fb5210677063827d2e7dda329425933e",
+      "calendar-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "mail-digest-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "document-index-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "mail-digest-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f"
+    }
+  },
+  {
+    "round": 0,
+    "scenario": "personal-agent-mixed",
+    "arm": "runtime",
+    "status": "failed",
+    "fixture_sha256": "ae73df9ace190fe58ced7cd4c9a132cf4badcc072465b9eb4c1c456b160ac306",
+    "generation": {
+      "mail-digest-0": [20, 624],
+      "calendar-0": [5785, 220],
+      "mail-digest-1": [5212, 1830],
+      "document-index-0": [897],
+      "follow-up-0": [5239, 5785],
+      "calendar-1": [715, 785],
+      "follow-up-1": [220, 16],
+      "calendar-2": [715, 785],
+      "mail-digest-2": [5212, 1830],
+      "document-index-1": [220],
+      "mail-digest-3": [5212, 1830],
+      "document-index-2": [715]
+    },
+    "effects": {
+      "mail-digest-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "calendar-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "mail-digest-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "document-index-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "follow-up-1": "c95acb97015ba22e40d70bce3db58106fb5210677063827d2e7dda329425933e",
+      "calendar-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "mail-digest-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "document-index-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1"
+    }
+  }
+]
