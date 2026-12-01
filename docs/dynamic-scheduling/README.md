@@ -14,6 +14,8 @@ Computer Session boundaries. Scheduling is disabled by default.
 - [KV persistence and warm-up: real CPU inference, native-cache baseline and historical cache counters](kv-offload-and-warmup.md)
 - [Optional dynamic priority from tool boundaries and cache-read history](tool-kv-priority.md)
 - [Cache-sensitive ordering: real CPU gains under constrained capacity, tradeoffs and incomplete measurements](cache-priority-results.md)
+- [Persistent personal agents: literature, native cache mechanisms and the selected experiment](persistent-service-research.md)
+- [Persistent-service measurements: returning Tasks, cache capacity and first-response tradeoffs](persistent-service-results.md)
 - [CPU and optional real-workflow reproduction](reproduce.md)
 - [Published numeric data provenance](published-data/provenance.json)
 - [Fork attribution and contribution boundaries](../fork/provenance.md)

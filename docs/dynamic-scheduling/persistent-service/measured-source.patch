@@ -1,0 +1,11 @@
+--- a/scripts/dynamic-scheduling/persistent-service-queue.ts
++++ b/scripts/dynamic-scheduling/persistent-service-queue.ts
+@@ -94,7 +94,7 @@
+     )
+       throw new Error("Invalid or duplicate service admission");
+     task.nextTurn++;
+-    task.watch.updateRuntime(request.signals ?? { waitingForTools: false });
++    task.watch.updateRuntime(request.signals);
+     let finish!: () => void;
+     let reject!: (error: Error) => void;
+     const done = new Promise<void>((yes, no) => {

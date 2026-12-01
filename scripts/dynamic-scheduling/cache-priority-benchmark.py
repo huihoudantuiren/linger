@@ -47,8 +47,9 @@ def runtime_hints(scenario, arm, cache, tool_ready_at):
 
 
 class QueueProcess:
-    def __init__(self, node, directory):
+    def __init__(self, node, directory, driver=QUEUE):
         self.node, self.directory = node, directory
+        self.driver = driver
         self.process = None
         self.events = []
         self.log = None
@@ -58,7 +59,7 @@ class QueueProcess:
         self.log = (self.directory / "queue.log").open("x")
         start = time.perf_counter()
         self.process = subprocess.Popen(
-            [str(self.node), "--max-old-space-size=256", "--import", "tsx", str(QUEUE)],
+            [str(self.node), "--max-old-space-size=256", "--import", "tsx", str(self.driver)],
             cwd=kv.ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=self.log, bufsize=0, start_new_session=True)
         try:

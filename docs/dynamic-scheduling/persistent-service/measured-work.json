@@ -1,0 +1,698 @@
+{
+  "r0-changed-prefix-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [220],
+      "coral-1": [715],
+      "birch-1": [715],
+      "coral-2": [4710],
+      "amber-2": [715],
+      "birch-2": [4710],
+      "coral-3": [4710],
+      "amber-3": [715],
+      "birch-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c"
+    }
+  },
+  "r0-changed-prefix-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [220],
+      "birch-1": [715],
+      "amber-2": [715],
+      "birch-2": [4710],
+      "amber-3": [715],
+      "birch-3": [4710],
+      "coral-0": [220],
+      "coral-1": [715],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r0-constrained-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "coral-1": [715],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "coral-2": [4710],
+      "amber-3": [5212],
+      "coral-3": [4710],
+      "birch-3": [5212]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r0-constrained-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "amber-3": [5212],
+      "birch-3": [5212],
+      "coral-0": [220],
+      "coral-1": [715],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r0-delayed-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "coral-1": [715],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "coral-2": [4710],
+      "amber-3": [5212],
+      "coral-3": [4710],
+      "birch-3": [5212]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r0-delayed-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "coral-0": [220],
+      "birch-3": [5212],
+      "coral-1": [715],
+      "amber-3": [5212],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r0-resident-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "coral-1": [715],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "coral-2": [4710],
+      "amber-3": [5212],
+      "birch-3": [5212],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r0-resident-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "amber-3": [5212],
+      "birch-3": [5212],
+      "coral-0": [220],
+      "coral-1": [715],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r1-changed-prefix-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [220],
+      "birch-1": [715],
+      "coral-1": [715],
+      "birch-2": [4710],
+      "coral-2": [4710],
+      "amber-2": [715],
+      "birch-3": [4710],
+      "coral-3": [4710],
+      "amber-3": [715]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f"
+    }
+  },
+  "r1-changed-prefix-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [220],
+      "birch-1": [715],
+      "amber-2": [715],
+      "birch-2": [4710],
+      "amber-3": [715],
+      "birch-3": [4710],
+      "coral-0": [220],
+      "coral-1": [715],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r1-constrained-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "coral-1": [715],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "coral-2": [4710],
+      "birch-3": [5212],
+      "coral-3": [4710],
+      "amber-3": [5212]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r1-constrained-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "amber-3": [5212],
+      "birch-3": [5212],
+      "coral-0": [220],
+      "coral-1": [715],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r1-delayed-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "coral-1": [715],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "coral-2": [4710],
+      "amber-3": [5212],
+      "coral-3": [4710],
+      "birch-3": [5212]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r1-delayed-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "coral-0": [220],
+      "birch-3": [5212],
+      "coral-1": [715],
+      "amber-3": [5212],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r1-resident-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "coral-1": [715],
+      "amber-2": [5212],
+      "coral-2": [4710],
+      "birch-2": [5212],
+      "amber-3": [5212],
+      "coral-3": [4710],
+      "birch-3": [5212]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c"
+    }
+  },
+  "r1-resident-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "amber-3": [5212],
+      "birch-3": [5212],
+      "coral-0": [220],
+      "coral-1": [715],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r2-changed-prefix-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [220],
+      "birch-1": [715],
+      "coral-1": [715],
+      "birch-2": [4710],
+      "amber-2": [715],
+      "coral-2": [4710],
+      "birch-3": [4710],
+      "amber-3": [715],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r2-changed-prefix-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [220],
+      "birch-1": [715],
+      "amber-2": [715],
+      "birch-2": [4710],
+      "amber-3": [715],
+      "birch-3": [4710],
+      "coral-0": [220],
+      "coral-1": [715],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r2-constrained-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "coral-1": [715],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "coral-2": [4710],
+      "birch-3": [5212],
+      "coral-3": [4710],
+      "amber-3": [5212]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r2-constrained-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "amber-3": [5212],
+      "birch-3": [5212],
+      "coral-0": [220],
+      "coral-1": [715],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r2-delayed-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "coral-1": [715],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "coral-2": [4710],
+      "amber-3": [5212],
+      "coral-3": [4710],
+      "birch-3": [5212]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r2-delayed-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "coral-0": [220],
+      "birch-3": [5212],
+      "coral-1": [715],
+      "amber-3": [5212],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r2-resident-baseline": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "coral-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "coral-1": [715],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "coral-2": [4710],
+      "amber-3": [5212],
+      "birch-3": [5212],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  },
+  "r2-resident-runtime": {
+    "status": "passed",
+    "fixture_sha256": "5c568d3e507cff43c1fac9a2a8379af8b4028ceea8263170f71e1da0edbfdf15",
+    "generation": {
+      "amber-0": [624],
+      "birch-0": [220],
+      "amber-1": [5212],
+      "birch-1": [5212],
+      "amber-2": [5212],
+      "birch-2": [5212],
+      "amber-3": [5212],
+      "birch-3": [5212],
+      "coral-0": [220],
+      "coral-1": [715],
+      "coral-2": [4710],
+      "coral-3": [4710]
+    },
+    "effects": {
+      "amber-1": "e0f6791d5f708a583579fcc6f697602b05df541ad81da5d2fbee39dddc504ce7",
+      "birch-1": "5ab82f899dda61e94daa90ebe160e915d525f45994737ea4dfe19ca9d8ff7f7a",
+      "amber-2": "80b5ce7145dcd966b38aca19c14497b16425e24df9dacdc5dd7ae4e8f3374c1c",
+      "birch-2": "5bb8938fa663c37aa3dfc83c526941b81c0913df460103e7074a61e892281cbf",
+      "amber-3": "22fd0910e0318acc38444c8765b18c1b7d8db2f4dc926447be007daa2ec47f4f",
+      "birch-3": "591903cf296f8104a499de2c2f74da280f58be3a7508e269c42fcd63cdbc1d1c",
+      "coral-1": "7d9fe112e2538ed08962c3a57f93fa23fc8715e00d2f5a53b4e2939dcdf58949",
+      "coral-2": "092921060085ed3a36b715cce0160a0a51bc9b696baf8208e3ddc567348a3ab1",
+      "coral-3": "6663e0c1de94487c49e79e92540e79455ec5f4d2cefd6888f2982bc4240bf2ce"
+    }
+  }
+}
