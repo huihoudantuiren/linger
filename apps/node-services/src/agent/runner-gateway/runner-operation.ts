@@ -2,6 +2,7 @@ import { runPriorities, RunPriority, type RunKind } from "../../model-tasks.js";
 import { EventEmitter, once } from "node:events";
 import { sha256Hex } from "@linger/service-kit/node";
 import { isDeepStrictEqual } from "node:util";
+import type { RuntimePrioritySignals } from "../dynamic-scheduling/runtime-priority.js";
 
 import { logAgentEvent } from "../observability/agent-log.js";
 import {
@@ -295,6 +296,7 @@ export class RunnerOperationState {
   #observedNativeWork = false;
   readonly #activeToolCalls = new Set<string>();
   #resumeContextTokens: number | undefined;
+  #runtimePrioritySignals: RuntimePrioritySignals = { waitingForTools: false };
   readonly #interactions = new Set<string>();
   #prepareCommand?: OperationPrepare;
   #prepareResumeObserved = false;
@@ -677,6 +679,10 @@ export class RunnerOperationState {
 
   get resumeContextTokens(): number | undefined {
     return this.#resumeContextTokens;
+  }
+
+  get runtimePrioritySignals(): RuntimePrioritySignals {
+    return this.#runtimePrioritySignals;
   }
 
   get startedAtMs(): number {
@@ -1068,6 +1074,7 @@ export class RunnerOperationState {
           this.#phase = "running";
           this.#backgroundTools = [];
         }
+        this.#observeRuntimePriority(envelope.event);
         if (
           envelope.event.type === "tool.called" ||
           envelope.event.type === "tool.returned" ||
@@ -1171,6 +1178,48 @@ export class RunnerOperationState {
       default:
         assertNever(envelope);
     }
+  }
+
+  #observeRuntimePriority(event: RunEvent): void {
+    const previous = this.#runtimePrioritySignals;
+    const waitingForTools =
+      !this.taskSchedulingSafe || this.#phase === "waiting_background";
+    let toolReadyAtMs = previous.toolReadyAtMs;
+    let cache = previous.cache;
+    if (
+      (event.type === "tool.returned" ||
+        event.type === "run.background_resumed") &&
+      previous.waitingForTools &&
+      !waitingForTools
+    )
+      toolReadyAtMs = Date.now();
+    if (
+      waitingForTools ||
+      event.type === "run.started" ||
+      (event.type === "model.responded" && !event.agent) ||
+      event.type === "message.delta" ||
+      (event.type === "status.changed" && event.status === "thinking")
+    )
+      toolReadyAtMs = undefined;
+    if (event.type === "run.started") cache = undefined;
+    if (event.type === "model.responded" && !event.agent) {
+      cache = {
+        observedAtMs: event.responded_at_unix_ms,
+        promptTokens:
+          event.usage.input + event.usage.cache_read + event.usage.cache_write,
+        cachedTokens: event.usage.cache_read,
+      };
+    }
+    if (
+      waitingForTools !== previous.waitingForTools ||
+      toolReadyAtMs !== previous.toolReadyAtMs ||
+      cache !== previous.cache
+    )
+      this.#runtimePrioritySignals = {
+        waitingForTools,
+        ...(toolReadyAtMs === undefined ? {} : { toolReadyAtMs }),
+        ...(cache === undefined ? {} : { cache }),
+      };
   }
 
   async #input(options: RunnerOperationInput): Promise<ProviderSteerAck> {

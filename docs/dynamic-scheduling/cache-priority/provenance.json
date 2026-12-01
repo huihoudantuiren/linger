@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-30",
+  "base_commit": "c01a20a7e81188066390238b51186130c75bd610",
+  "scope": "Production ModelQueue and watch with actual CPU inference/tools; fixture-supplied Tasks, no live Gateway/Pi/TeamHub or GPU",
+  "statistics": "Incomplete planned matrix: two pressure pairs and one pair for each control; all attempted and unrun cells retained; qualification excluded",
+  "strong_baseline": "Native RAM caching enabled in both arms at equal capacity; existing semantic scheduling without runtime adjustment",
+  "backend": {
+    "repository": "https://github.com/ggml-org/llama.cpp",
+    "release_tag": "b12774",
+    "reported_build": "1.1.0-dev build 12774 (171527522)",
+    "artifact": "llama-b12774-bin-ubuntu-x64.tar.gz",
+    "artifact_bytes": 23454685,
+    "artifact_sha256": "ab5837cca2317cfb7ecb5f85b550934e7355cd9df74cdde6e106581457034dbb",
+    "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+    "license": "MIT"
+  },
+  "model": {
+    "repository": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF",
+    "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+    "artifact": "Qwen3-0.6B-Q8_0.gguf",
+    "bytes": 639446688,
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "license": "Apache-2.0"
+  },
+  "host": {
+    "cpu": "2 x Intel Xeon Gold 5220R",
+    "physical_cores": 48,
+    "logical_cpus": 96,
+    "ram_gib_approx": 503,
+    "os": "Ubuntu 24.04.2",
+    "python": "3.12.8"
+  },
+  "phase_counts": {
+    "qualification-v1": {
+      "planned": 8,
+      "passed": 0,
+      "failed": 1,
+      "not_run": 7,
+      "inference_calls_attempted": 3,
+      "generated_tokens": 6
+    },
+    "qualification-v2": {
+      "planned": 8,
+      "passed": 4,
+      "failed": 1,
+      "not_run": 3,
+      "inference_calls_attempted": 34,
+      "generated_tokens": 61
+    },
+    "qualification-v3": {
+      "planned": 8,
+      "passed": 8,
+      "failed": 0,
+      "not_run": 0,
+      "inference_calls_attempted": 56,
+      "generated_tokens": 104
+    },
+    "measured": {
+      "planned": 32,
+      "passed": 13,
+      "failed": 1,
+      "not_run": 18,
+      "inference_calls_attempted": 93,
+      "generated_tokens": 174
+    }
+  },
+  "all_phase_generated_tokens": 345,
+  "measured_resource_ranges": {
+    "root_free_gib": {
+      "min": 3.4031982421875,
+      "max": 3.4032936096191406
+    },
+    "work_free_gib": {
+      "min": 881.8721923828125,
+      "max": 883.9461669921875
+    },
+    "mem_available_gib": {
+      "min": 401.89664459228516,
+      "max": 406.3698081970215
+    },
+    "load_1": {
+      "min": 8.49267578125,
+      "max": 15.1552734375
+    },
+    "logical_cpus": {
+      "min": 96,
+      "max": 96
+    }
+  },
+  "peak_owned_server_rss_kib": 895052,
+  "resource_stop": "Qualification v2: root free space below 1 GiB; measured phase: SQLite tool stage exceeded unchanged 15-second timeout",
+  "post_stop_observation": {
+    "observed_at_unix_ms": 1796040685328,
+    "io_pressure": "some avg10=27.84 avg60=37.96 avg300=26.75 total=60358865257\nfull avg10=27.10 avg60=36.78 avg300=25.87 total=59737358116\n",
+    "load": [22.88330078125, 19.18701171875, 16.08447265625]
+  },
+  "qualification_recovery_observations": [
+    {
+      "root_free_gib": 3.4033164978027344,
+      "work_free_gib": 883.9543800354004,
+      "mem_available_gib": 397.7771759033203,
+      "load_1": 9.89453125,
+      "logical_cpus": 96,
+      "observed_at_unix_ms": 1796039942154
+    },
+    {
+      "root_free_gib": 3.4033164978027344,
+      "work_free_gib": 883.9543762207031,
+      "mem_available_gib": 398.0561294555664,
+      "load_1": 9.53564453125,
+      "logical_cpus": 96,
+      "observed_at_unix_ms": 1796039952154
+    },
+    {
+      "root_free_gib": 3.4033164978027344,
+      "work_free_gib": 883.9543037414551,
+      "mem_available_gib": 397.4445343017578,
+      "load_1": 8.91162109375,
+      "logical_cpus": 96,
+      "observed_at_unix_ms": 1796039962155
+    }
+  ],
+  "protocol_sha256": {
+    "docs/dynamic-scheduling/cache-priority-protocol.md": "610c3b73104bc7be190e2a75d4ff464ddaa438434cd0f0831dc5a876f39500b4",
+    "docs/dynamic-scheduling/cache-priority-amendment.md": "86fbe61ce80fca66b8d76dee6968c1dee72b8bdcba933cb45788d5a17c6cf7d6"
+  },
+  "raw_retention": "All requests, server/queue logs and SQLite artifacts are retained in ignored owned storage; hashes do not grant independent access",
+  "shared_inference_requests": 0,
+  "gpu_experiments": 0
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "Warm native Runtime with real tools and scripted model responses; no real-model speedup claim",
+  "counts": {
+    "planned": 108,
+    "attempted": 97,
+    "passed": 96,
+    "failed": 1,
+    "not_run": 11
+  },
+  "plan": {
+    "arms": ["serial-turns", "overlap-two", "native-batch"],
+    "evidence": "warm native Runtime, real local tools, scripted fake model; not real LLM performance",
+    "model_ms": [0, 80],
+    "rounds": 6,
+    "workloads": ["independent-sqlite", "dependent-sqlite", "model-only"]
+  },
+  "raw_plan_sha256": "7648a7eb63289bce6c31fefdfa0994693d2e11fb07f7d9251bfa21ccc86d0479",
+  "incomplete": true,
+  "statistics": "Medians and geometric means of paired ratios versus serial-turns; ranges are descriptive, not confidence intervals",
+  "summary_scope": "Completed observations only; failed and not-run cells are retained in counts and trials.csv"
+}

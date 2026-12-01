@@ -1,0 +1,35 @@
+{
+  "phase": "qualification",
+  "planned": 8,
+  "passed": 0,
+  "failed": 1,
+  "not_run": 7,
+  "inference_calls_attempted": 3,
+  "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+  "plan_sha256": "a6f4d112a7ef1253a91bcb95dbbbafbf1a7d0bea3e0f539ffcc6ea4a5a09c756",
+  "source_sha256": {
+    "scripts/dynamic-scheduling/cache-priority-benchmark.py": "038c5e08ab6c9f54f909ff85833498fc11afc383ef62e2b7fa8592fae8ec18ad",
+    "scripts/dynamic-scheduling/kv-offload-benchmark.py": "83d3cefd39b4670e164709eb734d31419bc57662a4cf70db336fee7cbbeef86e",
+    "scripts/dynamic-scheduling/cache-priority-queue.ts": "5f4aff286dd325b3da8cd93142ec73c0fa1c2b8cd4d20ca6872892ccde12ce24",
+    "apps/computer/local-daemon/internal/provider/native/testdata/tool_granularity.py": "cd99dd89331a30d2e68819a9c4679408ee99e34ae55b14abf48a246a8b924882",
+    "docs/dynamic-scheduling/cache-priority-protocol.md": "610c3b73104bc7be190e2a75d4ff464ddaa438434cd0f0831dc5a876f39500b4",
+    "apps/node-services/src/model-tasks.ts": "2add361e82928a25a1f117274502c3536066c63b201920d917843ee00a2aa8b2",
+    "apps/node-services/src/agent/dynamic-scheduling/configuration.ts": "965c920e7ace53ef7264ed312ad37dbe1384b637f72355cff98957d4439733e3",
+    "apps/node-services/src/agent/dynamic-scheduling/policy.ts": "3919a6fd9f5a878f394fbfce05ec80d03a9e2e37f9ea847916440fd60413c205",
+    "apps/node-services/src/agent/dynamic-scheduling/resources.ts": "1ff111c2d287dc5cfb5dfc95699268e5aa9fd19ca12e08abb1591ab99626929b",
+    "apps/node-services/src/agent/dynamic-scheduling/runtime-priority.ts": "84199708360094e3e550a4c48e775f11143ebdf158894dd3180f0c3d3e75ecf2",
+    "apps/node-services/src/agent/dynamic-scheduling/watch.ts": "a25b0d5f2152f400c4f20d7b99e3a32a85d2004dd3c28af63e0f7fc503d9006f",
+    "apps/node-services/src/agent/runner-gateway/model-queue.ts": "4260f581bbc8d978944155b9b5057733ef6f2db9ef5fcc0fe6263d592e95a5ef"
+  },
+  "analysis_sha256": "eb44f055a6ee343c703c66143e15a3ef3a62374e50bbceb05fb30d9fdb5b0649",
+  "raw_sha256": {
+    "r0-pressure-baseline/trial.json": "3535b367b19bef28fa9dd9e6821513e824033a9c7b0d84a5663142fa1bb84ba2",
+    "r0-pressure-baseline/requests.json": "bdaf8065a3094cb55426b5b7994e4b1bc1c5e03f91052052d505b053f9e5e10f",
+    "r0-pressure-baseline/queue-events.json": "0fe14295e52a3263d551dd0cbc191823a666b6208bd752581a37bf882b004972",
+    "r0-pressure-baseline/queue-input.json": "b9109cf31663edb40261802548a2d7c64b3d82d8d47a728391c77e6c7eeee054",
+    "r0-pressure-baseline/server.log": "01b60bc195bf378b2ee74b829ebd250dc3795a3113f2d0c8d5d6f61f15dbda6f",
+    "r0-pressure-baseline/tool/merge.json": "33c5835144145dbbdb3ca3aa9c0dad3b277f496d4e8a031b0bcb9d78d0e60018"
+  },
+  "scope": "production queue + real CPU inference; supplied workflow, no live Gateway or GPU"
+}

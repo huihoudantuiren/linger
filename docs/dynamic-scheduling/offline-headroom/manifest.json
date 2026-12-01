@@ -1,0 +1,337 @@
+{
+  "evidence": "deterministic_CPU_sensitivity_screen_not_measured_speedup",
+  "baseCommit": "658a49035fe42588283418b0d4a9687268f109ba",
+  "node": "v26.5.0",
+  "sourceSha256": {
+    "scheduling-headroom.ts": "4da30dd58758f1f1423f63925296adf60191acc7ba867c18e9e911f8df5ece48",
+    "dynamic-scheduling-benchmark.ts": "7aae0379fb87c5137c4d9baca58cd1af0303370b208da6bb3eac927fe326dfae",
+    "policy.ts": "3919a6fd9f5a878f394fbfce05ec80d03a9e2e37f9ea847916440fd60413c205",
+    "model-queue.ts": "4260f581bbc8d978944155b9b5057733ef6f2db9ef5fcc0fe6263d592e95a5ef",
+    "research-protocol.py": "6b83c9ec8e4650fb97555235791899e654bd6d69dccd9326b3b14344a4082102"
+  },
+  "policies": [
+    {
+      "name": "native",
+      "strategy": "native",
+      "preemption": {
+        "threshold": 10,
+        "lambda": 0.5,
+        "cooldownMs": 30000,
+        "minimumRunMs": 5000,
+        "maximumPreemptions": 3,
+        "contextTokenBudget": 32768,
+        "shortTaskMs": 30000
+      }
+    },
+    {
+      "name": "dynamic-nonpreempting",
+      "strategy": "proposed",
+      "preemption": {
+        "threshold": 10,
+        "lambda": 0,
+        "cooldownMs": 30000,
+        "minimumRunMs": 5000,
+        "maximumPreemptions": 0,
+        "contextTokenBudget": 32768,
+        "shortTaskMs": 30000
+      }
+    },
+    {
+      "name": "dynamic-safe",
+      "strategy": "proposed",
+      "preemption": {
+        "threshold": 10,
+        "lambda": 0,
+        "cooldownMs": 30000,
+        "minimumRunMs": 5000,
+        "maximumPreemptions": 3,
+        "contextTokenBudget": 32768,
+        "shortTaskMs": 30000
+      }
+    },
+    {
+      "name": "cost-aware",
+      "strategy": "proposed",
+      "preemption": {
+        "threshold": 10,
+        "lambda": 0.5,
+        "cooldownMs": 30000,
+        "minimumRunMs": 5000,
+        "maximumPreemptions": 3,
+        "contextTokenBudget": 32768,
+        "shortTaskMs": 30000
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "light",
+      "label": "No arrival overlap; urgent work starts on a free slot",
+      "hardLimit": 1,
+      "tasks": [
+        {
+          "id": "ordinary",
+          "arrivalMs": 0,
+          "durationMs": 4000,
+          "priority": 50
+        },
+        {
+          "id": "urgent",
+          "arrivalMs": 8000,
+          "durationMs": 3000,
+          "priority": 10
+        }
+      ],
+      "events": [
+        {
+          "atMs": 8000,
+          "taskId": "urgent",
+          "priority": 100
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "label": "Queued task promoted",
+      "hardLimit": 1,
+      "tasks": [
+        {
+          "id": "literature",
+          "arrivalMs": 0,
+          "durationMs": 45000,
+          "priority": 40
+        },
+        {
+          "id": "report",
+          "arrivalMs": 0,
+          "durationMs": 20000,
+          "priority": 50
+        },
+        {
+          "id": "coursework",
+          "arrivalMs": 0,
+          "durationMs": 12000,
+          "priority": 20,
+          "deadlineMs": 90000,
+          "deadlineActivatedAtMs": 8000
+        }
+      ],
+      "events": [
+        {
+          "atMs": 8000,
+          "taskId": "coursework",
+          "priority": 95
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "label": "Urgent tasks and reserved routine compete",
+      "hardLimit": 1,
+      "tasks": [
+        {
+          "id": "literature",
+          "arrivalMs": 0,
+          "durationMs": 45000,
+          "priority": 40
+        },
+        {
+          "id": "report",
+          "arrivalMs": 0,
+          "durationMs": 20000,
+          "priority": 50
+        },
+        {
+          "id": "coursework",
+          "arrivalMs": 0,
+          "durationMs": 12000,
+          "priority": 20,
+          "deadlineMs": 90000,
+          "deadlineActivatedAtMs": 8000
+        },
+        {
+          "id": "routine",
+          "arrivalMs": 5000,
+          "durationMs": 8000,
+          "priority": 50,
+          "kind": "routine"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 8000,
+          "taskId": "coursework",
+          "priority": 95
+        },
+        {
+          "atMs": 8000,
+          "taskId": "report",
+          "priority": 90
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "label": "Mixed long and short tasks",
+      "hardLimit": 1,
+      "tasks": [
+        {
+          "id": "long",
+          "arrivalMs": 0,
+          "durationMs": 90000,
+          "priority": 10
+        },
+        {
+          "id": "short-0",
+          "arrivalMs": 5000,
+          "durationMs": 5000,
+          "priority": 80
+        },
+        {
+          "id": "short-1",
+          "arrivalMs": 5000,
+          "durationMs": 5000,
+          "priority": 80
+        },
+        {
+          "id": "short-2",
+          "arrivalMs": 5000,
+          "durationMs": 5000,
+          "priority": 80
+        },
+        {
+          "id": "short-3",
+          "arrivalMs": 5000,
+          "durationMs": 5000,
+          "priority": 80
+        },
+        {
+          "id": "short-4",
+          "arrivalMs": 5000,
+          "durationMs": 5000,
+          "priority": 80
+        },
+        {
+          "id": "short-5",
+          "arrivalMs": 5000,
+          "durationMs": 5000,
+          "priority": 80
+        }
+      ],
+      "events": [
+        {
+          "atMs": 5000,
+          "taskId": "short-0",
+          "priority": 90
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "label": "Unsafe running task waits for safe boundary",
+      "hardLimit": 1,
+      "tasks": [
+        {
+          "id": "literature",
+          "arrivalMs": 0,
+          "durationMs": 45000,
+          "priority": 40,
+          "unsafeUntilMs": 35000
+        },
+        {
+          "id": "report",
+          "arrivalMs": 0,
+          "durationMs": 20000,
+          "priority": 50,
+          "unsafeUntilMs": 0
+        },
+        {
+          "id": "coursework",
+          "arrivalMs": 0,
+          "durationMs": 12000,
+          "priority": 20,
+          "deadlineMs": 90000,
+          "deadlineActivatedAtMs": 8000,
+          "unsafeUntilMs": 0
+        }
+      ],
+      "events": [
+        {
+          "atMs": 8000,
+          "taskId": "coursework",
+          "priority": 95
+        }
+      ]
+    },
+    {
+      "id": "moderate-gap",
+      "label": "Moderate score gap with contention",
+      "hardLimit": 1,
+      "tasks": [
+        {
+          "id": "ordinary",
+          "arrivalMs": 0,
+          "durationMs": 30000,
+          "priority": 50
+        },
+        {
+          "id": "urgent",
+          "arrivalMs": 0,
+          "durationMs": 3000,
+          "priority": 10
+        }
+      ],
+      "events": [
+        {
+          "atMs": 8000,
+          "taskId": "urgent",
+          "priority": 100
+        }
+      ]
+    },
+    {
+      "id": "near-complete",
+      "label": "Urgency arrives near completion",
+      "hardLimit": 1,
+      "tasks": [
+        {
+          "id": "ordinary",
+          "arrivalMs": 0,
+          "durationMs": 10000,
+          "priority": 50
+        },
+        {
+          "id": "urgent",
+          "arrivalMs": 0,
+          "durationMs": 3000,
+          "priority": 10
+        }
+      ],
+      "events": [
+        {
+          "atMs": 8000,
+          "taskId": "urgent",
+          "priority": 100
+        }
+      ]
+    }
+  ],
+  "grid": {
+    "contextTokens": [null, 9617, 16384, 32768],
+    "cleanupMs": [1000, 5000],
+    "refreshEveryMs": [1000, 15000]
+  },
+  "rows": 448,
+  "assumptions": [
+    "Production ModelQueue and policy functions; synthetic cooperative holders; no Runtime, model or GPU execution.",
+    "One slot, fixed task durations, identical arrivals and work per policy; one deterministic evaluation per grid cell.",
+    "Progress and remaining duration are unavailable to the policy. Context counts and cleanup delays are hypothetical sensitivity inputs.",
+    "9617 context tokens reproduce the cost proxy inferred from the qualified P3 decision (cost 64.67437744140625); this is not a measured recomputation cost or a trace replay.",
+    "Scores use production defaults; event metadata sets all semantic features to the supplied priority, as in the real benchmark.",
+    "Refresh grid is periodic polling on a fixed phase, not measured event propagation latency. New admissions are scored immediately.",
+    "One-second ticks, synthetic safe boundaries, fixed cleanup delay, no repeated model work or KV/cache effects. Real resume overhead may be greater.",
+    "Native reserved-class yielding is the legacy harness approximation; Task-to-Task nonpreemption does not disable reserved interruptions.",
+    "No randomness or independent samples; repeated baseline values across the grid are not replications or confidence intervals.",
+    "This screen cannot estimate safe overlap of tools and model calls or predict whole-workflow throughput."
+  ]
+}

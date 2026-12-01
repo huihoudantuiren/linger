@@ -132,6 +132,14 @@ take precedence.
   distinct from actual execution or preemption. Keep these rules in both prompt
   recipes when updating CLI guidance; small-context local models use the compact
   recipe.
+- Optional runtime Task priority (`dynamic-scheduling/runtime-priority.ts`)
+  derives bounded, expiring hints from accepted native tool events and root
+  model cache-read counters. Keep it disabled by default. Historical cache
+  reads never confer KV residency or a free yield; explicit overrides,
+  starvation protection, tool safety and native lease accounting remain
+  authoritative. Same-Run history crosses a scheduler yield only with matching
+  Runtime, model and Session identity. See
+  `docs/dynamic-scheduling/tool-kv-priority.md` at the repository root.
 - Fixed Context activation prepares the Context workspace, publishes the
   Context View, configures CLI, and creates or resumes the Provider Runtime.
   When the Computer does not offer the Agent's model or reasoning effort,

@@ -1,0 +1,131 @@
+{
+  "date": "2026-11-30",
+  "base_commit": "76a09a905092838f0c4e1633d2c69ed5beeaf929",
+  "scope": "Existing native Pi execution with real SQLite tools and scripted model delays; no real-model performance claim",
+  "versions": {
+    "node": "v26.5.0",
+    "go": "go1.26.0",
+    "pi": "1.5.2",
+    "python": "3.12.8"
+  },
+  "sources_sha256": {
+    "apps/computer/local-daemon/internal/provider/native/pi_tool_granularity_test.go": "ff926c028037a678f3ff571a9c26f39d8e5470890bacbc7f5ba37ab6480a3ee0",
+    "apps/computer/local-daemon/internal/provider/native/pi_tool_slow_model_test.go": "6297fe72c434b7e66d6a92a5c6cda251273c8b0166b8764ff82be7d61b29b8eb",
+    "apps/computer/local-daemon/internal/provider/native/testdata/tool_granularity.py": "cd99dd89331a30d2e68819a9c4679408ee99e34ae55b14abf48a246a8b924882",
+    "apps/computer/local-daemon/internal/provider/native/pi_admission_fixture_test.go": "64ed9288f5fdd6bdda09a61fcf45a9afc3e762878eb0434fb7d3074e2a5c38e5",
+    "scripts/dynamic-scheduling/summarize-tool-granularity.py": "08fe2988981db5e17af62eb4dd895e0390af26ce9075632963fcb5592cfc49e3",
+    "docs/dynamic-scheduling/tool-granularity-protocol.md": "c5caf6619efeddac581314cfa73ecb36851708049c88226889ebbbffe79d6f12",
+    "docs/dynamic-scheduling/tool-granularity-slow-model-protocol.md": "f120dbcd857db128fcbbc02a11f9153bf9d06292cdfe7d00512e1cac70ebc9ef",
+    "apps/computer/package.json": "60135f2170293734cc6b301379a8506d7c3d6306ceac785f11bcb00d7866d4d1",
+    "pnpm-lock.yaml": "12ac7016b551334e5283769251c3f3b47055851409c336e9397866dc59834f3f"
+  },
+  "pi_parallel_execution_source": {
+    "package": "@earendil-works/pi-agent-core",
+    "file": "dist/agent-loop.js",
+    "sha256": "22ee81f9977e211044c1ad41a763876c793ca7fc1c5b39b9fa7f76f3cb281129"
+  },
+  "attempt_ledger": [
+    {
+      "phase": "qualification",
+      "attempted": 1,
+      "passed": 0,
+      "failed": 1,
+      "fake_backend_requests": 8,
+      "tool_calls": 6,
+      "log_sha256": "70165b5d396269a1b9ed7cc9575b3a883b76d60de41b74f6af23a736bf0055da"
+    },
+    {
+      "phase": "qualification-v2",
+      "attempted": 18,
+      "passed": 18,
+      "failed": 0,
+      "fake_backend_requests": 104,
+      "tool_calls": 72,
+      "log_sha256": "ec68b46056ebbd33583e3c12310df4fbb5e2325e005770f23ecbc2110e12714b"
+    },
+    {
+      "phase": "measured",
+      "attempted": 97,
+      "passed": 96,
+      "failed": 1,
+      "fake_backend_requests": 564,
+      "tool_calls": 396,
+      "log_sha256": "217f99cef4b759591df41a0086b0e4f853c9e0c0a90a570068dff19afa5c2d11"
+    },
+    {
+      "phase": "slow-model",
+      "attempted": 27,
+      "passed": 27,
+      "failed": 0,
+      "fake_backend_requests": 156,
+      "tool_calls": 108,
+      "log_sha256": "7439d71d14c1e00c9b5975b08af264362a3e3538775136d42f615e2bab2da9ca"
+    }
+  ],
+  "initial_qualification_failure": "Harness checked Outcome.Parked on regular resident completions; that field is set for preparation. Corrected validation checks reuse, exit flags and confirmed resident cleanup. No production behavior changed.",
+  "primary_termination": "Root free space fell to 0.14667510986328125 GiB before dispatch. Preserve 96 completed trials, one stopped attempt, and eleven not-run planned cells.",
+  "real_model_requests": 0,
+  "gpu_work": false,
+  "input_rows": 20000,
+  "input_sha256": "c98ec85f7f98395d562e997f52bb515f33d085a709d20a0847d21e7fa9fcbe80",
+  "limits": {
+    "fake_model_concurrency": 1,
+    "workflow_concurrency": 2,
+    "tool_concurrency": 2,
+    "go_max_procs": 2,
+    "build_jobs": 2
+  },
+  "numeric_files_sha256": {
+    "primary-manifest.json": "9b95928b87aea3d18ec6f6d941852d1db7b6db557d0932338bffc49b24de0ef3",
+    "primary-summary.csv": "80a2bbba9647865a72479a136d77d459e0a00b7a9d0365ab0f3291e082ed03ba",
+    "primary-trials.csv": "1d33c517033f116ee757db27c5a97cef39313857e8cd1bdb399fd19a2bd4b882",
+    "slow-manifest.json": "0effb256987281a1b4953ed3dbe53fc8e00f3e37a0ca391357139b46f74e7b44",
+    "slow-summary.csv": "90641f9913670096aee50ad525b9cdd15855a588e13fe5c73d7225e634504824",
+    "slow-trials.csv": "7883249d02bcd38bc84ed492c6e29e3f8a21058d856344932bee2912626fb5fc"
+  },
+  "hardware": {
+    "os": "Ubuntu 24.04.2 LTS",
+    "kernel": "6.8.0-136-generic",
+    "cpu_model": "Intel Xeon Gold 5220R @ 2.20GHz",
+    "sockets": 2,
+    "physical_cores": 48,
+    "logical_cpus": 96,
+    "temporary_filesystem": "/home",
+    "gpu_used": false
+  },
+  "preregistered_protocols": {
+    "tool-granularity-protocol.md": {
+      "original_sha256": "33e7f91def03ff006e0a032723081f2d380f8e89baff67308c08cd3930ea0e23",
+      "published_sha256": "c5caf6619efeddac581314cfa73ecb36851708049c88226889ebbbffe79d6f12",
+      "changes": "Only Prettier Markdown formatting; experiment parameters unchanged."
+    },
+    "tool-granularity-slow-model-protocol.md": {
+      "original_sha256": "f120dbcd857db128fcbbc02a11f9153bf9d06292cdfe7d00512e1cac70ebc9ef",
+      "published_sha256": "f120dbcd857db128fcbbc02a11f9153bf9d06292cdfe7d00512e1cac70ebc9ef",
+      "changes": "Unchanged."
+    }
+  },
+  "canonical_outputs": {
+    "left.json": {
+      "content": {
+        "rows": 10000,
+        "sum": 4965495
+      },
+      "sha256": "b0ade77af62209e5a59c290c95f22a4160882dcffd9ca2ac498dafcede42db33"
+    },
+    "merge.json": {
+      "content": {
+        "rows": 20000,
+        "sum": 9931890
+      },
+      "sha256": "33c5835144145dbbdb3ca3aa9c0dad3b277f496d4e8a031b0bcb9d78d0e60018"
+    },
+    "right.json": {
+      "content": {
+        "rows": 10000,
+        "sum": 4966395
+      },
+      "sha256": "2cb73bd983b5f8976667ecd7adaa28fd9668df415d866b3238f8bbd82ec6cab1"
+    }
+  }
+}

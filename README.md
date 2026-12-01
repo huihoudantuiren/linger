@@ -26,6 +26,44 @@ A later prompt optimization was interrupted at its 88 C thermal limit and
 reverted; it contributes no successful performance claim.
 [Definitions, hardware, data and limitations](docs/dynamic-scheduling/real-benchmark.md).
 
+### Tool and cache priority: changes and measured results
+
+The optional runtime policy now adjusts the existing Task queue from tool-wait,
+tool-return and recent model cache-read observations. It is **disabled by
+default**. Adjustments expire, explicit Human priorities and starvation
+protection remain authoritative, and reordering cannot bypass tool safety or
+confirmed cleanup. Cache-read history is an affinity hint; this policy does
+not manage actual KV residency, offload or prefetch.
+[Implementation and configuration](docs/dynamic-scheduling/tool-kv-priority.md).
+
+A controlled CPU experiment with Qwen3-0.6B, one inference thread and a **64 MiB
+native RAM cache** observed less recomputation when a resumed Task ran before
+three cold Tasks. Both arms kept native caching enabled at the same capacity.
+The following medians and paired changes describe **two completed measured
+pairs**, with identical generated tokens and tool effects:
+
+| Metric                                                                  | Existing semantic order | Runtime priority | Paired change |
+| ----------------------------------------------------------------------- | ----------------------: | ---------------: | ------------: |
+| Complete experiment sequence, including earlier inference and tool work |                19.232 s |         14.457 s |       -24.83% |
+| Four-Task queued batch                                                  |                13.345 s |          8.474 s |       -36.49% |
+| Queued-batch throughput                                                 |           0.300 Tasks/s |    0.472 Tasks/s |       +57.46% |
+| Cold Tasks' mean flow time                                              |                 4.828 s |          6.072 s |       +25.76% |
+
+The resumed request evaluated 29 input tokens instead of 306, reusing 277.
+The 128 MiB control showed no overall gain, and the tool-only/cache-only
+ablations showed no established advantage from combining the signals. The
+measured matrix is **incomplete: 32 planned, 13 passed, one tool timeout and
+18 not run**. These are preliminary, constructed capacity-pressure results,
+not a full Linger workflow or GPU speedup. The throughput boundary excludes
+the earlier inference and tool work; complete-sequence time includes it.
+[Protocol, all attempts, numeric data and reproduction](docs/dynamic-scheduling/cache-priority-results.md).
+
+Earlier real CPU KV persistence/prefetch/warm-up measurements found no stable
+gain over native RAM caching (combined total time: -0.6% across three pairs).
+The fork also includes offline headroom analysis, native Pi admission checks
+and tool-granularity experiments; scripted-model results are labeled separately.
+[Research index](docs/dynamic-scheduling/README.md).
+
 Repository checks are not all passing: the historical migration repair conflicts
 with upstream policy, and broader runtime tests have unresolved failures. The
 CPU workflow keeps the migration failure visible; see the verification record.

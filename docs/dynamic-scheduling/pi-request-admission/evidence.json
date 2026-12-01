@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "scope": "CPU-only native Pi protocol proof; scripted owned backend responses; no real-model performance measurement",
+  "base_commit": "15ceccf80e0940abc94ef45768de49d4821fb79b",
+  "command": "go test -race -tags pi_integration ./internal/provider/native -run ^TestPiRequestAdmission -count=1 -timeout=120s -json",
+  "conditions": {
+    "go": "go version go1.26.0 linux/amd64",
+    "node": "v26.5.0",
+    "pi": "1.5.2",
+    "go_max_procs": 2,
+    "go_build_parallelism": 2,
+    "temporary_filesystem": "private task-owned directory on the /home filesystem",
+    "pid_namespace": false,
+    "live_model_requests": 0,
+    "gpu_work": false
+  },
+  "counts": {
+    "passing_leaf_cases": 6,
+    "passing_top_level_tests": 5,
+    "native_operations_from_fixture_definitions": 11,
+    "fake_backend_dispatches": 9,
+    "queued_requests": 12,
+    "cancelled_before_dispatch": 3
+  },
+  "physical_stop_contract": "Owned fixture HTTP success, complete body, and X-Fixture-Work-Stopped: true trailer. Not a standard inference-server guarantee.",
+  "source_sha256": {
+    "apps/computer/local-daemon/internal/provider/native/pi_admission_fixture_test.go": "64ed9288f5fdd6bdda09a61fcf45a9afc3e762878eb0434fb7d3074e2a5c38e5",
+    "apps/computer/local-daemon/internal/provider/native/pi_admission_integration_test.go": "0b3f853359fca013d06e006780039650dd515280fae11bb1815bf4bca3914c02",
+    "apps/computer/tools/pi-mcp.mjs": "eb9cfea3685ac954e14ee7447e365fa2efbff023d0007668be2521e1b7895581",
+    "apps/computer/local-daemon/internal/provider/native/pi_runtime.go": "50ae4a11411df0468e9cc17499f29d1ffd0e2657a49e3c592c7ec940f5a23e52",
+    "apps/computer/local-daemon/internal/provider/native/pi_events.go": "f3165f8182fb50ed72f45674f6e7635f127f873f9935bbefdb07a1cade26c48b",
+    "apps/computer/package.json": "60135f2170293734cc6b301379a8506d7c3d6306ceac785f11bcb00d7866d4d1",
+    "pnpm-lock.yaml": "12ac7016b551334e5283769251c3f3b47055851409c336e9397866dc59834f3f"
+  },
+  "pinned_pi_inspection": {
+    "file": "dist/core/extensions/runner.js",
+    "sha256": "dc7fc776198ec315feecbc8fd5d471453271a3dbf4b1a6a41df342253759a191"
+  },
+  "raw_log": {
+    "local_relative_path": ".linger-runtime/pi-admission-review/validated-race.jsonl",
+    "sha256": "96a46c4387e1d5cf28f051b418fc3a3f770783cb04151a97f1503b70adbd267e"
+  },
+  "cases": [
+    {
+      "test": "TestPiRequestAdmissionHooksFailOpen/before_provider_headers",
+      "status": "pass",
+      "observations": [],
+      "events": [
+        {
+          "kind": "hook",
+          "id": "hooks"
+        },
+        {
+          "kind": "queued",
+          "id": "hooks"
+        },
+        {
+          "kind": "dispatched",
+          "id": "hooks"
+        },
+        {
+          "kind": "backend",
+          "id": "hooks"
+        },
+        {
+          "kind": "released",
+          "id": "hooks"
+        }
+      ]
+    },
+    {
+      "test": "TestPiRequestAdmissionHooksFailOpen/before_provider_request",
+      "status": "pass",
+      "observations": [],
+      "events": [
+        {
+          "kind": "hook",
+          "id": "hooks"
+        },
+        {
+          "kind": "queued",
+          "id": "hooks"
+        },
+        {
+          "kind": "dispatched",
+          "id": "hooks"
+        },
+        {
+          "kind": "backend",
+          "id": "hooks"
+        },
+        {
+          "kind": "released",
+          "id": "hooks"
+        }
+      ]
+    },
+    {
+      "test": "TestPiRequestAdmissionOverlapsNativeToolWait",
+      "status": "pass",
+      "observations": [
+        "requests=3 peak_backend=1 effect_sha256=928e30772870b4bcdf0d6b554a311b2a02b90bec4695a5b10dd7415e0c9231fb"
+      ],
+      "events": [
+        {
+          "kind": "queued",
+          "id": "A"
+        },
+        {
+          "kind": "dispatched",
+          "id": "A"
+        },
+        {
+          "kind": "backend",
+          "id": "A"
+        },
+        {
+          "kind": "released",
+          "id": "A"
+        },
+        {
+          "kind": "tool_wait",
+          "id": "A"
+        },
+        {
+          "kind": "queued",
+          "id": "B"
+        },
+        {
+          "kind": "dispatched",
+          "id": "B"
+        },
+        {
+          "kind": "backend",
+          "id": "B"
+        },
+        {
+          "kind": "released",
+          "id": "B"
+        },
+        {
+          "kind": "completed",
+          "id": "B"
+        },
+        {
+          "kind": "queued",
+          "id": "A"
+        },
+        {
+          "kind": "dispatched",
+          "id": "A"
+        },
+        {
+          "kind": "backend",
+          "id": "A"
+        },
+        {
+          "kind": "released",
+          "id": "A"
+        },
+        {
+          "kind": "completed",
+          "id": "A"
+        }
+      ]
+    },
+    {
+      "test": "TestPiRequestAdmissionCancellationDrainsUpstream",
+      "status": "pass",
+      "observations": [
+        "requests=2 peak_backend=1 queued_cancelled_without_dispatch=1"
+      ],
+      "events": [
+        {
+          "kind": "queued",
+          "id": "A"
+        },
+        {
+          "kind": "dispatched",
+          "id": "A"
+        },
+        {
+          "kind": "backend",
+          "id": "A"
+        },
+        {
+          "kind": "queued",
+          "id": "B"
+        },
+        {
+          "kind": "queued_cancelled",
+          "id": "B"
+        },
+        {
+          "kind": "queued",
+          "id": "C"
+        },
+        {
+          "kind": "native_exit_confirmed",
+          "id": "A"
+        },
+        {
+          "kind": "backend_stopped",
+          "id": "A"
+        },
+        {
+          "kind": "released",
+          "id": "A"
+        },
+        {
+          "kind": "dispatched",
+          "id": "C"
+        },
+        {
+          "kind": "backend",
+          "id": "C"
+        },
+        {
+          "kind": "backend_stopped",
+          "id": "C"
+        },
+        {
+          "kind": "released",
+          "id": "C"
+        }
+      ]
+    },
+    {
+      "test": "TestPiRequestAdmissionTransportFailureRetainsPermit",
+      "status": "pass",
+      "observations": [
+        "requests=1 unconfirmed_permits_retained=1",
+        "native_status_after_transport_failure=failed"
+      ],
+      "events": [
+        {
+          "kind": "queued",
+          "id": "A"
+        },
+        {
+          "kind": "dispatched",
+          "id": "A"
+        },
+        {
+          "kind": "unconfirmed",
+          "id": "A"
+        },
+        {
+          "kind": "queued",
+          "id": "B"
+        },
+        {
+          "kind": "queued_cancelled",
+          "id": "B"
+        }
+      ]
+    },
+    {
+      "test": "TestPiRequestAdmissionCleanEOFWithoutStopAck",
+      "status": "pass",
+      "observations": [
+        "requests=1 successful_native_outcome_without_stop_ack=1 unconfirmed_permits_retained=1"
+      ],
+      "events": [
+        {
+          "kind": "queued",
+          "id": "A"
+        },
+        {
+          "kind": "dispatched",
+          "id": "A"
+        },
+        {
+          "kind": "unconfirmed",
+          "id": "A"
+        },
+        {
+          "kind": "queued",
+          "id": "B"
+        },
+        {
+          "kind": "queued_cancelled",
+          "id": "B"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No real model latency or throughput measurement",
+    "No Agent Service admission, Runner Gateway or TeamHub delivery proof",
+    "Artificial tool I/O barrier; not a performance workload",
+    "No production recovery or fairness qualification",
+    "Tagged suite is opt-in and is not currently a default CI job"
+  ]
+}

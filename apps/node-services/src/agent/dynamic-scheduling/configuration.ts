@@ -1,5 +1,10 @@
 import { isRecord } from "@linger/service-kit";
 import {
+  defaultRuntimePriorityConfig,
+  validateRuntimePriorityConfig,
+  type RuntimePriorityConfig,
+} from "./runtime-priority.js";
+import {
   defaultPriorityConfig,
   defaultPreemptionConfig,
   scorePriority,
@@ -11,9 +16,10 @@ import {
 export interface SchedulingPolicyConfiguration {
   readonly priority: PriorityConfig;
   readonly preemption: PreemptionConfig;
+  readonly runtime?: RuntimePriorityConfig;
 }
 
-/** Explicit numeric settings; unknown keys fail rather than silently mistype. */
+/** Explicit policy settings; unknown keys fail rather than silently mistype. */
 export function parseSchedulingPolicy(
   value?: string,
 ): SchedulingPolicyConfiguration {
@@ -21,7 +27,7 @@ export function parseSchedulingPolicy(
   if (
     !isRecord(parsed) ||
     Object.keys(parsed).some(
-      (key) => key !== "priority" && key !== "preemption",
+      (key) => key !== "priority" && key !== "preemption" && key !== "runtime",
     )
   )
     throw new TypeError("Invalid scheduling policy object");
@@ -30,6 +36,7 @@ export function parseSchedulingPolicy(
     weights: { ...defaultPriorityConfig.weights },
   };
   const preemption = { ...defaultPreemptionConfig };
+  const runtime = { ...defaultRuntimePriorityConfig };
   if (parsed.priority !== undefined) {
     if (!isRecord(parsed.priority))
       throw new TypeError("Invalid priority configuration");
@@ -44,9 +51,25 @@ export function parseSchedulingPolicy(
   }
   if (parsed.preemption !== undefined)
     numericFields(preemption, parsed.preemption, Object.keys(preemption));
+  if (parsed.runtime !== undefined) {
+    if (!isRecord(parsed.runtime))
+      throw new TypeError("Invalid runtime priority configuration");
+    const { enabled, ...rest } = parsed.runtime;
+    if (enabled !== undefined) {
+      if (typeof enabled !== "boolean")
+        throw new TypeError("Runtime priority enabled must be boolean");
+      runtime.enabled = enabled;
+    }
+    numericFields(runtime, rest, [
+      "maxAdjustment",
+      "toolReadyTtlMs",
+      "cacheTtlMs",
+    ]);
+  }
   scorePriority({ basePriority: 0 }, 0, priority);
   selectPreemptionCandidate(0, [], 0, preemption);
-  return { priority, preemption };
+  validateRuntimePriorityConfig(runtime);
+  return { priority, preemption, runtime };
 }
 
 function numericFields(

@@ -33,6 +33,13 @@ promotion and demotion and wakes existing waiters through `onChange`. A Run
 already raised into a reserved class cannot be demoted by this method.
 `onRaise` retains its original promotion-only semantics.
 
+The optional [tool and cache-history policy](tool-kv-priority.md) adds a bounded,
+expiring adjustment after semantic scoring. It preserves explicit overrides,
+starvation protection and reserved classes. Native tool and model-response
+events trigger local re-ranking without another metadata or backend request.
+Cache-read history is not a claim of current KV residency. The extension is
+disabled unless `runtime.enabled` is set in the existing policy configuration.
+
 ## Admission and resource budget
 
 `ModelQueue` accepts an optional sixth `ModelQueuePolicy` argument. With no

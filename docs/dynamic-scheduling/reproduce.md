@@ -25,6 +25,24 @@ There are no independent random samples. The output contains task traces,
 policy settings, completion/waiting metrics and starvation observations. It does
 not measure LLM token generation, GPU utilization, KV memory or live recovery.
 
+For a separate four-policy sensitivity screen using production scoring horizons
+and runtime-visible cost inputs, see [offline headroom](offline-headroom.md).
+It also documents the read-only diagnostic for an existing qualified pilot.
+Neither is a new measured speedup or a causal replay of the native workflow.
+
+[Tool-wait overlap](tool-wait-overlap.md) adds a separate asynchronous CPU
+protocol experiment with fixed mock model replies, real private file effects,
+and a serial request gate. It compares one, two and three admitted workflows
+and includes cancellation/cleanup tests. It never contacts a shared model.
+
+[KV persistence and static warm-up](kv-offload-and-warmup.md) adds an opt-in
+real-model CPU experiment with pinned Qwen3-0.6B and llama.cpp artifacts. It
+compares native RAM caching, forced recomputation, manual save/restore,
+tool-time prefetch and static warm-up, including warm-up cost. Its owned Unix
+socket cannot target a shared server. The report also documents a read-only
+cache-counter audit of an existing qualified trace. Neither is a GPU offload
+or full-workflow speedup claim; model execution is outside default CI.
+
 ## Recheck the published numbers
 
 ```bash
@@ -87,6 +105,23 @@ new `--output` paths. The v3 pilot requires at least 120 requests of remaining
 headroom in its unchanged proxy epoch. This is not permission to use someone
 else's resources. The historical deployment's private files are not portable
 inputs and are intentionally absent from this fork.
+
+## Optional real Pi protocol checks with CPU backends
+
+The [native request-admission proof](pi-request-admission.md#reproduce-without-a-model-or-gpu)
+uses the installed Pi, existing Native Runtime, private child processes and
+owned loopback fake backends. It needs no GPU or shared model. Its optional
+`pi_integration` build tag is separate from ordinary Go unit tests; the
+document distinguishes the focused host-process run from the full Computer
+gate and its PID-namespace requirements. These cases verify protocol behavior,
+not performance or the complete TeamHub workflow.
+
+The subsequent [tool-granularity experiment](tool-granularity-results.md#evidence-and-reproduction)
+uses actual bounded SQLite tools and scripted model responses to compare native
+batching with workflow overlap. It has an additional `pi_tool_benchmark` tag,
+requires a fresh result directory and preserves every failed or unrun cell.
+It remains opt-in CPU work, outside the default CI; it does not measure a real
+model or change the production scheduler.
 
 ## Evidence required in a performance PR
 

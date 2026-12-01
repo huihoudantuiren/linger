@@ -1,0 +1,363 @@
+{
+  "date": "2026-11-30",
+  "base_commit": "7e9b41f9d6ca23e9e0eb54fffaed0e188c4f2c23",
+  "scope": "Real owned CPU model and buffered KV save/restore; no GPU transfer, shared-model requests or full Linger run",
+  "statistics": "Three paired repeats; medians plus geometric means of within-round ratios; ranges are not confidence intervals",
+  "strong_baseline": "Native llama.cpp RAM prompt cache, 128 MiB, one slot",
+  "source_sha256": {
+    "scripts/dynamic-scheduling/audit-prompt-cache.py": "bda37cc438dd6f852ddea218bfaa4b01b2ccd55c3f35c8c1ba9d4701482a8a15",
+    "scripts/dynamic-scheduling/kv-offload-benchmark.py": "b5660e45dd6c11322783540f55af474453a4eacba13801f59aca608b7c841fef",
+    "scripts/dynamic-scheduling/summarize-kv-offload.py": "00d2adec41f9044bc542c37b75d5f3ddb8f2b31925c9d1b1f020f2518ad4d10f",
+    "scripts/dynamic-scheduling/test_audit_prompt_cache.py": "ac8a3305ecfa0e513ac5ecbbb64c925ae2ff0ac69a5585a7e8f8a44b5a766e0a",
+    "scripts/dynamic-scheduling/test_kv_offload_benchmark.py": "5a5efa0cb6a41198e26e80c1b5a821878cc786f988b7414f6d3d07b58779eda6",
+    "scripts/dynamic-scheduling/test_summarize_kv_offload.py": "ea6e3e5f60ad3cbcf6573ddf65281b2705018702059f8096ea471c441b49a322"
+  },
+  "original_qualification_source_sha256": "ad08eafd48e5a748ccb99cc7acc27feed4dc08d3f7f9d6bd8f39bbfb2f458c2b",
+  "protocol_and_measured_source_sha256": {
+    "scripts/dynamic-scheduling/kv-offload-benchmark.py": "b5660e45dd6c11322783540f55af474453a4eacba13801f59aca608b7c841fef",
+    "docs/dynamic-scheduling/kv-offload-protocol.md": "20efaffc80e561005fab9f3fbe07aff010dcb53baa03816677b660b8d224d010",
+    "docs/dynamic-scheduling/kv-offload-warmup-amendment.md": "b1ac40797f842903627d1b724e1a6e7e0a38a511f01a52da16659c684df3ef90"
+  },
+  "backend": {
+    "repository": "https://github.com/ggml-org/llama.cpp",
+    "release_tag": "b12774",
+    "reported_build": "1.1.0-dev build 12774 (171527522)",
+    "artifact": "llama-b12774-bin-ubuntu-x64.tar.gz",
+    "artifact_bytes": 23454685,
+    "artifact_sha256": "ab5837cca2317cfb7ecb5f85b550934e7355cd9df74cdde6e106581457034dbb",
+    "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+    "license": "MIT"
+  },
+  "model": {
+    "repository": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF",
+    "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+    "artifact": "Qwen3-0.6B-Q8_0.gguf",
+    "bytes": 639446688,
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "license": "Apache-2.0"
+  },
+  "host": {
+    "cpu": "2 x Intel Xeon Gold 5220R",
+    "physical_cores": 48,
+    "logical_cpus": 96,
+    "ram_gib_approx": 503,
+    "os": "Ubuntu 24.04.2",
+    "python": "3.12.8"
+  },
+  "limits": {
+    "inference_threads": 1,
+    "batch_threads": 1,
+    "parallel_slots": 1,
+    "context_tokens": 1024,
+    "max_simultaneous_tool_processes": 1,
+    "gpu": false,
+    "root_min_free_gib": 1,
+    "work_min_free_gib": 5,
+    "min_available_ram_gib": 8,
+    "max_load_1": 48
+  },
+  "measured_resource_ranges": {
+    "root_free_gib": {
+      "min": 3.406982421875,
+      "max": 3.4070777893066406
+    },
+    "work_free_gib": {
+      "min": 886.9361343383789,
+      "max": 887.2114028930664
+    },
+    "mem_available_gib": {
+      "min": 396.6461296081543,
+      "max": 399.0704002380371
+    },
+    "load_1": {
+      "min": 9.7216796875,
+      "max": 13.69580078125
+    },
+    "server_peak_rss_kib": {
+      "min": 820788.0,
+      "max": 849716.0
+    }
+  },
+  "phases": {
+    "qualification-v1": {
+      "counts": {
+        "planned": 6,
+        "attempted": 5,
+        "passed": 4,
+        "failed": 1,
+        "not_run": 1,
+        "attempted_inference_calls": 13
+      },
+      "generated_tokens": 37,
+      "plan_sha256": "2ebce289e2c2a2a34079d88270252170eccd7453fa5f3bceb8471137521148fb",
+      "driver_log_sha256": "de514e3f3a115a4a62fc15a201dfcb4fd24450ed6637e348c3a6698a4908d791",
+      "raw_trials": [
+        {
+          "id": "r0-native-ram",
+          "status": "passed",
+          "trial_sha256": "0b716b86722094ba12337f75cf012ecdfe2558e6bc049a30fa4828ee86c13a78",
+          "requests_sha256": "6a07facb85f594c657932a9c4b9da912b7e6464633b3f87100a3cf5d25b1ae90",
+          "server_log_sha256": "c1c9bcf97c7545fd28b98ebf415b3099eeb684afc97797c48aa64277e2770890"
+        },
+        {
+          "id": "r0-offload-demand",
+          "status": "passed",
+          "trial_sha256": "63b6118aa8ece04c8a31ae1487574293149ab2f12a40500a2d71157d4c6abb32",
+          "requests_sha256": "c93253fa28b9cea3ac559ac181e51bd858ed2271fc70c213b05f193471051c56",
+          "server_log_sha256": "3d9e9226919813d6cbfe7b5205068eb722f84a82d5f0ea099620787f247f499b",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r0-offload-prefetch",
+          "status": "passed",
+          "trial_sha256": "b827a62fa91d1d2bb47e7a8ca26b099e57618d6549bca5051e923744d6ecb835",
+          "requests_sha256": "adee3adcbc07b7e460e5fbbe4f2810667998fca94eab5f32c389563b5399b3ab",
+          "server_log_sha256": "8f439bfa30e4436d128d63451bd0e0937ebcae5f4755e5bd9e6fe63b84fe45d9",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r0-recompute",
+          "status": "passed",
+          "trial_sha256": "238fba1af5779220a09682db01455b955952beb3a7684e3dd4e45b411e0927e0",
+          "requests_sha256": "31ea9b30f7796c234adbc2e0e072bd70680f5884a882da369ca1ba69955cea9a",
+          "server_log_sha256": "7c6aacfedc8ab665db1f7b985d2d3c626b685bc0eb24b76a4856355825087fd9"
+        },
+        {
+          "id": "r0-warm-native-ram",
+          "status": "failed",
+          "trial_sha256": "fd7b674f1b9c8fec0dcc956bab9aca072ecd958edca08e4bf342920483ec7039",
+          "requests_sha256": "9659294575e16a4d7e0f4ac1cab78cfabbc29845ea20a77dc481d2361daf675f",
+          "server_log_sha256": "4ed11e88c229561625d8f35428c48e138c49915f49470e7e565b6012e3c96f99"
+        }
+      ]
+    },
+    "qualification-v2": {
+      "counts": {
+        "planned": 6,
+        "attempted": 6,
+        "passed": 6,
+        "failed": 0,
+        "not_run": 0,
+        "attempted_inference_calls": 20
+      },
+      "generated_tokens": 56,
+      "plan_sha256": "afb8c3b54fe3b394b8e2ade03e8b0247dcc1630920b0cd6139d87b171a2e7751",
+      "driver_log_sha256": "81fc8ff833ce0e9f98238c90612233ea9bdee536be8682e9697383251e5aabe9",
+      "raw_trials": [
+        {
+          "id": "r0-native-ram",
+          "status": "passed",
+          "trial_sha256": "a79add2d4c5ac6c49f92bbba0969c50b7c50e7c74c6c324e05967c4a347159a3",
+          "requests_sha256": "4554e84a38ff7c3f60526a9db7f30a77b373f0e10bbb5b8c3025f1f7f51cf512",
+          "server_log_sha256": "6fb83edbde350aa34f2175e441884c6889f62db95b86b3ce7eddc98ddf534938"
+        },
+        {
+          "id": "r0-offload-demand",
+          "status": "passed",
+          "trial_sha256": "7c03f83be6876b42a71651e7d7fcb124c1a58df055f7567e59b1b3e0f1f930b0",
+          "requests_sha256": "9dcc3ced2d8ba112af14d769c124e8ce29dedc21955777e6d2aed0ab12862eea",
+          "server_log_sha256": "03b9a3e057df85e62f8a86832258b50aae44d32727e4b475e67906ee6c3df85d",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r0-offload-prefetch",
+          "status": "passed",
+          "trial_sha256": "6a06d094f599c540ed787e0b92c5e635e74bf126866b3c0db566ad39d0f0e38c",
+          "requests_sha256": "da3b174974299e67f6ac3865206b16ae62c0b46dec2b11fa670545e936e928e3",
+          "server_log_sha256": "ef73209b15fb934156e369585f1458b33c682db71df70667d147338ae2a6a167",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r0-recompute",
+          "status": "passed",
+          "trial_sha256": "fe0680891f1af2b73bd66bbc9f5b57ac7a1ddfe778578c19a8ec317e6fedc1f7",
+          "requests_sha256": "b74d6ef15435010e71425794c84a94c26f45a141e3433c633ad0417a4f932e63",
+          "server_log_sha256": "9578fe7e3132c72d0943584088301292f4956e7fcc49f68b604fbee47e5e920b"
+        },
+        {
+          "id": "r0-warm-native-ram",
+          "status": "passed",
+          "trial_sha256": "5abc58dba88fd42b08de95779d22b5e2a9515efa91b1900703d38c30da5ea8ef",
+          "requests_sha256": "d865052b3294a6137a3ea37714c9531fe43f083e9ca7f8382628af02a1fe71ea",
+          "server_log_sha256": "956bce0ea2e33149e5524be86c8f82a51f391c187f3314337bf2a29dfa23990f"
+        },
+        {
+          "id": "r0-warm-offload-prefetch",
+          "status": "passed",
+          "trial_sha256": "11da06e211ca29836c9c3982491db39d0fd1e3cb4bc516e03a7aa4c5fe32f8f7",
+          "requests_sha256": "fd77cc01c5ecc773aa5243e60215a023a404d34f1fcc34941f8ea5205d9a9eee",
+          "server_log_sha256": "40a8a56e0a22d04d3a7cc1218f459dfcdefe36338edb5d8f2a4a8b1ffc048340",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        }
+      ]
+    },
+    "measured": {
+      "counts": {
+        "planned": 18,
+        "attempted": 18,
+        "passed": 18,
+        "failed": 0,
+        "not_run": 0,
+        "attempted_inference_calls": 60
+      },
+      "generated_tokens": 168,
+      "plan_sha256": "4afb22ee52f3481129b7ab9f2922579d6ceeb34dc150e0e5debd1453c602bbe0",
+      "driver_log_sha256": "17b9a42deb09a772e5ebabff024b9cf384a74b9c8adc70919f2bd3cb114aa8b2",
+      "raw_trials": [
+        {
+          "id": "r0-native-ram",
+          "status": "passed",
+          "trial_sha256": "9bebc4c1962b94a72799c7e62833af110551d8f7d585dbf7905216cf4309b16e",
+          "requests_sha256": "06b12cc68e1f17972c4ba8e9fe5090bc153b313f369c349395461b4c54af8e9f",
+          "server_log_sha256": "3887713e57341b2c3e6152e778b73b33adfd849271b6509c2cff5b317cf30d78"
+        },
+        {
+          "id": "r0-offload-demand",
+          "status": "passed",
+          "trial_sha256": "5ab851d5553c4785e40dff913e428a5e69130e948a435cdeeec12866ed3d6f6e",
+          "requests_sha256": "edd829f8cc0fab42348bfd8eca6d09faa3a8c3f8162bacd73ada74dd3a0cae33",
+          "server_log_sha256": "6ec4b79c9debf5d04b427feb714dae62a66f83c7917d24c6e9ddfb7e447f2916",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r0-offload-prefetch",
+          "status": "passed",
+          "trial_sha256": "bd093dcc27d38c022fab4a375447955f278075c2740b7ebe444f684c8fa63535",
+          "requests_sha256": "610deb416619fdfe2a9f1bf8dca0a347f552b43faf229212110dff6abd857405",
+          "server_log_sha256": "fc847575197e37f4d821f571d170b3aee6fe63091a3aa0fdae94a54503265d1d",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r0-recompute",
+          "status": "passed",
+          "trial_sha256": "1568a413fec5fb9f46f04fe5eaf5fbad9f058c0fc1689c81593c96b5110e6b8d",
+          "requests_sha256": "a5b4ef4a117c37ffb4ecf6c4fe80728f87f72158b981ca4d1c14e257627bf055",
+          "server_log_sha256": "867af8a19d8a93c782c5092b137a903e1271627f3f6514b56e25920d4afab075"
+        },
+        {
+          "id": "r0-warm-native-ram",
+          "status": "passed",
+          "trial_sha256": "fccff0977c68f283ea4532d19566171080ffde60fbc385035e3c402e4076977f",
+          "requests_sha256": "bde3bdb87d7dff275f58e2426d9b9540a61238434731a4ea17f2f5f5845ceb62",
+          "server_log_sha256": "fb1d22ba8d5c3e6023d0ee6e9d91daec59b73d3a4f1712557ce855ef8d3022e3"
+        },
+        {
+          "id": "r0-warm-offload-prefetch",
+          "status": "passed",
+          "trial_sha256": "1376691623f78f529195b7af89ad34ab2145e73f25f03f1502e4d6526b767903",
+          "requests_sha256": "a560a493aaf933670cb290ba927c801a5890d08d3be05ff85553c8dfb2c4f86c",
+          "server_log_sha256": "3b15fb32b058db8d879c7e6519204dd4ba7c8c2f3908a7a813f763984a330d7a",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r1-native-ram",
+          "status": "passed",
+          "trial_sha256": "4da3d8e0a31b0d3d6f9a6638270c0b89aa2d7df3435b72419cd3f4085de3375a",
+          "requests_sha256": "87a0362afd3916c74e26e76fc1fb5740d795099b5ceeddf42b5bb2a713b63eb6",
+          "server_log_sha256": "9b8754103ecc13378f688a69f6e2fffabdb28965338c425172de0d638288802d"
+        },
+        {
+          "id": "r1-offload-demand",
+          "status": "passed",
+          "trial_sha256": "a0871098f67a0f6c8b26b9d00bf4ec8746655d7851029f5c0866286f47f8e315",
+          "requests_sha256": "23853b31621008de32d0c5c7503e63995adffbe54bc557666dc8c2035a3422a4",
+          "server_log_sha256": "568009b98eb47be684d3e45ace3b2aaaa75363aa973aa4878d797b236eb1e6c1",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r1-offload-prefetch",
+          "status": "passed",
+          "trial_sha256": "6e70fb2f6e3f18329dd013e2fcae775b8c260f3beba4f2df7a0b1d764429c680",
+          "requests_sha256": "dc651fa99e39009d80bf19b7f5c960d688f2a37f65cb7907715ba8a91f6554f9",
+          "server_log_sha256": "78972790b839d82f633766420c13b7fb0f28f69921a6c6f5e4f226f32506b0ed",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r1-recompute",
+          "status": "passed",
+          "trial_sha256": "403ab172f28047f4fedf38a65ee77c21c86da34e2823c05fefe1177bdbfce62e",
+          "requests_sha256": "b9e9ab1b548134959826d239bbb1053c8f49055954ec043d37536ae638620188",
+          "server_log_sha256": "b4a3af786eaee6e879eb8f09d7c6d9982143cd3babf4d6d56c80d699ac34c872"
+        },
+        {
+          "id": "r1-warm-native-ram",
+          "status": "passed",
+          "trial_sha256": "5ba6627a1ba144934ed13e32a6bb38d62cab932da15ec0bbf0c19961df094c45",
+          "requests_sha256": "a86e43d8f466731bdc9b458b080138db192c9b3d71cd6d6eb472258f23b7f5d4",
+          "server_log_sha256": "6ab420400765228baad4a9a5dfd658d686fbbce08e28f356db1d5726a5ee3819"
+        },
+        {
+          "id": "r1-warm-offload-prefetch",
+          "status": "passed",
+          "trial_sha256": "0d5e6426b3a12460bafe4d22b9dd5f3f0682eefe05e67b3f309848d2437f4040",
+          "requests_sha256": "ea38d6cd766af6c9b1c51253fc0434b69c9e6a2e6bbeb8df453909c5abcdf781",
+          "server_log_sha256": "997486f4e14e920fc933577f75239db90fdd0213d88055739e44caa2a94e581a",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r2-native-ram",
+          "status": "passed",
+          "trial_sha256": "023c950593f6e3c195b0878f9b0ffd3485313966d377aa652f3d60e8769b5818",
+          "requests_sha256": "a23f184ee05fe86d6e88ee4370675350406a4bc214d239284a707d4fd7d244ac",
+          "server_log_sha256": "04217c9b9d83b67dbea94c924b0897a0dec868bb926da7e06931d99ef8b25db0"
+        },
+        {
+          "id": "r2-offload-demand",
+          "status": "passed",
+          "trial_sha256": "0d3e47012ceee27f38aa4ea24ab02def2f4e5f4562dc53b060902ee23b5ea110",
+          "requests_sha256": "b65a3cf3c6d1414042bb2bc4caaafb73892d7f997e27960993e6db71bcc119e1",
+          "server_log_sha256": "bfad7d85810116595cc7d35579895c95dc695198abc92324d85287b27805d0a1",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r2-offload-prefetch",
+          "status": "passed",
+          "trial_sha256": "81834bf6ea276d721f3f420c24cc89e550eeb3d848a83cb664a21c0c6bdd914b",
+          "requests_sha256": "b5973916ca1e90ef928645df50c2fab2e5c0124b5c4d784eba6ba55307d5578a",
+          "server_log_sha256": "153fd9acdd61dfe717f60180d6625640964e2e03ff61e10394531b7b685fcda9",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        },
+        {
+          "id": "r2-recompute",
+          "status": "passed",
+          "trial_sha256": "13c0cdcfb53628daff74a05720a747e25649d90706ea31119ac26e3b148dac16",
+          "requests_sha256": "05652805d43e9a57ea188e4b0eb66befdffd1b202e85397e8d478e49d28f08c9",
+          "server_log_sha256": "6df4be0fbfd08f554ec0232e12422d7daca29d65cf1c57ca5b88c0f69d8610c0"
+        },
+        {
+          "id": "r2-warm-native-ram",
+          "status": "passed",
+          "trial_sha256": "1ab7841072d749b353dcec0eff05219dcd8f64042ae99a5e087df7d0cfa39a28",
+          "requests_sha256": "3cd4be988f72dabad9269130e5f8444a293d6d408b9da5e6cf0a7c113143d111",
+          "server_log_sha256": "40dfd4b7b0ece95f08bfc468a7e419794df43763d00c6ea6c0aa77a00106af7e"
+        },
+        {
+          "id": "r2-warm-offload-prefetch",
+          "status": "passed",
+          "trial_sha256": "4ff6234271a5f540b968bc55a4cb4176e51fdacd611ffc674ca22663c674946d",
+          "requests_sha256": "698d1b2e407d70c9ddf85b58158f6e7019e47ac7cf7f92ad7028f2dae15bd978",
+          "server_log_sha256": "6a0c6c5e22eae5ae50cd16469265fd7eacadb18b1883bcf3d0b7c39e244ef675",
+          "snapshot_sha256": "35ebb04a45a6d6fb5ed71517f2afa3cba0b9661282a0409de6644b297e035d61",
+          "snapshot_bytes": 31200212
+        }
+      ]
+    }
+  },
+  "all_attempted_inference_calls": 93,
+  "all_generated_tokens": 261,
+  "retention": "Original requests, trial records, server logs, failed qualification source and KV files retained privately under ignored runtime directories; only reviewed numeric extracts published",
+  "shared_service": "Read-only capability checks; no generation or slot mutation; existing proxy count 1934/2000 unchanged"
+}
