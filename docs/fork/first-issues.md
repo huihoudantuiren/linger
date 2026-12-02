@@ -44,23 +44,25 @@ commands, the original public-arithmetic checker and the focused scenario tests.
 Report failures too. Fix instructions where necessary and keep platform claims
 limited to those commands; do not infer full-application support from a preview.
 
-### C. Add a portable checker for one public checksum manifest
+### C. Extend result inspection to the earlier persistent-service study
 
 Suggested labels: `testing`, `benchmark`, `help wanted`.
 
-**Why:** Later result directories provide `SHA256SUMS`, while the existing
-`check-published-data.py` only checks the original Runtime dataset. Readers
-currently need a separate checksum command for the newer evidence.
+**Why:** The [result inspector](../dynamic-scheduling/inspect-results.md) covers
+the prefill and cache-budget studies. The earlier persistent-service study has
+four scenarios and 24 measured cells, including important first-response costs,
+but no matching summary command yet.
 
-**Where:** Start with `docs/dynamic-scheduling/prefill-parallelism/SHA256SUMS` and
-a small Python standard-library helper under `scripts/dynamic-scheduling/`.
-Agree on the CLI in a Discussion before implementation.
+**Where:** `scripts/dynamic-scheduling/inspect-service-results.py`, its tests and
+`docs/dynamic-scheduling/persistent-service/`. Agree on the scenario grouping
+before implementation; reuse the existing manifest validation.
 
-**Done when:** A caller-selected manifest verifies its listed files; missing,
-changed, duplicate or out-of-directory paths fail. Add temporary-fixture tests.
-Do not rewrite manifests, scan private runtime directories or imply that byte
-integrity verifies benchmark execution or arithmetic. This is broader than the
-two starter tasks above and is not automatically a `good first issue`.
+**Done when:** All four scenarios and 24 cells are accounted for, missing/failed
+cells are rejected and the first-response regressions remain visible. Missing
+CPU counters must stay unavailable, not zero. Preserve the two existing study
+checks and all public evidence bytes. Add temporary-fixture tests and document
+the summary's limits. This is broader than the two starter tasks above and is
+not automatically a `good first issue`.
 
 ## 1. Test long sequences of priority updates and cancellations
 
