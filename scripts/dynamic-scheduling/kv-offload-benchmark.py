@@ -78,6 +78,9 @@ class OwnedServer:
         flash_attn = getattr(self.args, "flash_attn", "auto")
         if flash_attn not in ("auto", "off"):
             raise ValueError("owned CPU flash attention must be auto or off")
+        prefill_threads = getattr(self.args, "prefill_threads", 1)
+        if type(prefill_threads) is not int or prefill_threads not in (1, 2):
+            raise ValueError("owned CPU prefill threads must be 1 or 2")
         self.temporary = tempfile.TemporaryDirectory(prefix="kv-", dir=self.args.temp_parent)
         self.socket = Path(self.temporary.name) / "s.sock"
         if len(str(self.socket).encode()) >= 100:
@@ -92,7 +95,7 @@ class OwnedServer:
         command = [str(self.args.server), "--model", str(self.args.model),
                    "--host", str(self.socket), "--offline", "--no-webui",
                    "--device", "none", "--n-gpu-layers", "0", "--no-kv-offload",
-                   "--threads", "1", "--threads-batch", "1", "--threads-http", "2",
+                   "--threads", "1", "--threads-batch", str(prefill_threads), "--threads-http", "2",
                    "--poll", "0", "--poll-batch", "0", "--parallel", "1",
                    "--ctx-size", "1024", "--batch-size", "128", "--ubatch-size", "128",
                    "--flash-attn", flash_attn,

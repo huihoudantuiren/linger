@@ -173,7 +173,38 @@ class ServiceScenarioTests(unittest.TestCase):
             with patch("sys.argv", ["service-scenario.py", "plan", "--config", str(EXAMPLE),
                                     "--flash-attn", "off", "--output", str(output)]), patch("builtins.print"):
                 scenario.main()
-            self.assertEqual(json.loads(output.read_text())["backend_settings"], {"flash_attn": "off"})
+            self.assertEqual(json.loads(output.read_text())["backend_settings"],
+                             {"flash_attn": "off", "prefill_threads": 1})
+
+    def test_prefill_parallelism_is_bounded_and_leaves_decode_and_gpu_limits_intact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            args = SimpleNamespace(server=path / "unused", model=path / "unused",
+                                   temp_parent=path, flash_attn="off", prefill_threads=2)
+            with patch.object(service.kv.subprocess, "Popen", side_effect=RuntimeError("capture launch")) as launch:
+                with self.assertRaisesRegex(RuntimeError, "capture launch"):
+                    service.kv.OwnedServer(args, path, True).__enter__()
+                argv = launch.call_args.args[0]
+                for flag, expected in [("--threads-batch", "2"), ("--threads", "1"),
+                                       ("--n-gpu-layers", "0"), ("--parallel", "1")]:
+                    self.assertEqual(argv[argv.index(flag) + 1], expected)
+            for invalid in (0, 3, True, 1.5, "2"):
+                args.prefill_threads = invalid
+                with self.subTest(invalid=invalid), patch.object(service.kv.subprocess, "Popen") as launch:
+                    with self.assertRaisesRegex(ValueError, "prefill threads"):
+                        service.kv.OwnedServer(args, path, True).__enter__()
+                    launch.assert_not_called()
+            output = path / "plan.json"
+            with patch("sys.argv", ["service-scenario.py", "plan", "--config", str(EXAMPLE),
+                                    "--prefill-threads", "2", "--output", str(output)]), patch("builtins.print"):
+                scenario.main()
+            self.assertEqual(json.loads(output.read_text())["backend_settings"],
+                             {"flash_attn": "auto", "prefill_threads": 2})
+
+    def test_cpu_accounting_handles_process_names_with_parentheses(self):
+        fields = ["S"] + ["0"] * 10 + ["123", "45"] + ["0"] * 10
+        with patch.object(service.Path, "read_text", return_value="321 (worker (owned)) " + " ".join(fields)):
+            self.assertEqual(service.process_cpu_ticks(321), 168)
 
     def run_fixture(self, root, one_shot=False):
         workload = service.workloads.read(EXAMPLE)
@@ -219,6 +250,38 @@ class ServiceScenarioTests(unittest.TestCase):
             summary = analysis.paired_summary(rows)
             entry = next(r for r in summary if r["metric"] == "continuation_computed_tokens")
             self.assertIsNone(entry["change_percent"])
+
+    def test_thread_settings_and_cpu_cost_are_verified_before_comparison(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            workload, row, directory = self.run_fixture(root)
+            row["server_cpu_ticks"] = {"start": 100, "end": 150, "ticks_per_second": 100}
+            (directory / "trial.json").write_text(json.dumps(row))
+            cells = service.workloads.cells(workload, "qualification")
+            plan = {"phase": "qualification", "workload": workload,
+                    "workload_sha256": service.workloads.digest(workload),
+                    "config_file_sha256": "unit test", "cells": cells, "planned": 2,
+                    "source_sha256": {}, "model_sha256": "unit test",
+                    "executable_sha256": "unit test", "scope": "unit test",
+                    "backend_settings": row["backend_settings"]}
+            (root / "plan.json").write_text(json.dumps(plan))
+            rows, _, _ = analysis.analyze(root, allow_incomplete=True)
+            self.assertEqual(rows[0]["server_cpu_seconds"], .5)
+            self.assertAlmostEqual(rows[0]["server_mean_cpu_cores"], 500 / row["total_ms"])
+            for invalid in ({"start": 100, "end": 99, "ticks_per_second": 100},
+                            {"start": 0, "end": 2, "ticks_per_second": 0}):
+                changed = deepcopy(row); changed["server_cpu_ticks"] = invalid
+                with self.assertRaisesRegex(ValueError, "CPU accounting"):
+                    analysis.validate_trial(changed, directory, workload)
+            changed = deepcopy(row); del changed["server_cpu_ticks"]
+            (directory / "trial.json").write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "missing model CPU accounting"):
+                analysis.analyze(root, allow_incomplete=True)
+            (directory / "trial.json").write_text(json.dumps(row))
+            plan["backend_settings"] = {"flash_attn": "auto", "prefill_threads": 2}
+            (root / "plan.json").write_text(json.dumps(plan))
+            with self.assertRaisesRegex(ValueError, "backend settings differ"):
+                analysis.analyze(root, allow_incomplete=True)
 
     def test_unexpected_tool_output_stops_before_the_next_inference(self):
         original = service.run_memory_tool

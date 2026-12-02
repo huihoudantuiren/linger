@@ -86,6 +86,18 @@ saved another 5.99% time but increased maximum Task first-response latency by
 47.13%. These are bounded CPU configuration results, with a memory cost and
 latency tradeoffs, not a new production scheduling algorithm or universal gain.
 
+A [bounded prefill experiment](docs/dynamic-scheduling/prefill-parallelism-results.md)
+kept the cache at 128 MiB and increased prompt-processing threads from one to
+two, leaving decoding at one thread. Three paired CPU rounds reduced complete
+time by 49.17% with semantic scheduling and 37.34% with runtime hints. This
+spends more concurrent CPU capacity; with runtime hints, moving to two threads
+also increased CPU seconds by 23.18%.
+That runtime comparison also delayed the mail Task's completion by 8.30%.
+At equal two-thread capacity, runtime hints were 17.63% slower than semantic
+scheduling, so the fastest tested configuration in this workload used semantic
+scheduling. All twelve measured cells passed output equality; this does not
+establish a production or resource-free scheduling improvement.
+
 Earlier real CPU KV persistence/prefetch/warm-up measurements found no stable
 gain over native RAM caching (combined total time: -0.6% across three pairs).
 The fork also includes offline headroom analysis, native Pi admission checks

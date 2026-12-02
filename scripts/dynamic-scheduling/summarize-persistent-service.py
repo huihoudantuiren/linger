@@ -126,6 +126,14 @@ def validate_trial(row, directory, workload=None):
     if workload is not None:
         numbers["max_admission_lag_ms"] = max(r["admission_lag_ms"] for r in row["requests"])
         numbers["max_ready_wait_ms"] = max(r["wait_ms"] + r["admission_lag_ms"] for r in row["requests"])
+    if "server_cpu_ticks" in row:
+        ticks = row["server_cpu_ticks"]
+        if (not isinstance(ticks, dict) or set(ticks) != {"start", "end", "ticks_per_second"}
+                or any(type(ticks[k]) is not int or ticks[k] < 0 for k in ticks)
+                or ticks["end"] < ticks["start"] or ticks["ticks_per_second"] == 0):
+            raise ValueError("invalid model CPU accounting")
+        numbers["server_cpu_seconds"] = (ticks["end"] - ticks["start"]) / ticks["ticks_per_second"]
+        numbers["server_mean_cpu_cores"] = numbers["server_cpu_seconds"] * 1000 / row["total_ms"]
     if any(value is not None and (not math.isfinite(value) or value < 0) for value in numbers.values()):
         raise ValueError("invalid numeric result")
     return numbers
@@ -191,9 +199,13 @@ def analyze(root, allow_incomplete=False):
                 or plan["cells"] != workloads.cells(workload, plan["phase"], rounds)):
             raise ValueError("inconsistent scenario identity or planned comparisons")
     backend_settings = plan.get("backend_settings")
-    if backend_settings is not None and backend_settings not in (
-            {"flash_attn": "auto"}, {"flash_attn": "off"}):
-        raise ValueError("invalid planned backend settings")
+    if backend_settings is not None:
+        if (not isinstance(backend_settings, dict)
+                or set(backend_settings) not in ({"flash_attn"}, {"flash_attn", "prefill_threads"})
+                or backend_settings["flash_attn"] not in ("auto", "off")):
+            raise ValueError("invalid planned backend settings")
+        if "prefill_threads" in backend_settings:
+            workloads.bounded(backend_settings["prefill_threads"], 1, 2, "prefill_threads")
     keys = {(c["round"], c["scenario"], c["arm"]) for c in plan["cells"]}
     if len(keys) != len(plan["cells"]) or plan["planned"] != len(keys):
         raise ValueError("inconsistent planned denominator")
@@ -218,6 +230,8 @@ def analyze(root, allow_incomplete=False):
             calls = json.loads((directory / "requests.json").read_text()) if (directory / "requests.json").exists() else []
             attempted += sum(r["path"] == "/completion" for r in calls)
             if raw["status"] == "passed":
+                if backend_settings is not None and "prefill_threads" in backend_settings and "server_cpu_ticks" not in raw:
+                    raise ValueError("missing model CPU accounting")
                 row.update(validate_trial(raw, directory, workload))
                 evidence = {key: raw[key] for key in ("generation", "effects", "fixture_sha256")}
                 reference = references.setdefault(cell["scenario"], evidence)
