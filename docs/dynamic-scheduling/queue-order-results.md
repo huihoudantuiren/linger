@@ -7,6 +7,12 @@ burst took 12.03% less time. These are paired **CPU component measurements**,
 not model throughput or full-application latency improvements. Small queues and
 frequent priority changes do not show a consistent benefit.
 
+A [follow-up investigation](queue-reinsert-results.md) retained this implementation
+but accepted no further queue optimization. Its same-source controls exceeded
+declared process-CPU repeatability bounds. Those observations do not establish
+which earlier measurements were affected; the CPU percentages below should not
+be treated as stable resource savings without further validation.
+
 ## Implementation and correctness
 
 ModelQueue sorts when work arrives or a priority-change notification runs.

@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -129,6 +130,29 @@ class QueueSummaryTests(unittest.TestCase):
         result = subprocess.run(command, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(output.read_bytes(), saved)
+
+    def test_published_summaries_and_checksums_are_reproducible(self):
+        directory = SCRIPT.resolve().parents[2] / "docs/dynamic-scheduling/queue-reinsert"
+        checksums = {}
+        for line in (directory / "SHA256SUMS").read_text().splitlines():
+            digest, name = line.split("  ", 1)
+            checksums[name] = digest
+            self.assertEqual(hashlib.sha256((directory / name).read_bytes()).hexdigest(), digest, name)
+        self.assertEqual(set(checksums), {path.name for path in directory.iterdir() if path.name != "SHA256SUMS"})
+        groups = {
+            "v1-summary.json": ["v1-run-a.jsonl", "v1-run-b.jsonl"],
+            "v2-summary.json": ["v2-run-a.jsonl", "v2-run-b.jsonl"],
+            "steady-control-summary.json": ["control-steady.jsonl"],
+            "calibrated-control-summary.json": ["control-calibrated.jsonl"],
+        }
+        for name, inputs in groups.items():
+            with self.subTest(summary=name):
+                self.assertEqual(
+                    json.loads((directory / name).read_text()),
+                    SUMMARY.summarize([directory / item for item in inputs]),
+                )
+        with self.assertRaisesRegex(ValueError, "did not complete"):
+            SUMMARY.summarize([directory / "control-short.jsonl"])
 
 
 if __name__ == "__main__":

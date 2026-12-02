@@ -180,9 +180,10 @@ an ordering error. The existing NaN, cancellation, reentrancy and lease cases
 remain. The final production queue is the unchanged baseline; rejected patches
 are not enabled by these tests.
 
-The new reader has eight standard-library tests covering paired arithmetic,
+The new reader has nine standard-library tests covering paired arithmetic,
 warm-up exclusion, pooling, incomplete records, mismatched/duplicate pairs,
-invalid metrics, mixed provenance and output preservation. Ordinary repository
+invalid metrics, mixed provenance, output preservation and all published
+checksums and summary values. Ordinary repository
 checks still apply. The fork's [existing release limitations](../fork/release-checks.md),
 including Computer process-isolation constraints and the historical migration
 CI failure, remain visible. No gate was disabled to make this study pass.
