@@ -1,11 +1,70 @@
-# Initial community issue drafts
+# Find a first contribution
 
-These are proposals for this fork, not already-open GitHub Issues and not
-promises of performance gains. Confirm scope with a maintainer before starting.
+These are scoped task briefs, not already-open GitHub Issues or promises of
+performance gains. Try [Start here](start-here.md) first. Small documentation or
+test fixes can go straight to a PR against this fork's `research/scheduling`.
+Discuss larger implementation changes before starting. Maintainers can turn an
+agreed brief into an Issue; `good first issue` should mean a bounded scope with
+clear acceptance criteria and someone available to review it.
+
+## Start with a small change
+
+### A. Test the exact workload-file size boundary
+
+Suggested labels: `testing`, `good first issue`.
+
+**Why:** `service-workload.py` reads at most 65,537 bytes and rejects files over
+64 KiB. The existing scenario tests cover invalid fields and duplicate JSON
+keys but do not exercise this exact file-size boundary.
+
+**Where:** `scripts/dynamic-scheduling/test_service_scenario.py` and the existing
+`service.workloads.read` test seam. No production change is needed.
+
+**Done when:** A valid configuration padded with JSON whitespace to exactly
+65,536 bytes is accepted, and a 65,537-byte file is rejected with the declared
+size error. Generate files in a temporary directory. Keep the fixture small in
+source; do not commit a padded file. Run:
+
+```bash
+python3 -m unittest discover -s scripts/dynamic-scheduling -p 'test_service_scenario.py'
+```
+
+### B. Verify the model-free walkthrough on another operating system
+
+Suggested labels: `documentation`, `good first issue`.
+
+**Why:** The maintained execution evidence is from Linux. Contributors should
+be able to distinguish portable Python planning from Linux-only inference guards.
+
+**Where:** [Start here](start-here.md), with the exact commands and Python version
+in the PR description. Use a machine you already have; no GPU or cloud rental.
+
+**Done when:** Record a macOS or Windows run of the summary and JSON planning
+commands, the original public-arithmetic checker and the focused scenario tests.
+Report failures too. Fix instructions where necessary and keep platform claims
+limited to those commands; do not infer full-application support from a preview.
+
+### C. Add a portable checker for one public checksum manifest
+
+Suggested labels: `testing`, `benchmark`, `help wanted`.
+
+**Why:** Later result directories provide `SHA256SUMS`, while the existing
+`check-published-data.py` only checks the original Runtime dataset. Readers
+currently need a separate checksum command for the newer evidence.
+
+**Where:** Start with `docs/dynamic-scheduling/prefill-parallelism/SHA256SUMS` and
+a small Python standard-library helper under `scripts/dynamic-scheduling/`.
+Agree on the CLI in a Discussion before implementation.
+
+**Done when:** A caller-selected manifest verifies its listed files; missing,
+changed, duplicate or out-of-directory paths fail. Add temporary-fixture tests.
+Do not rewrite manifests, scan private runtime directories or imply that byte
+integrity verifies benchmark execution or arithmetic. This is broader than the
+two starter tasks above and is not automatically a `good first issue`.
 
 ## 1. Test long sequences of priority updates and cancellations
 
-Suggested labels: `testing`, `scheduling`, `good first issue`.
+Suggested labels: `testing`, `scheduling`, `help wanted`.
 
 Existing `queue.test.ts` covers stable ties, individual promotion/demotion and a
 cancellation race. Add a deterministic generated sequence that mixes those

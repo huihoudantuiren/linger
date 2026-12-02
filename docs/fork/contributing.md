@@ -1,11 +1,18 @@
 # Contributing to the scheduling fork
 
-Welcome to an experimental extension of upstream Linger. Start with
-[the overview](overview.md), [roadmap](../../ROADMAP.md) and
+Welcome to an experimental extension of upstream Linger. Start with the
+[model-free walkthrough](start-here.md), [overview](overview.md), [roadmap](../../ROADMAP.md) and
 [small contribution tasks](first-issues.md). The original
 [contribution guide](../../CONTRIBUTING.md) and nearest `AGENTS.md` still apply.
 
 ## Development workflow
+
+Small documentation fixes and focused tests can go straight to a pull request.
+You do not need a model server or prior experience with Linger to make those
+contributions. For policy changes, agree on the problem and comparison in
+[Discussions](https://github.com/huihoudantuiren/linger/discussions) before
+investing in an implementation or a model run. A negative result with complete
+evidence is useful; a speedup is not a condition for a research contribution.
 
 1. Branch from `research/scheduling` in this fork. Keep a change small and tied
    to one observable behavior. Avoid unrelated cleanup or a new executor.
@@ -23,7 +30,9 @@ Welcome to an experimental extension of upstream Linger. Start with
 5. Use Conventional Commit messages. The existing hook applies ESLint/Prettier
    to staged files. Review `git diff --check`, the final staged diff and generated
    contracts. Keep original evidence immutable; put new runs under ignored paths.
-6. Open a PR against this fork's `research/scheduling` branch. Explain the problem,
+6. Open a PR against **`huihoudantuiren/linger:research/scheduling`**. GitHub can
+   default to the upstream base when comparing forks; inspect both repository
+   and branch before submitting. Explain the problem,
    resulting behavior, tests, tradeoffs and limits. Do not force-push shared
    branches. A fork PR is not an upstream endorsement or an upstream contribution.
 
@@ -31,6 +40,11 @@ Code, prompts, repository docs and tests are English; upstream translation
 catalog exceptions remain unchanged. Format/lint requirements and module
 ownership rules are in `AGENTS.md`. Do not introduce natural-language keyword
 matching for authorization or scheduling decisions.
+
+Before review, provide the smallest reproduction, commands and outcomes, and
+any known limitation. Keep feedback about code and evidence, welcome questions,
+and avoid personal remarks. Maintainers may request a smaller scope or more
+evidence; there is no promised review deadline or production support SLA.
 
 ## Bugs and scheduling proposals
 

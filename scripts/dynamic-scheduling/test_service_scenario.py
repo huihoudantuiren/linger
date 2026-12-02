@@ -1,8 +1,10 @@
 """Configuration bounds and configured closed-loop evidence, without a model."""
 
 from copy import deepcopy
+from contextlib import redirect_stdout, redirect_stderr
 import importlib.util
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -150,6 +152,58 @@ class ServiceScenarioTests(unittest.TestCase):
                 server.assert_not_called()
                 with self.assertRaises(FileExistsError):
                     scenario.main()
+
+    def test_summary_preserves_full_json_plan_without_starting_work(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "plan.json"
+            argv = ["service-scenario.py", "plan", "--config", str(EXAMPLE), "--flash-attn", "off"]
+            machine_output = io.StringIO()
+            with patch("sys.argv", argv), redirect_stdout(machine_output):
+                scenario.main()
+            human_output = io.StringIO()
+            with patch("sys.argv", argv + ["--format", "summary", "--output", str(output)]), \
+                    redirect_stdout(human_output), patch.object(service, "execute_plan") as execute, \
+                    patch.object(service.kv, "OwnedServer") as server:
+                scenario.main()
+                execute.assert_not_called()
+                server.assert_not_called()
+            self.assertEqual(json.loads(output.read_text()), json.loads(machine_output.getvalue()))
+            text = human_output.getvalue()
+            self.assertIn("Qualification: 2 cells, 24 model calls, at most 42 generated tokens", text)
+            self.assertIn("tasks=4, model calls=12, tools=8", text)
+            self.assertIn("Flash Attention off", text)
+            self.assertIn("follow-up | 8 | 70 | 2 | 2 | 100 | stable", text)
+            self.assertIn("This plan does not measure performance", text)
+
+    def test_summary_uses_custom_workload_and_measured_round_budget(self):
+        value = service.workloads.read(EXAMPLE)
+        value["name"] = "one-arrival"
+        value["tasks"] = [dict(value["tasks"][0], id="one-task", turns=1, output_tokens=1,
+                               arrival_ms=1250, tool_delays_ms=[])]
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp) / "scenario.json"
+            config.write_text(json.dumps(value))
+            text = io.StringIO()
+            with patch("sys.argv", ["service-scenario.py", "plan", "--config", str(config),
+                                    "--format", "summary", "--phase", "measured", "--rounds", "2"]), \
+                    redirect_stdout(text):
+                scenario.main()
+            self.assertIn("Scenario: one-arrival", text.getvalue())
+            self.assertIn("Measured: 4 cells, 4 model calls, at most 4 generated tokens", text.getvalue())
+            self.assertIn("tasks=1, model calls=1, tools=0", text.getvalue())
+            self.assertIn("one-task | 1.25 | 40 | 1 | 1 | none | stable", text.getvalue())
+            self.assertNotIn("follow-up", text.getvalue())
+
+    def test_summary_cannot_launch_inference(self):
+        errors = io.StringIO()
+        with patch("sys.argv", ["service-scenario.py", "run", "--config", str(EXAMPLE),
+                                "--format", "summary"]), redirect_stderr(errors), \
+                patch.object(service, "execute_plan") as execute:
+            with self.assertRaises(SystemExit) as raised:
+                scenario.main()
+            self.assertEqual(raised.exception.code, 2)
+            execute.assert_not_called()
+        self.assertIn("--format summary is only available for plan", errors.getvalue())
 
     def test_attention_mode_is_explicit_and_rejected_when_unbounded(self):
         with tempfile.TemporaryDirectory() as tmp:

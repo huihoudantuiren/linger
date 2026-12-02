@@ -40,14 +40,19 @@ causal comparisons and do not combine different configurations in one estimate.
 
 ```bash
 python3 scripts/dynamic-scheduling/service-scenario.py plan \
-  --config scripts/dynamic-scheduling/scenarios/personal-agent-mixed.json
+  --config scripts/dynamic-scheduling/scenarios/personal-agent-mixed.json \
+  --flash-attn off --format summary
 ```
 
-This validates configuration and prints the normalized workload, exact call
-budget, generated-token ceiling, configuration hashes and ordered comparison
-cells. It starts no model, tool or queue process. Add `--output <new-file>` to
-save the plan; existing files are never overwritten. Use `--phase measured`
-and `--rounds 1`, `2` or `3` to plan a different bounded measured phase.
+This validates configuration and prints a readable task table, comparison arms,
+call budget, generated-token ceiling and backend settings. It starts no model,
+tool or queue process and makes no network requests. It measures no performance.
+Omit `--format summary` for the original JSON output, including configuration
+hashes and ordered comparison cells. Add `--output <new-file>` to save the
+complete JSON plan in either display mode; existing files are never overwritten.
+Summary format is limited to `plan`. Use `--phase measured` and `--rounds 1`,
+`2` or `3` to plan a different bounded measured phase.
+For a first walkthrough, see [Start here](../fork/start-here.md).
 
 `--flash-attn auto` retains the engine default. `--flash-attn off` explicitly
 disables Flash Attention on the owned CPU backend, identically in both arms.

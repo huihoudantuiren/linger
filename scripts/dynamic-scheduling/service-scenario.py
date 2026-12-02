@@ -12,6 +12,34 @@ service = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(service)
 
 
+def format_summary(plan):
+    workload = plan["workload"]
+    backend = plan["backend_settings"]
+    lines = [
+        f"Scenario: {workload['name']}",
+        "Plan only: no model, queue, tool or network request is started.",
+        "Compare semantic priority + aging with runtime tool/cache hints.",
+        "",
+        f"{plan['phase'].capitalize()}: {plan['planned']} cells, "
+        f"{plan['request_cap']} model calls, at most {plan['generated_token_cap']} generated tokens",
+        f"Per cell: tasks={plan['tasks_per_cell']}, model calls={plan['requests_per_cell']}, "
+        f"tools={plan['tools_per_cell']}, generated-token cap={plan['generated_token_cap_per_cell']}",
+        f"CPU plan: {workload['cache_ram_mib']} MiB native cache, "
+        f"{backend['prefill_threads']} prefill thread(s), 1 decode thread, "
+        f"Flash Attention {backend['flash_attn']}",
+        "",
+        "Task | Arrival (s) | Priority | Turns | Output cap/turn | Tool delays (ms) | Prefix",
+    ]
+    for task in workload["tasks"]:
+        delays = ", ".join(str(delay) for delay in task["tool_delays_ms"]) or "none"
+        lines.append(f"{task['id']} | {task['arrival_ms'] / 1000:g} | "
+                     f"{task['base_priority']} | {task['turns']} | {task['output_tokens']} | "
+                     f"{delays} | {task['prefix_mode']}")
+    lines.extend(["", "Task names describe synthetic workloads, not connected apps.",
+                  "This plan does not measure performance. Use --format json for the full plan."])
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("plan", "run"))
@@ -19,6 +47,8 @@ def main():
     parser.add_argument("--phase", choices=("qualification", "measured"), default="qualification")
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--format", choices=("json", "summary"), default="json",
+                        help="plan console format; --output always saves the complete JSON plan")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--max-cells", type=int, default=6)
     parser.add_argument("--flash-attn", choices=("auto", "off"), default="auto",
@@ -28,6 +58,8 @@ def main():
     for name in ("server", "model", "node", "temp-parent"):
         parser.add_argument("--" + name, type=Path)
     args = parser.parse_args()
+    if args.command != "plan" and args.format != "json":
+        parser.error("--format summary is only available for plan")
     workload = service.workloads.read(args.config)
     cells = service.workloads.cells(workload, args.phase, args.rounds)
     plan = {"version": 1, "phase": args.phase, "workload": workload,
@@ -42,7 +74,7 @@ def main():
             parser.error("plan needs no runtime artifacts or resume flag")
         if args.output:
             service.kv.json_write(args.output, plan)
-        print(json.dumps(plan, indent=2))
+        print(format_summary(plan) if args.format == "summary" else json.dumps(plan, indent=2))
         return
     for key in ("server", "model", "node", "temp_parent", "output"):
         if getattr(args, key) is None:
