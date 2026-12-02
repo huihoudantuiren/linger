@@ -373,3 +373,10 @@ tool in flight and retains native cleanup acknowledgement before lease release.
 Unknown resource data caps admission at one. This deployment supports one
 Computer/Runtime scheduling domain; separate Computers do not share a physical
 endpoint reservation. TeamHub remains the only durable policy/audit authority.
+
+ModelQueue sorts new waiters and priority-change notifications. Lease releases
+and capacity refreshes first check live ordering to avoid redundant sorting.
+Reentrant raise listeners, shared priorities and stable arrival ties retain the
+same ordering; NaN priorities fall back to the legacy sort.
+The bounded CPU comparison and its scope are documented in
+`docs/dynamic-scheduling/queue-order-protocol.md` at the repository root.

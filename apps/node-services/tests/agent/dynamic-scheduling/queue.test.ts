@@ -37,6 +37,157 @@ describe("dynamic native ModelQueue admission", () => {
     expect(queue.snapshot(endpoint)).toMatchObject({ active: 0, waiting: 0 });
   });
 
+  it("rechecks shared live priorities when a raise listener releases capacity before change listeners", async () => {
+    const queue = new ModelQueue(() => ({ initial: 1, max: 1 }));
+    const holder = await queue.acquire(endpoint, task("holder", 10), signal);
+    const shared = task("shared", 20).priority;
+    const order: string[] = [];
+    shared.onRaise(() => holder.release(done));
+    const work = [
+      { key: "a", kind: "task", priority: shared },
+      task("b", 50),
+      { key: "c", kind: "task", priority: shared },
+    ];
+    const promises = work.map((item) =>
+      queue.acquire(endpoint, item, signal).then((lease) => {
+        order.push(item.key);
+        lease.release(done);
+      }),
+    );
+    shared.setTaskScore(90);
+    await Promise.all(promises);
+    expect(order).toEqual(["a", "c", "b"]);
+    expect(queue.snapshot(endpoint)).toMatchObject({ active: 0, waiting: 0 });
+  });
+
+  it("rechecks a demotion when an earlier listener refreshes an increased resource cap", async () => {
+    let cap = 1;
+    const queue = new ModelQueue(
+      () => ({ initial: 3, max: 3 }),
+      Date.now,
+      undefined,
+      undefined,
+      undefined,
+      { resourceCap: () => cap },
+    );
+    const holder = await queue.acquire(endpoint, task("holder", 10), signal);
+    const demoted = task("demoted", 90);
+    demoted.priority.onChange(() => {
+      cap = 2;
+      queue.refreshEndpoint(endpoint);
+    });
+    const order: string[] = [];
+    const promises = [demoted, task("first", 50), task("tie", 50)].map((work) =>
+      queue.acquire(endpoint, work, signal).then((lease) => {
+        order.push(work.key);
+        lease.release(done);
+      }),
+    );
+    demoted.priority.setTaskScore(0);
+    await Promise.all(promises);
+    holder.release(done);
+    expect(order).toEqual(["first", "tie", "demoted"]);
+    expect(queue.snapshot(endpoint)).toMatchObject({ active: 0, waiting: 0 });
+  });
+
+  it("retains legacy sorting for non-finite numeric work priorities", async () => {
+    const queue = new ModelQueue(() => ({ initial: 1, max: 1 }));
+    const holder = await queue.acquire(endpoint, task("holder", 10), signal);
+    const order: number[] = [];
+    const promises = [1, 0, NaN, 2, 1, 0, NaN].map((priority, index) =>
+      queue
+        .acquire(
+          endpoint,
+          { key: String(index), kind: "task", priority },
+          signal,
+        )
+        .then((lease) => {
+          order.push(index);
+          lease.release(done);
+        }),
+    );
+    for (let index = 0; index < 3; index++) queue.refreshEndpoint(endpoint);
+    holder.release(done);
+    await Promise.all(promises);
+    // Non-finite priorities do not define a total order; retain the baseline's
+    // repeated-sort behavior instead of inferring order from adjacent pairs.
+    expect(order).toEqual([1, 2, 5, 0, 4, 3, 6]);
+    expect(queue.snapshot(endpoint)).toMatchObject({ active: 0, waiting: 0 });
+  });
+
+  it.each([1, 17, 2026])(
+    "preserves ordering and cancellation through repeated updates and refreshes (seed %s)",
+    async (seed) => {
+      let state = seed;
+      const random = () =>
+        (state = (Math.imul(state, 1664525) + 1013904223) >>> 0);
+      const queue = new ModelQueue(() => ({ initial: 1, max: 1 }));
+      const holder = await queue.acquire(endpoint, task("holder", 10), signal);
+      const borrowed = holder.borrow();
+      const rows = Array.from({ length: 24 }, (_, index) => ({
+        work:
+          index % 7 === 0
+            ? {
+                key: String(index),
+                kind: "chat",
+                priority: new RunPriority(10),
+              }
+            : task(String(index), (index % 5) * 20),
+        controller: new AbortController(),
+        index,
+      }));
+      const order: string[] = [];
+      const rejected: string[] = [];
+      const promises = rows.map(({ work, controller }) =>
+        queue.acquire(endpoint, work, controller.signal).then(
+          (lease) => {
+            order.push(work.key);
+            lease.release(done);
+            lease.release(done);
+          },
+          (error: unknown) => {
+            expect(error).toEqual(new Error("cancelled"));
+            rejected.push(work.key);
+          },
+        ),
+      );
+      for (let step = 0; step < 96; step++) {
+        const row = rows[random() % rows.length]!;
+        row.work.priority.setTaskScore(random() % 101);
+        if (step % 11 === 0) row.controller.abort(new Error("cancelled"));
+        queue.refreshEndpoint(endpoint);
+      }
+      const alive = rows.filter((row) => !row.controller.signal.aborted);
+      const expected = alive
+        .sort(
+          (a, b) =>
+            a.work.priority.value - b.work.priority.value || a.index - b.index,
+        )
+        .map((row) => row.work.key);
+      holder.release(done);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(order).toEqual([]);
+      expect(queue.snapshot(endpoint)).toMatchObject({
+        active: 1,
+        waiting: alive.length,
+      });
+      borrowed.release(done);
+      await Promise.all(promises);
+      expect(order).toEqual(expected);
+      expect(rejected).toHaveLength(rows.length - alive.length);
+      expect(
+        rows
+          .filter((row) => row.work.kind === "chat")
+          .every((row) => row.work.priority.value === 10),
+      ).toBe(true);
+      expect(queue.snapshot(endpoint)).toMatchObject({
+        active: 0,
+        waiting: 0,
+        suspended: 0,
+      });
+    },
+  );
+
   it("asks for task preemption only when opted in and capacity is occupied", async () => {
     const asked = vi.fn();
     const queue = new ModelQueue(

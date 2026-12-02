@@ -1,0 +1,10 @@
+{
+  "candidate": "v1",
+  "status": "rejected",
+  "reason": "An adjacent orderedness check can skip a legacy re-sort for non-finite priorities with a non-transitive comparator.",
+  "priorities": [1, 0, "NaN", 2, 1, 0, "NaN"],
+  "refreshes_before_release": 3,
+  "baseline_dispatch": [1, 2, 5, 0, 4, 3, 6],
+  "candidate_dispatch": [1, 5, 0, 2, 4, 3, 6],
+  "inference_calls": 0
+}

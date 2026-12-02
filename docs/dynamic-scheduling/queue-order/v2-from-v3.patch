@@ -1,0 +1,24 @@
+--- a/apps/node-services/src/agent/runner-gateway/model-queue.ts
++++ b/apps/node-services/src/agent/runner-gateway/model-queue.ts
+@@ -129,0 +130,4 @@
++function compareWaiters(a: Waiter, b: Waiter): number {
++  return a.priority() - b.priority() || a.seq - b.seq;
++}
++
+@@ -133,0 +138 @@
++  if (!Number.isFinite(previousPriority)) return false;
+@@ -137,7 +142,2 @@
+-    // NaN cannot prove an ordered pair; retain the legacy full-sort behavior.
+-    if (
+-      !(
+-        previousPriority < priority ||
+-        (previousPriority === priority && previous.seq <= current.seq)
+-      )
+-    )
++    if (!Number.isFinite(priority)) return false;
++    if ((previousPriority - priority || previous.seq - current.seq) > 0)
+@@ -525,3 +525 @@
+-      state.waiting.sort(
+-        (a, b) => a.priority() - b.priority() || a.seq - b.seq,
+-      );
++      state.waiting.sort(compareWaiters);
