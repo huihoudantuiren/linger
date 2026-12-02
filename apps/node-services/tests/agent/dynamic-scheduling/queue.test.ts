@@ -37,6 +37,59 @@ describe("dynamic native ModelQueue admission", () => {
     expect(queue.snapshot(endpoint)).toMatchObject({ active: 0, waiting: 0 });
   });
 
+  it.each([16, 32, 33, 64])(
+    "reports the current head before a later refresh can reorder %s waiters",
+    async (size) => {
+      const asked = vi.fn();
+      const queue = new ModelQueue(
+        () => ({ initial: 1, max: 1 }),
+        Date.now,
+        asked,
+        undefined,
+        undefined,
+        { taskPreemption: true },
+      );
+      const holder = await queue.acquire(endpoint, task("holder", 10), signal);
+      const shared = task("shared", 30).priority;
+      const work = Array.from({ length: size }, (_, index) =>
+        index % 7 === 0
+          ? { key: String(index), kind: "task", priority: shared }
+          : task(String(index), (index * 13) % 101),
+      );
+      const order: string[] = [];
+      const promises = work.map((item) =>
+        queue.acquire(endpoint, item, signal).then((lease) => {
+          order.push(item.key);
+          lease.release(done);
+        }),
+      );
+      for (let step = 0; step < 60; step++) {
+        asked.mockClear();
+        const changed = work[step % work.length]!.priority.setTaskScore(
+          (step * 37) % 101,
+        );
+        if (!changed) continue;
+        const firstPriority = Math.min(
+          ...work.map((item) => item.priority.value),
+        );
+        expect(asked).toHaveBeenCalled();
+        for (const args of asked.mock.calls)
+          expect(args).toEqual([endpoint, firstPriority, 1]);
+      }
+      const expected = work
+        .map((item, index) => ({ item, index }))
+        .sort(
+          (a, b) =>
+            a.item.priority.value - b.item.priority.value || a.index - b.index,
+        )
+        .map(({ item }) => item.key);
+      holder.release(done);
+      await Promise.all(promises);
+      expect(order).toEqual(expected);
+      expect(queue.snapshot(endpoint)).toMatchObject({ active: 0, waiting: 0 });
+    },
+  );
+
   it("rechecks shared live priorities when a raise listener releases capacity before change listeners", async () => {
     const queue = new ModelQueue(() => ({ initial: 1, max: 1 }));
     const holder = await queue.acquire(endpoint, task("holder", 10), signal);

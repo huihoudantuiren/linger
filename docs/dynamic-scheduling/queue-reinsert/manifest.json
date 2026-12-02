@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-02",
+  "base_commit": "b7881408655847bf662e4808cba7e634ab53384a",
+  "adopted_runtime_change": false,
+  "variants": {
+    "v1": {
+      "source_sha256": "a3f888a2b91bb23b7a90c75248c0db350e341d5ced230f6cad4b4ff836e5b1a2",
+      "patch": "candidate-v1.patch",
+      "status": "not adopted"
+    },
+    "v2": {
+      "source_sha256": "28ce5c1c86ad4d54c453a0f9177a0a73840b214c56fab779a7dc047d64e4e0a0",
+      "patch": "candidate-v2.patch",
+      "status": "not adopted"
+    },
+    "v3": {
+      "source_sha256": "ad293806ede1db9c4d0a574dd25750edf9c4bf4935907af442fbc3ccfec0247a",
+      "patch": "candidate-v3.patch",
+      "status": "not performance-tested; not adopted"
+    }
+  },
+  "runs": [
+    {
+      "file": "v1-run-a.jsonl",
+      "manifest": {
+        "type": "manifest",
+        "version": 1,
+        "base_commit": "b7881408655847bf662e4808cba7e634ab53384a",
+        "node": "v26.5.0",
+        "typescript": "6.0.3",
+        "cpu": "Intel(R) Xeon(R) Gold 5220R CPU @ 2.20GHz",
+        "logical_cpus": 96,
+        "platform": "linux",
+        "measured_rounds": 7,
+        "sizes": [1, 8, 32, 128],
+        "modes": ["burst", "refresh", "priority-churn"],
+        "warmup_rounds": 2,
+        "logging": "off",
+        "gc": "before each cell; automatic in-cell GC stays included",
+        "source_sha256": {
+          "baseline": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f",
+          "candidate": "a3f888a2b91bb23b7a90c75248c0db350e341d5ced230f6cad4b4ff836e5b1a2"
+        },
+        "harness_sha256": "e3b296a2d9fee07044fdbbc6e9c4a8d20dd886337947abc5d16f3d7b3ade360b",
+        "scope": "ModelQueue CPU microbenchmark; excludes inference, tools, network and application end-to-end latency"
+      },
+      "ending": {
+        "type": "complete",
+        "measured_cells": 168
+      },
+      "sample_cells": 216
+    },
+    {
+      "file": "v1-run-b.jsonl",
+      "manifest": {
+        "type": "manifest",
+        "version": 1,
+        "base_commit": "b7881408655847bf662e4808cba7e634ab53384a",
+        "node": "v26.5.0",
+        "typescript": "6.0.3",
+        "cpu": "Intel(R) Xeon(R) Gold 5220R CPU @ 2.20GHz",
+        "logical_cpus": 96,
+        "platform": "linux",
+        "measured_rounds": 7,
+        "sizes": [1, 8, 32, 128],
+        "modes": ["burst", "refresh", "priority-churn"],
+        "warmup_rounds": 2,
+        "logging": "off",
+        "gc": "before each cell; automatic in-cell GC stays included",
+        "source_sha256": {
+          "baseline": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f",
+          "candidate": "a3f888a2b91bb23b7a90c75248c0db350e341d5ced230f6cad4b4ff836e5b1a2"
+        },
+        "harness_sha256": "e3b296a2d9fee07044fdbbc6e9c4a8d20dd886337947abc5d16f3d7b3ade360b",
+        "scope": "ModelQueue CPU microbenchmark; excludes inference, tools, network and application end-to-end latency"
+      },
+      "ending": {
+        "type": "complete",
+        "measured_cells": 168
+      },
+      "sample_cells": 216
+    },
+    {
+      "file": "v2-run-a.jsonl",
+      "manifest": {
+        "type": "manifest",
+        "version": 1,
+        "base_commit": "b7881408655847bf662e4808cba7e634ab53384a",
+        "node": "v26.5.0",
+        "typescript": "6.0.3",
+        "cpu": "Intel(R) Xeon(R) Gold 5220R CPU @ 2.20GHz",
+        "logical_cpus": 96,
+        "platform": "linux",
+        "measured_rounds": 7,
+        "sizes": [1, 8, 32, 128],
+        "modes": ["burst", "refresh", "priority-churn"],
+        "warmup_rounds": 2,
+        "logging": "off",
+        "gc": "before each cell; automatic in-cell GC stays included",
+        "source_sha256": {
+          "baseline": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f",
+          "candidate": "28ce5c1c86ad4d54c453a0f9177a0a73840b214c56fab779a7dc047d64e4e0a0"
+        },
+        "harness_sha256": "e3b296a2d9fee07044fdbbc6e9c4a8d20dd886337947abc5d16f3d7b3ade360b",
+        "scope": "ModelQueue CPU microbenchmark; excludes inference, tools, network and application end-to-end latency"
+      },
+      "ending": {
+        "type": "complete",
+        "measured_cells": 168
+      },
+      "sample_cells": 216
+    },
+    {
+      "file": "v2-run-b.jsonl",
+      "manifest": {
+        "type": "manifest",
+        "version": 1,
+        "base_commit": "b7881408655847bf662e4808cba7e634ab53384a",
+        "node": "v26.5.0",
+        "typescript": "6.0.3",
+        "cpu": "Intel(R) Xeon(R) Gold 5220R CPU @ 2.20GHz",
+        "logical_cpus": 96,
+        "platform": "linux",
+        "measured_rounds": 7,
+        "sizes": [1, 8, 32, 128],
+        "modes": ["burst", "refresh", "priority-churn"],
+        "warmup_rounds": 2,
+        "logging": "off",
+        "gc": "before each cell; automatic in-cell GC stays included",
+        "source_sha256": {
+          "baseline": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f",
+          "candidate": "28ce5c1c86ad4d54c453a0f9177a0a73840b214c56fab779a7dc047d64e4e0a0"
+        },
+        "harness_sha256": "e3b296a2d9fee07044fdbbc6e9c4a8d20dd886337947abc5d16f3d7b3ade360b",
+        "scope": "ModelQueue CPU microbenchmark; excludes inference, tools, network and application end-to-end latency"
+      },
+      "ending": {
+        "type": "complete",
+        "measured_cells": 168
+      },
+      "sample_cells": 216
+    },
+    {
+      "file": "control-short.jsonl",
+      "manifest": {
+        "type": "manifest",
+        "version": 2,
+        "base_commit": "b7881408655847bf662e4808cba7e634ab53384a",
+        "node": "v26.5.0",
+        "typescript": "6.0.3",
+        "cpu": "Intel(R) Xeon(R) Gold 5220R CPU @ 2.20GHz",
+        "logical_cpus": 96,
+        "platform": "linux",
+        "measured_rounds": 7,
+        "sizes": [1, 8, 32, 128],
+        "modes": ["burst", "refresh", "priority-churn"],
+        "warmup_rounds": 2,
+        "timing": "short",
+        "baseline_control": true,
+        "operations": {
+          "burst": {
+            "1": 128,
+            "8": 128,
+            "32": 128,
+            "128": 128
+          },
+          "refresh": {
+            "1": 4096,
+            "8": 4096,
+            "32": 4096,
+            "128": 4096
+          },
+          "priority-churn": {
+            "1": 256,
+            "8": 256,
+            "32": 256,
+            "128": 256
+          }
+        },
+        "logging": "off",
+        "gc": "before each cell; automatic in-cell GC stays included",
+        "source_sha256": {
+          "baseline": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f",
+          "candidate": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f"
+        },
+        "harness_sha256": "28719056d647e3b89d5f7899714835449f91a5a25ddce8a48ebda7e01244bc0f",
+        "scope": "ModelQueue CPU microbenchmark; excludes inference, tools, network and application end-to-end latency"
+      },
+      "ending": {
+        "type": "failure",
+        "phase": "measured",
+        "round": 1,
+        "mode": "burst",
+        "size": 8,
+        "arm": "candidate",
+        "error": "Insufficient free resources"
+      },
+      "sample_cells": 74
+    },
+    {
+      "file": "control-steady.jsonl",
+      "manifest": {
+        "type": "manifest",
+        "version": 2,
+        "base_commit": "b7881408655847bf662e4808cba7e634ab53384a",
+        "node": "v26.5.0",
+        "typescript": "6.0.3",
+        "cpu": "Intel(R) Xeon(R) Gold 5220R CPU @ 2.20GHz",
+        "logical_cpus": 96,
+        "platform": "linux",
+        "measured_rounds": 7,
+        "sizes": [1, 8, 16, 32, 64, 128],
+        "modes": ["burst", "refresh", "priority-churn"],
+        "warmup_rounds": 2,
+        "timing": "steady",
+        "baseline_control": true,
+        "operations": {
+          "burst": {
+            "1": 4096,
+            "8": 512,
+            "16": 256,
+            "32": 128,
+            "64": 128,
+            "128": 128
+          },
+          "refresh": {
+            "1": 65536,
+            "8": 65536,
+            "16": 65536,
+            "32": 65536,
+            "64": 65536,
+            "128": 65536
+          },
+          "priority-churn": {
+            "1": 16384,
+            "8": 16384,
+            "16": 8192,
+            "32": 8192,
+            "64": 8192,
+            "128": 8192
+          }
+        },
+        "logging": "off",
+        "gc": "before each cell; automatic in-cell GC stays included",
+        "source_sha256": {
+          "baseline": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f",
+          "candidate": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f"
+        },
+        "harness_sha256": "28719056d647e3b89d5f7899714835449f91a5a25ddce8a48ebda7e01244bc0f",
+        "scope": "ModelQueue CPU microbenchmark; excludes inference, tools, network and application end-to-end latency"
+      },
+      "ending": {
+        "type": "complete",
+        "measured_cells": 252
+      },
+      "sample_cells": 324
+    },
+    {
+      "file": "control-calibrated.jsonl",
+      "manifest": {
+        "type": "manifest",
+        "version": 2,
+        "base_commit": "b7881408655847bf662e4808cba7e634ab53384a",
+        "node": "v26.5.0",
+        "typescript": "6.0.3",
+        "cpu": "Intel(R) Xeon(R) Gold 5220R CPU @ 2.20GHz",
+        "logical_cpus": 96,
+        "platform": "linux",
+        "measured_rounds": 7,
+        "sizes": [1, 8, 16, 32, 64, 128],
+        "modes": ["burst", "refresh", "priority-churn"],
+        "warmup_rounds": 2,
+        "timing": "calibrated",
+        "settle_ms": 50,
+        "baseline_control": true,
+        "operations": {
+          "burst": {
+            "1": 4096,
+            "8": 512,
+            "16": 256,
+            "32": 128,
+            "64": 128,
+            "128": 128
+          },
+          "refresh": {
+            "1": 524288,
+            "8": 524288,
+            "16": 131072,
+            "32": 131072,
+            "64": 131072,
+            "128": 131072
+          },
+          "priority-churn": {
+            "1": 16384,
+            "8": 16384,
+            "16": 8192,
+            "32": 8192,
+            "64": 8192,
+            "128": 8192
+          }
+        },
+        "logging": "off",
+        "gc": "before each cell; automatic in-cell GC stays included",
+        "source_sha256": {
+          "baseline": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f",
+          "candidate": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f"
+        },
+        "harness_sha256": "c5d53ae1790f6a52c01d25b585f996d1381a5b329e1ac57a6f433546c48815a8",
+        "scope": "ModelQueue CPU microbenchmark; excludes inference, tools, network and application end-to-end latency"
+      },
+      "ending": {
+        "type": "complete",
+        "measured_cells": 252
+      },
+      "sample_cells": 324
+    }
+  ],
+  "model_inference_calls": 0,
+  "resources": {
+    "load_1m": {
+      "min": 1.17,
+      "max": 4.08
+    },
+    "available_memory_gib": {
+      "min": 440.3828582763672,
+      "max": 441.7157096862793
+    },
+    "root_free_gib": {
+      "min": 1.007598876953125,
+      "max": 3.4449005126953125
+    },
+    "work_free_gib": {
+      "min": 841.8330383300781,
+      "max": 843.8796501159668
+    }
+  },
+  "rss_mib": {
+    "min": 187.109375,
+    "max": 247.50390625
+  },
+  "scope": "Exploratory component investigation; no new production optimization accepted"
+}

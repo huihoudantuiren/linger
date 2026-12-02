@@ -21,7 +21,26 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const queuePath = "apps/node-services/src/agent/runner-gateway/model-queue.ts";
 const endpoint = { computerId: "cpu-microbenchmark", runtimeType: "pi" };
 const done = { outcome: "completed" };
-const sizes = [1, 8, 32, 128];
+const { values } = parseArgs({
+  options: {
+    base: { type: "string" },
+    output: { type: "string" },
+    timing: { type: "string", default: "short" },
+    "baseline-control": { type: "boolean", default: false },
+  },
+  strict: true,
+});
+assert.ok(
+  values.base && values.output,
+  "Usage: AGENT_LOG_LEVEL=off node --expose-gc --import tsx scripts/dynamic-scheduling/benchmark-queue-order.mjs --base <commit> --output <new.jsonl> [--timing short|steady|calibrated] [--baseline-control]",
+);
+assert.ok(
+  ["short", "steady", "calibrated"].includes(values.timing),
+  "Timing must be short, steady or calibrated",
+);
+const sizes =
+  values.timing === "short" ? [1, 8, 32, 128] : [1, 8, 16, 32, 64, 128];
+const settleMs = values.timing === "calibrated" ? 50 : 0;
 const modes = ["burst", "refresh", "priority-churn"];
 const measuredRounds = 7;
 const hash = (value) => createHash("sha256").update(value).digest("hex");
@@ -81,13 +100,13 @@ function resources() {
   };
   assert.ok(
     row.load_1m <= cpus().length / 2,
-    "Host load exceeds the bounded CPU admission limit",
+    `Host load exceeds the bounded CPU admission limit: ${JSON.stringify(row)}`,
   );
   assert.ok(
     row.available_memory_gib >= 8 &&
       row.root_free_gib >= 1 &&
       row.work_free_gib >= 5,
-    "Insufficient free resources",
+    `Insufficient free resources: ${JSON.stringify(row)}`,
   );
   return row;
 }
@@ -143,7 +162,7 @@ function endTimer(start) {
 async function measure(Queue, mode, size) {
   let timing = { wall_ms: 0, cpu_ms: 0 };
   let dispatchHash;
-  const operations = mode === "burst" ? 128 : mode === "refresh" ? 4096 : 256;
+  const operations = operationCount(mode, size);
   if (mode === "burst") {
     for (let operation = 0; operation < operations; operation++) {
       const start = startTimer();
@@ -178,14 +197,17 @@ async function measure(Queue, mode, size) {
   };
 }
 
-const { values } = parseArgs({
-  options: { base: { type: "string" }, output: { type: "string" } },
-  strict: true,
-});
-assert.ok(
-  values.base && values.output,
-  "Usage: AGENT_LOG_LEVEL=off node --expose-gc --import tsx scripts/dynamic-scheduling/benchmark-queue-order.mjs --base <commit> --output <new.jsonl>",
-);
+function operationCount(mode, size) {
+  if (values.timing === "short")
+    return mode === "burst" ? 128 : mode === "refresh" ? 4096 : 256;
+  if (mode === "burst") return Math.max(128, 4096 / size);
+  if (mode === "refresh") {
+    if (values.timing === "calibrated") return size < 16 ? 524288 : 131072;
+    return 65536;
+  }
+  return size < 16 ? 16384 : 8192;
+}
+
 assert.equal(
   process.env.AGENT_LOG_LEVEL,
   "off",
@@ -219,6 +241,8 @@ const sources = {
   baseline: git("show", `${base}:${queuePath}`),
   candidate: readFileSync(resolve(root, queuePath), "utf8").trim(),
 };
+const candidateInput = sources.candidate;
+if (values["baseline-control"]) sources.candidate = sources.baseline;
 const constructors = {
   baseline: await loadQueue(sources.baseline),
   candidate: await loadQueue(sources.candidate),
@@ -229,7 +253,7 @@ writeFileSync(
   output,
   JSON.stringify({
     type: "manifest",
-    version: 1,
+    version: 2,
     base_commit: base,
     node: process.version,
     typescript: ts.version,
@@ -240,6 +264,17 @@ writeFileSync(
     sizes,
     modes,
     warmup_rounds: 2,
+    timing: values.timing,
+    settle_ms: settleMs,
+    baseline_control: values["baseline-control"],
+    operations: Object.fromEntries(
+      modes.map((mode) => [
+        mode,
+        Object.fromEntries(
+          sizes.map((size) => [size, operationCount(mode, size)]),
+        ),
+      ]),
+    ),
     logging: "off",
     gc: "before each cell; automatic in-cell GC stays included",
     source_sha256: Object.fromEntries(
@@ -274,6 +309,8 @@ try {
             );
             const before = resources();
             global.gc();
+            if (settleMs)
+              await new Promise((resolve) => setTimeout(resolve, settleMs));
             const result = await measure(constructors[arm], mode, size);
             expected ??= result.dispatch_sha256;
             assert.equal(
@@ -296,7 +333,7 @@ try {
   }
   assert.equal(
     readFileSync(resolve(root, queuePath), "utf8").trim(),
-    sources.candidate,
+    candidateInput,
     "Candidate source changed during measurement",
   );
   write({
@@ -304,7 +341,7 @@ try {
     measured_cells: measuredRounds * sizes.length * modes.length * 2,
   });
   console.log(
-    `Saved 168 measured cells and 48 excluded warm-up cells to ${values.output}`,
+    `Saved ${measuredRounds * sizes.length * modes.length * 2} measured cells and ${2 * sizes.length * modes.length * 2} excluded warm-up cells to ${values.output}`,
   );
 } catch (error) {
   write({

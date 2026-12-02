@@ -1,0 +1,505 @@
+{
+  "base_commit": "b7881408655847bf662e4808cba7e634ab53384a",
+  "source_sha256": {
+    "baseline": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f",
+    "candidate": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f"
+  },
+  "harness_sha256": "c5d53ae1790f6a52c01d25b585f996d1381a5b329e1ac57a6f433546c48815a8",
+  "timing": "calibrated",
+  "baseline_control": true,
+  "files": [
+    {
+      "name": "control-calibrated.jsonl",
+      "sha256": "880969159cc8a61248c66abd5fc41c7d05d5a9a2c64cb2e9440af462ab01decc"
+    }
+  ],
+  "conditions": [
+    {
+      "mode": "burst",
+      "size": 1,
+      "pairs": 7,
+      "paired_wall_change_pct": -2.2437513478806426,
+      "wall_pair_range_pct": [-19.038465063525088, 15.849944655857495],
+      "baseline_wall_us_median": 23.31394311522672,
+      "candidate_wall_us_median": 22.938574707037418,
+      "paired_cpu_change_pct": -7.361387305746309,
+      "cpu_pair_range_pct": [-32.09956307011622, 51.81311544734455],
+      "baseline_cpu_us_median": 42.61987304687707,
+      "candidate_cpu_us_median": 32.87622070312598,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": -2.2437513478806426,
+          "wall_pair_range_pct": [-19.038465063525088, 15.849944655857495],
+          "baseline_wall_us_median": 23.31394311522672,
+          "candidate_wall_us_median": 22.938574707037418,
+          "paired_cpu_change_pct": -7.361387305746309,
+          "cpu_pair_range_pct": [-32.09956307011622, 51.81311544734455],
+          "baseline_cpu_us_median": 42.61987304687707,
+          "candidate_cpu_us_median": 32.87622070312598
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "size": 8,
+      "pairs": 7,
+      "paired_wall_change_pct": -1.9145697814140918,
+      "wall_pair_range_pct": [-8.879897941192594, 5.21062043714311],
+      "baseline_wall_us_median": 127.7932148437344,
+      "candidate_wall_us_median": 126.00747265623369,
+      "paired_cpu_change_pct": -0.6363975250841089,
+      "cpu_pair_range_pct": [-8.03871068446178, 10.361889374791167],
+      "baseline_cpu_us_median": 309.18164062500045,
+      "candidate_cpu_us_median": 299.8457031249978,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": -1.9145697814140918,
+          "wall_pair_range_pct": [-8.879897941192594, 5.21062043714311],
+          "baseline_wall_us_median": 127.7932148437344,
+          "candidate_wall_us_median": 126.00747265623369,
+          "paired_cpu_change_pct": -0.6363975250841089,
+          "cpu_pair_range_pct": [-8.03871068446178, 10.361889374791167],
+          "baseline_cpu_us_median": 309.18164062500045,
+          "candidate_cpu_us_median": 299.8457031249978
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "size": 16,
+      "pairs": 7,
+      "paired_wall_change_pct": 4.2960398046490536,
+      "wall_pair_range_pct": [-3.602646461592207, 39.35538220328076],
+      "baseline_wall_us_median": 241.807953125317,
+      "candidate_wall_us_median": 248.3003085936275,
+      "paired_cpu_change_pct": 3.4981495500344817,
+      "cpu_pair_range_pct": [-10.78162049621174, 14.897928323000542],
+      "baseline_cpu_us_median": 595.8046874999999,
+      "candidate_cpu_us_median": 630.1484374999991,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": 4.2960398046490536,
+          "wall_pair_range_pct": [-3.602646461592207, 39.35538220328076],
+          "baseline_wall_us_median": 241.807953125317,
+          "candidate_wall_us_median": 248.3003085936275,
+          "paired_cpu_change_pct": 3.4981495500344817,
+          "cpu_pair_range_pct": [-10.78162049621174, 14.897928323000542],
+          "baseline_cpu_us_median": 595.8046874999999,
+          "candidate_cpu_us_median": 630.1484374999991
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "size": 32,
+      "pairs": 7,
+      "paired_wall_change_pct": -5.493578059799593,
+      "wall_pair_range_pct": [-28.743786124128945, 2.3892165915126107],
+      "baseline_wall_us_median": 523.683945312797,
+      "candidate_wall_us_median": 511.9988359375611,
+      "paired_cpu_change_pct": 0.10854669636155413,
+      "cpu_pair_range_pct": [-11.409943849352988, 11.775805688665741],
+      "baseline_cpu_us_median": 1282.3828124999998,
+      "candidate_cpu_us_median": 1292.7734375000014,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": -5.493578059799593,
+          "wall_pair_range_pct": [-28.743786124128945, 2.3892165915126107],
+          "baseline_wall_us_median": 523.683945312797,
+          "candidate_wall_us_median": 511.9988359375611,
+          "paired_cpu_change_pct": 0.10854669636155413,
+          "cpu_pair_range_pct": [-11.409943849352988, 11.775805688665741],
+          "baseline_cpu_us_median": 1282.3828124999998,
+          "candidate_cpu_us_median": 1292.7734375000014
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "size": 64,
+      "pairs": 7,
+      "paired_wall_change_pct": 2.684354114679222,
+      "wall_pair_range_pct": [-14.24718467831535, 12.675098514722727],
+      "baseline_wall_us_median": 880.316218750238,
+      "candidate_wall_us_median": 885.2517968753659,
+      "paired_cpu_change_pct": 0.6518103745111844,
+      "cpu_pair_range_pct": [-4.639865505478491, 5.995148263926597],
+      "baseline_cpu_us_median": 1598.5781250000007,
+      "candidate_cpu_us_median": 1679.4765624999993,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": 2.684354114679222,
+          "wall_pair_range_pct": [-14.24718467831535, 12.675098514722727],
+          "baseline_wall_us_median": 880.316218750238,
+          "candidate_wall_us_median": 885.2517968753659,
+          "paired_cpu_change_pct": 0.6518103745111844,
+          "cpu_pair_range_pct": [-4.639865505478491, 5.995148263926597],
+          "baseline_cpu_us_median": 1598.5781250000007,
+          "candidate_cpu_us_median": 1679.4765624999993
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "size": 128,
+      "pairs": 7,
+      "paired_wall_change_pct": 1.2278294289829859,
+      "wall_pair_range_pct": [-6.5112614516721345, 9.584638707922299],
+      "baseline_wall_us_median": 1720.0722890624434,
+      "candidate_wall_us_median": 1819.6816406248786,
+      "paired_cpu_change_pct": 2.5126190417082643,
+      "cpu_pair_range_pct": [-2.2452671991528006, 18.793520149667685],
+      "baseline_cpu_us_median": 2798.9453125000014,
+      "candidate_cpu_us_median": 2900.546875000001,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": 1.2278294289829859,
+          "wall_pair_range_pct": [-6.5112614516721345, 9.584638707922299],
+          "baseline_wall_us_median": 1720.0722890624434,
+          "candidate_wall_us_median": 1819.6816406248786,
+          "paired_cpu_change_pct": 2.5126190417082643,
+          "cpu_pair_range_pct": [-2.2452671991528006, 18.793520149667685],
+          "baseline_cpu_us_median": 2798.9453125000014,
+          "candidate_cpu_us_median": 2900.546875000001
+        }
+      ]
+    },
+    {
+      "mode": "refresh",
+      "size": 1,
+      "pairs": 7,
+      "paired_wall_change_pct": -0.2942742429339916,
+      "wall_pair_range_pct": [-7.55753724862106, 4.233284613798416],
+      "baseline_wall_us_median": 0.5589983520507824,
+      "candidate_wall_us_median": 0.5595727939605721,
+      "paired_cpu_change_pct": 1.8737803213249666,
+      "cpu_pair_range_pct": [-10.352930817194705, 19.122779404921573],
+      "baseline_cpu_us_median": 0.6475620269775391,
+      "candidate_cpu_us_median": 0.6633739471435547,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": -0.2942742429339916,
+          "wall_pair_range_pct": [-7.55753724862106, 4.233284613798416],
+          "baseline_wall_us_median": 0.5589983520507824,
+          "candidate_wall_us_median": 0.5595727939605721,
+          "paired_cpu_change_pct": 1.8737803213249666,
+          "cpu_pair_range_pct": [-10.352930817194705, 19.122779404921573],
+          "baseline_cpu_us_median": 0.6475620269775391,
+          "candidate_cpu_us_median": 0.6633739471435547
+        }
+      ]
+    },
+    {
+      "mode": "refresh",
+      "size": 8,
+      "pairs": 7,
+      "paired_wall_change_pct": 0.17694380365512072,
+      "wall_pair_range_pct": [-5.1600188982672375, 8.82812178492689],
+      "baseline_wall_us_median": 0.6650454654693605,
+      "candidate_wall_us_median": 0.665233898162837,
+      "paired_cpu_change_pct": 1.2338462543787543,
+      "cpu_pair_range_pct": [-9.035397257323863, 9.51911933690559],
+      "baseline_cpu_us_median": 0.7831592559814453,
+      "candidate_cpu_us_median": 0.7966270446777344,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": 0.17694380365512072,
+          "wall_pair_range_pct": [-5.1600188982672375, 8.82812178492689],
+          "baseline_wall_us_median": 0.6650454654693605,
+          "candidate_wall_us_median": 0.665233898162837,
+          "paired_cpu_change_pct": 1.2338462543787543,
+          "cpu_pair_range_pct": [-9.035397257323863, 9.51911933690559],
+          "baseline_cpu_us_median": 0.7831592559814453,
+          "candidate_cpu_us_median": 0.7966270446777344
+        }
+      ]
+    },
+    {
+      "mode": "refresh",
+      "size": 16,
+      "pairs": 7,
+      "paired_wall_change_pct": 0.6683820343525919,
+      "wall_pair_range_pct": [-9.848387287638893, 15.617417997115579],
+      "baseline_wall_us_median": 0.8987995986938224,
+      "candidate_wall_us_median": 0.9093264389037903,
+      "paired_cpu_change_pct": -2.618778099718468,
+      "cpu_pair_range_pct": [-26.157349346631843, 37.875933109495705],
+      "baseline_cpu_us_median": 1.4868392944335938,
+      "candidate_cpu_us_median": 1.3335418701171875,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": 0.6683820343525919,
+          "wall_pair_range_pct": [-9.848387287638893, 15.617417997115579],
+          "baseline_wall_us_median": 0.8987995986938224,
+          "candidate_wall_us_median": 0.9093264389037903,
+          "paired_cpu_change_pct": -2.618778099718468,
+          "cpu_pair_range_pct": [-26.157349346631843, 37.875933109495705],
+          "baseline_cpu_us_median": 1.4868392944335938,
+          "candidate_cpu_us_median": 1.3335418701171875
+        }
+      ]
+    },
+    {
+      "mode": "refresh",
+      "size": 32,
+      "pairs": 7,
+      "paired_wall_change_pct": -0.6385854285080834,
+      "wall_pair_range_pct": [-10.600560172354822, 12.3546085173869],
+      "baseline_wall_us_median": 1.125174987792965,
+      "candidate_wall_us_median": 1.1175311965942458,
+      "paired_cpu_change_pct": -3.2444908524466376,
+      "cpu_pair_range_pct": [-26.373823509779047, 31.294708920843227],
+      "baseline_cpu_us_median": 1.7514572143554688,
+      "candidate_cpu_us_median": 1.5704574584960938,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": -0.6385854285080834,
+          "wall_pair_range_pct": [-10.600560172354822, 12.3546085173869],
+          "baseline_wall_us_median": 1.125174987792965,
+          "candidate_wall_us_median": 1.1175311965942458,
+          "paired_cpu_change_pct": -3.2444908524466376,
+          "cpu_pair_range_pct": [-26.373823509779047, 31.294708920843227],
+          "baseline_cpu_us_median": 1.7514572143554688,
+          "candidate_cpu_us_median": 1.5704574584960938
+        }
+      ]
+    },
+    {
+      "mode": "refresh",
+      "size": 64,
+      "pairs": 7,
+      "paired_wall_change_pct": -0.6569005345240817,
+      "wall_pair_range_pct": [-8.382980719537036, 5.564312926680226],
+      "baseline_wall_us_median": 1.7616510620117043,
+      "candidate_wall_us_median": 1.7501512145995934,
+      "paired_cpu_change_pct": -1.8137750056237398,
+      "cpu_pair_range_pct": [-17.576876796060347, 17.212225811341874],
+      "baseline_cpu_us_median": 2.2550277709960938,
+      "candidate_cpu_us_median": 2.2632293701171875,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": -0.6569005345240817,
+          "wall_pair_range_pct": [-8.382980719537036, 5.564312926680226],
+          "baseline_wall_us_median": 1.7616510620117043,
+          "candidate_wall_us_median": 1.7501512145995934,
+          "paired_cpu_change_pct": -1.8137750056237398,
+          "cpu_pair_range_pct": [-17.576876796060347, 17.212225811341874],
+          "baseline_cpu_us_median": 2.2550277709960938,
+          "candidate_cpu_us_median": 2.2632293701171875
+        }
+      ]
+    },
+    {
+      "mode": "refresh",
+      "size": 128,
+      "pairs": 7,
+      "paired_wall_change_pct": -0.08372777981481179,
+      "wall_pair_range_pct": [-4.081311894214279, 4.31011475759453],
+      "baseline_wall_us_median": 2.981525543212904,
+      "candidate_wall_us_median": 2.9562370071411213,
+      "paired_cpu_change_pct": -3.3129802091195324,
+      "cpu_pair_range_pct": [-11.658981356811038, 12.913509439777338],
+      "baseline_cpu_us_median": 3.558563232421875,
+      "candidate_cpu_us_median": 3.2752304077148438,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": -0.08372777981481179,
+          "wall_pair_range_pct": [-4.081311894214279, 4.31011475759453],
+          "baseline_wall_us_median": 2.981525543212904,
+          "candidate_wall_us_median": 2.9562370071411213,
+          "paired_cpu_change_pct": -3.3129802091195324,
+          "cpu_pair_range_pct": [-11.658981356811038, 12.913509439777338],
+          "baseline_cpu_us_median": 3.558563232421875,
+          "candidate_cpu_us_median": 3.2752304077148438
+        }
+      ]
+    },
+    {
+      "mode": "priority-churn",
+      "size": 1,
+      "pairs": 7,
+      "paired_wall_change_pct": -6.358856448032518,
+      "wall_pair_range_pct": [-33.06458784054725, 36.659495037042845],
+      "baseline_wall_us_median": 2.603468444824175,
+      "candidate_wall_us_median": 2.132869628906242,
+      "paired_cpu_change_pct": -5.127711141027655,
+      "cpu_pair_range_pct": [-51.12140625188509, 131.84506105881943],
+      "baseline_cpu_us_median": 4.7520751953125,
+      "candidate_cpu_us_median": 4.1087646484375,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": -6.358856448032518,
+          "wall_pair_range_pct": [-33.06458784054725, 36.659495037042845],
+          "baseline_wall_us_median": 2.603468444824175,
+          "candidate_wall_us_median": 2.132869628906242,
+          "paired_cpu_change_pct": -5.127711141027655,
+          "cpu_pair_range_pct": [-51.12140625188509, 131.84506105881943],
+          "baseline_cpu_us_median": 4.7520751953125,
+          "candidate_cpu_us_median": 4.1087646484375
+        }
+      ]
+    },
+    {
+      "mode": "priority-churn",
+      "size": 8,
+      "pairs": 7,
+      "paired_wall_change_pct": 4.877069071356413,
+      "wall_pair_range_pct": [-20.425036859466104, 32.05876878152847],
+      "baseline_wall_us_median": 3.3263482666014976,
+      "candidate_wall_us_median": 3.436382263183546,
+      "paired_cpu_change_pct": 8.36903804306962,
+      "cpu_pair_range_pct": [-53.56718651179293, 139.19653179190755],
+      "baseline_cpu_us_median": 6.599365234375,
+      "candidate_cpu_us_median": 6.5865478515625,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": 4.877069071356413,
+          "wall_pair_range_pct": [-20.425036859466104, 32.05876878152847],
+          "baseline_wall_us_median": 3.3263482666014976,
+          "candidate_wall_us_median": 3.436382263183546,
+          "paired_cpu_change_pct": 8.36903804306962,
+          "cpu_pair_range_pct": [-53.56718651179293, 139.19653179190755],
+          "baseline_cpu_us_median": 6.599365234375,
+          "candidate_cpu_us_median": 6.5865478515625
+        }
+      ]
+    },
+    {
+      "mode": "priority-churn",
+      "size": 16,
+      "pairs": 7,
+      "paired_wall_change_pct": -1.018422898648692,
+      "wall_pair_range_pct": [-9.063818179164773, 15.05738061122177],
+      "baseline_wall_us_median": 4.655671142578477,
+      "candidate_wall_us_median": 4.758281494138927,
+      "paired_cpu_change_pct": -9.542578705863022,
+      "cpu_pair_range_pct": [-41.67132845794724, 61.4655550680123],
+      "baseline_cpu_us_median": 8.6849365234375,
+      "candidate_cpu_us_median": 7.0003662109375,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": -1.018422898648692,
+          "wall_pair_range_pct": [-9.063818179164773, 15.05738061122177],
+          "baseline_wall_us_median": 4.655671142578477,
+          "candidate_wall_us_median": 4.758281494138927,
+          "paired_cpu_change_pct": -9.542578705863022,
+          "cpu_pair_range_pct": [-41.67132845794724, 61.4655550680123],
+          "baseline_cpu_us_median": 8.6849365234375,
+          "candidate_cpu_us_median": 7.0003662109375
+        }
+      ]
+    },
+    {
+      "mode": "priority-churn",
+      "size": 32,
+      "pairs": 7,
+      "paired_wall_change_pct": -2.6964762944114695,
+      "wall_pair_range_pct": [-16.298652302775285, 18.650105161314112],
+      "baseline_wall_us_median": 7.339550415038865,
+      "candidate_wall_us_median": 7.369391479492116,
+      "paired_cpu_change_pct": 15.10885750379287,
+      "cpu_pair_range_pct": [-15.629704676507627, 73.00338149400551],
+      "baseline_cpu_us_median": 11.946044921875,
+      "candidate_cpu_us_median": 12.9405517578125,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": -2.6964762944114695,
+          "wall_pair_range_pct": [-16.298652302775285, 18.650105161314112],
+          "baseline_wall_us_median": 7.339550415038865,
+          "candidate_wall_us_median": 7.369391479492116,
+          "paired_cpu_change_pct": 15.10885750379287,
+          "cpu_pair_range_pct": [-15.629704676507627, 73.00338149400551],
+          "baseline_cpu_us_median": 11.946044921875,
+          "candidate_cpu_us_median": 12.9405517578125
+        }
+      ]
+    },
+    {
+      "mode": "priority-churn",
+      "size": 64,
+      "pairs": 7,
+      "paired_wall_change_pct": -3.7208601683994007,
+      "wall_pair_range_pct": [-11.868576507126916, 1.8526319055351959],
+      "baseline_wall_us_median": 8.743443603515644,
+      "candidate_wall_us_median": 8.274667236328082,
+      "paired_cpu_change_pct": -15.471191742971454,
+      "cpu_pair_range_pct": [-27.69556862978151, -3.317641329491494],
+      "baseline_cpu_us_median": 12.324462890625,
+      "candidate_cpu_us_median": 11.632568359375,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": -3.7208601683994007,
+          "wall_pair_range_pct": [-11.868576507126916, 1.8526319055351959],
+          "baseline_wall_us_median": 8.743443603515644,
+          "candidate_wall_us_median": 8.274667236328082,
+          "paired_cpu_change_pct": -15.471191742971454,
+          "cpu_pair_range_pct": [-27.69556862978151, -3.317641329491494],
+          "baseline_cpu_us_median": 12.324462890625,
+          "candidate_cpu_us_median": 11.632568359375
+        }
+      ]
+    },
+    {
+      "mode": "priority-churn",
+      "size": 128,
+      "pairs": 7,
+      "paired_wall_change_pct": 0.4275807188782896,
+      "wall_pair_range_pct": [-5.585047619155548, 4.301845127992188],
+      "baseline_wall_us_median": 13.404710815429599,
+      "candidate_wall_us_median": 13.269451171874724,
+      "paired_cpu_change_pct": 4.145639998615922,
+      "cpu_pair_range_pct": [-24.563344763032113, 30.397288385713296],
+      "baseline_cpu_us_median": 14.753173828125,
+      "candidate_cpu_us_median": 14.3140869140625,
+      "runs": [
+        {
+          "file": "control-calibrated.jsonl",
+          "pairs": 7,
+          "paired_wall_change_pct": 0.4275807188782896,
+          "wall_pair_range_pct": [-5.585047619155548, 4.301845127992188],
+          "baseline_wall_us_median": 13.404710815429599,
+          "candidate_wall_us_median": 13.269451171874724,
+          "paired_cpu_change_pct": 4.145639998615922,
+          "cpu_pair_range_pct": [-24.563344763032113, 30.397288385713296],
+          "baseline_cpu_us_median": 14.753173828125,
+          "candidate_cpu_us_median": 14.3140869140625
+        }
+      ]
+    }
+  ],
+  "scope": "Paired CPU component estimates; no confidence or application-speedup claim"
+}

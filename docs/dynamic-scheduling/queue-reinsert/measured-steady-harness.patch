@@ -1,0 +1,31 @@
+--- a/scripts/dynamic-scheduling/benchmark-queue-order.mjs
++++ b/scripts/dynamic-scheduling/benchmark-queue-order.mjs
+@@ -35 +35 @@
+-  "Usage: AGENT_LOG_LEVEL=off node --expose-gc --import tsx scripts/dynamic-scheduling/benchmark-queue-order.mjs --base <commit> --output <new.jsonl> [--timing short|steady|calibrated] [--baseline-control]",
++  "Usage: AGENT_LOG_LEVEL=off node --expose-gc --import tsx scripts/dynamic-scheduling/benchmark-queue-order.mjs --base <commit> --output <new.jsonl> [--timing short|steady] [--baseline-control]",
+@@ -38,2 +38,2 @@
+-  ["short", "steady", "calibrated"].includes(values.timing),
+-  "Timing must be short, steady or calibrated",
++  values.timing === "short" || values.timing === "steady",
++  "Timing must be short or steady",
+@@ -42,2 +42 @@
+-  values.timing === "short" ? [1, 8, 32, 128] : [1, 8, 16, 32, 64, 128];
+-const settleMs = values.timing === "calibrated" ? 50 : 0;
++  values.timing === "steady" ? [1, 8, 16, 32, 64, 128] : [1, 8, 32, 128];
+@@ -103 +102 @@
+-    `Host load exceeds the bounded CPU admission limit: ${JSON.stringify(row)}`,
++    "Host load exceeds the bounded CPU admission limit",
+@@ -109 +108 @@
+-    `Insufficient free resources: ${JSON.stringify(row)}`,
++    "Insufficient free resources",
+@@ -204,4 +203 @@
+-  if (mode === "refresh") {
+-    if (values.timing === "calibrated") return size < 16 ? 524288 : 131072;
+-    return 65536;
+-  }
++  if (mode === "refresh") return 65536;
+@@ -268 +263,0 @@
+-    settle_ms: settleMs,
+@@ -312,2 +306,0 @@
+-            if (settleMs)
+-              await new Promise((resolve) => setTimeout(resolve, settleMs));

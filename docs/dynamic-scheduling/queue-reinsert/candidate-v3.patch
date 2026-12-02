@@ -1,0 +1,74 @@
+--- a/apps/node-services/src/agent/runner-gateway/model-queue.ts
++++ b/apps/node-services/src/agent/runner-gateway/model-queue.ts
+@@ -146,0 +147,48 @@
++  }
++  return true;
++}
++
++// Bound validation and movement work; larger queues use the native sort.
++const MAX_INCREMENTAL_WAITERS = 32;
++
++function placeChangedWaiter(waiting: Waiter[], changed: Waiter): boolean {
++  if (waiting.length < 2) return true;
++  if (waiting.length > MAX_INCREMENTAL_WAITERS) return false;
++  const priority = changed.priority();
++  if (Number.isNaN(priority)) return false;
++  let previous: Waiter | undefined;
++  let previousPriority = 0;
++  let from = -1;
++  let to = 0;
++  for (let index = 0; index < waiting.length; index++) {
++    const current = waiting[index]!;
++    if (current === changed) {
++      from = index;
++      continue;
++    }
++    const value = current.priority();
++    // Validate before mutating: shared priorities and reentrant listeners can
++    // change other waiters, and NaN requires the original sort input.
++    if (
++      Number.isNaN(value) ||
++      (previous !== undefined &&
++        !(
++          previousPriority < value ||
++          (previousPriority === value && previous.seq <= current.seq)
++        ))
++    )
++      return false;
++    if (value < priority || (value === priority && current.seq < changed.seq))
++      to++;
++    previous = current;
++    previousPriority = value;
++  }
++  if (from >= 0 && from !== to) {
++    if (from < to) {
++      for (let index = from; index < to; index++)
++        waiting[index] = waiting[index + 1]!;
++    } else {
++      for (let index = from; index > to; index--)
++        waiting[index] = waiting[index - 1]!;
++    }
++    waiting[to] = changed;
+@@ -293,5 +341 @@
+-    // Re-ranking keeps the arrival order within the new priority.
+-    const unsubscribe =
+-      priority instanceof RunPriority
+-        ? priority.onChange(() => this.#drain(state, true))
+-        : undefined;
++    let unsubscribe: (() => void) | undefined;
+@@ -340,0 +385,3 @@
++        // Re-ranking keeps the arrival order within the new priority.
++        if (priority instanceof RunPriority)
++          unsubscribe = priority.onChange(() => this.#drain(state, waiter));
+@@ -343 +390 @@
+-        this.#drain(state, true);
++        this.#drain(state, waiter);
+@@ -521 +568 @@
+-  #drain(state: EndpointState, orderChanged = false): void {
++  #drain(state: EndpointState, changed?: Waiter): void {
+@@ -524 +571,4 @@
+-    if (orderChanged || !waitersAreOrdered(state.waiting))
++    const ordered = changed
++      ? placeChangedWaiter(state.waiting, changed)
++      : waitersAreOrdered(state.waiting);
++    if (!ordered)
