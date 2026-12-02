@@ -1,9 +1,15 @@
 # Contributing to the experimental scheduling fork
 
-For this fork, start with [the scheduling contribution guide](docs/fork/contributing.md),
+New here? Try the [model-free walkthrough](docs/fork/start-here.md) with Python
+before installing the full application. Small documentation fixes, boundary
+tests and reproducibility reports are welcome; no GPU is needed to get started.
+
+For this fork, read [the scheduling contribution guide](docs/fork/contributing.md),
 [CPU reproduction](docs/dynamic-scheduling/reproduce.md),
 [roadmap](ROADMAP.md) and [initial issue drafts](docs/fork/first-issues.md).
-Submit fork changes against `research/scheduling`. Upstream merge-queue and
+Submit fork changes against **`huihoudantuiren/linger:research/scheduling`**.
+Check the base repository on GitHub's comparison page so a fork contribution
+does not accidentally target upstream. Upstream merge-queue and
 release policies in the preserved guide below describe upstream operations;
 this fork does not claim those protections are already configured.
 

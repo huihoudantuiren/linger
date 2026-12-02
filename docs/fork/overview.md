@@ -57,6 +57,10 @@ flowchart LR
 
 ## Install and try it without a GPU
 
+For a lightweight first look, use [Start here](start-here.md). Planning a
+workload and checking published arithmetic require only Python 3.12+; the
+toolchain below is for development and production-queue simulation.
+
 Use Node **26.5.x**, pnpm **11.7.0** and Python **3.12+**. Go **1.26.5** is
 needed for TeamHub tests. The pinned versions live in `.node-version`,
 `package.json` and `apps/teamhub/go.mod`.

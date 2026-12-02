@@ -2,12 +2,13 @@
 
 ## Short introduction
 
-Linger — Experimental Scheduling Fork explores how a personal agent can prioritize
-urgent work while preserving native execution and recovery. It builds on
-SimplexAI's Linger. Current small-sample results show urgent-latency gains with
-ordinary-latency and throughput tradeoffs; there is no stable overall speedup.
-Contributions are welcome in correctness tests, reproducibility, fairness and
-measurement. Start with the CPU example and a bounded issue.
+Linger — Experimental Scheduling Fork explores how tools, model caches and task
+priority interact in personal-agent workloads. Built on SimplexAI's Linger, it
+offers configurable scenarios, model-free planning and traceable CPU experiments.
+Results include conditional gains, resource costs and latency regressions;
+stable full-application acceleration is not established. You can contribute
+tests, clearer instructions, reproducibility reports or research ideas without
+a GPU. Start with the [walkthrough](start-here.md) and a [small task](first-issues.md#start-with-a-small-change).
 
 This text is provided for the maintainer to share. No recruitment message,
 email, collaborator invitation or issue announcement is sent automatically.
@@ -20,14 +21,32 @@ Use `bug`, `enhancement`, `documentation`, `testing`, `scheduling`, `benchmark`,
 scope, acceptance criteria and an available reviewer. Do not label speculative
 algorithm redesign as a beginner task. Initial drafts are in [first-issues.md](first-issues.md).
 
+GitHub uses [contribution labels](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/encouraging-helpful-contributions-to-your-project-with-labels)
+to help people find approachable work. A label is useful only with a concrete
+problem, starting files, a verification command and a clear stopping point.
+The task briefs are not advertised as already-open Issues.
+
 ## Discussions
 
-An owner can enable Discussions in repository **Settings → General → Features**.
-Suggested categories: Q&A, Research ideas, Benchmark methodology and Show and tell.
+Use [fork Discussions](https://github.com/huihoudantuiren/linger/discussions) for
+questions and research ideas. Suggested categories are Q&A, Research ideas,
+Benchmark methodology and Show and tell; category customization is a maintainer
+choice, not a claim that all these categories already exist.
 Use Issues for reproducible defects and accepted bounded work. Keep speculative
 performance ideas in Discussions until an evaluation plan exists. Do not upload
-private traces or unlicensed model files. Enabling Discussions is optional; it
-is not automatically enabled by this preparation.
+private traces or unlicensed model files. Follow the
+[GitHub Discussions guide](https://docs.github.com/en/discussions/quickstart)
+when changing settings. No welcome post, recruitment announcement or invitation
+is published by this setup.
+
+## Welcoming a contribution
+
+Read a newcomer's reproduction before asking for a larger environment. Keep the
+initial change small, say which acceptance criterion is missing, and explain
+why an additional check is needed. Treat documentation and unsuccessful but
+well-measured experiments as contributions. Do not require a GPU result for a
+documentation or model-free test fix. Discuss the evidence and code, not the
+person. Review capacity and response times are not guaranteed.
 
 ## Invite a collaborator
 

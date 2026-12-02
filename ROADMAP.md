@@ -4,6 +4,30 @@ This is the roadmap for the scheduling fork of upstream Linger. Items are
 research questions or engineering tasks, not promises of performance gains.
 The current extension is experimental and has no stable overall speedup.
 
+## Available to explore today
+
+- Model-free JSON workload planning, with a readable task and resource-budget
+  preview. Start with the [walkthrough](docs/fork/start-here.md).
+- Optional dynamic priority, aging, deadlines and tool/cache history hints on
+  the existing queue, with the original safety and ownership boundaries.
+- Published CPU comparisons for cache pressure, returning Tasks, native cache
+  budgets and bounded prefill threads, including failed attempts and regressions.
+- CPU tests, contribution guides and a [revision-by-revision results history](README.md#changes-and-measured-improvements).
+
+## Next bounded contributions
+
+| Area                 | Concrete next step                                                                 | Evidence needed to call it done                                                       |
+| -------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| First-run experience | Verify the model-free commands on macOS and Windows                                | Exact OS/Python versions, outputs and failures; no claim of full application support. |
+| Input correctness    | Cover the 64 KiB workload-file boundary                                            | CPU tests for accepted/rejected boundary values without changing resource limits.     |
+| Evidence portability | Check a caller-selected public checksum manifest with Python                       | Missing/changed/path-escape cases fail; published bytes remain unchanged.             |
+| Fairness             | Measure the last Task's first response before favoring continuations more strongly | Equal-work comparisons with per-Task completion, unfinished work and resource cost.   |
+
+The [starter briefs](docs/fork/first-issues.md) identify files and acceptance
+criteria. Small documentation and test work can proceed independently. Policy
+changes need a comparison plan; additional cache or CPU capacity must remain
+visible in the resource budget. There are no promised completion dates.
+
 ## Make the research easier to reproduce
 
 - Portable, validated configuration for a single real-workflow qualification;
