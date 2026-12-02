@@ -21,6 +21,7 @@ Computer Session boundaries. Scheduling is disabled by default.
 - [Mixed-service cache tuning: paired CPU results, memory cost and priority tradeoffs](service-cache-tuning-results.md)
 - [Bounded prefill parallelism: same-cache CPU gains, compute cost and a scheduling counterexample](prefill-parallelism-results.md)
 - [Inspect published service results and regenerate the README figure without inference](inspect-results.md)
+- [ModelQueue ordering: CPU overhead improvements, small-queue regressions and rejected candidates](queue-order-results.md)
 - [CPU and optional real-workflow reproduction](reproduce.md)
 - [Published numeric data provenance](published-data/provenance.json)
 - [Fork attribution and contribution boundaries](../fork/provenance.md)

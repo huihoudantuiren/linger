@@ -68,6 +68,13 @@ python3 scripts/dynamic-scheduling/inspect-service-results.py --study prefill
 
 [Inspect cache-budget results, export JSON or regenerate the figure](docs/dynamic-scheduling/inspect-results.md).
 
+**Queue implementation update:** a separate CPU microbenchmark measured
+**19.40% / 42.94% less refresh time** with 32 / 128 waiting Tasks, and **12.03%
+less enqueue/drain time** for a 128-Task burst. Small queues can regress and
+process CPU cost can rise;
+these are microsecond-level queue costs, not inference or application speedups.
+[All conditions, rejected candidates and reproduction](docs/dynamic-scheduling/queue-order-results.md).
+
 ## Join in
 
 Useful contributions include a clearer instruction, a failing test, a reproducible
@@ -117,10 +124,19 @@ improvements without a valid performance comparison are identified explicitly.
 | [`97e646ec`](https://github.com/huihoudantuiren/linger/commit/97e646ec) | Add a revision-by-revision performance history with baselines, costs and evidence links.                                                    | Documentation improvement; no new experiment or performance gain.                                                                                                                                                                                                                                                                                                                                                                                      |
 | [`08373c1a`](https://github.com/huihoudantuiren/linger/commit/08373c1a) | Add a readable model-free workload preview, newcomer walkthrough and scoped contribution tasks.                                             | Engineering improvement: inspect planned work with Python alone. No new inference experiment or performance gain.                                                                                                                                                                                                                                                                                                                                      |
 
-This revision refreshes the visual README and adds a standard-library reader
+Commit [`65ef8e05`](https://github.com/huihoudantuiren/linger/commit/65ef8e05)
+refreshes the visual README and adds a standard-library reader
 for two published service studies, with checksum and table validation, JSON
 output and a regenerable results figure. **Engineering improvement only:**
 it adds no inference experiment or measured scheduling speedup.
+
+The current queue-order change skips redundant sorts while preserving live
+priority semantics. Compared with `366ef96a`, refresh time falls 19.40% / 42.94%
+at 32 / 128 waiters and 128-waiter burst time falls 12.03%, across seven CPU
+pairs per condition. The one-waiter burst regresses 18.19%; frequent priority
+changes show no consistent wall-time gain, and 128-waiter churn process CPU
+time rises 68.86%. Two rejected candidates and all cells remain
+in the [component report](docs/dynamic-scheduling/queue-order-results.md).
 
 The real CPU experiments use bounded, supplied workflows with the pinned
 Qwen3-0.6B model; they do not establish full-application or GPU speedups. Cache

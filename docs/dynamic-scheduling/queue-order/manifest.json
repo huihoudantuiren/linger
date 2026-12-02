@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-02",
+  "base_commit": "366ef96a450f2771979c2e2fba33daf261eab23b",
+  "selected_candidate": "v3",
+  "source_hash_convention": "SHA-256 of the compiled queue input with outer whitespace trimmed; harness hash uses exact file bytes",
+  "variants": {
+    "v1": {
+      "measured_cells": 168,
+      "warmup_cells": 48,
+      "source_sha256": {
+        "baseline": "37bdcf1d646668e007fe9f83746b5d9901baaf75c3fd513b64d16aac083492ae",
+        "candidate": "eb73208bf5d088907ad1f204d52f6c87676ee176bc0a7ec3868f85722606eb21"
+      },
+      "harness_sha256": "e3b296a2d9fee07044fdbbc6e9c4a8d20dd886337947abc5d16f3d7b3ade360b",
+      "adoption_status": "rejected: non-finite priority compatibility regression"
+    },
+    "v2": {
+      "measured_cells": 168,
+      "warmup_cells": 48,
+      "source_sha256": {
+        "baseline": "37bdcf1d646668e007fe9f83746b5d9901baaf75c3fd513b64d16aac083492ae",
+        "candidate": "1122ccb83a6f7ccf9010b668a5df828c1ca08be5abb90738ef366c6a86bb36da"
+      },
+      "harness_sha256": "e3b296a2d9fee07044fdbbc6e9c4a8d20dd886337947abc5d16f3d7b3ade360b",
+      "adoption_status": "rejected: 22.06% regression in 128-waiter priority churn"
+    },
+    "v3": {
+      "measured_cells": 168,
+      "warmup_cells": 48,
+      "source_sha256": {
+        "baseline": "37bdcf1d646668e007fe9f83746b5d9901baaf75c3fd513b64d16aac083492ae",
+        "candidate": "1184816c543f146e1b03dcafe5e60a3e7321b871324fc6574c232f01003feb6f"
+      },
+      "harness_sha256": "e3b296a2d9fee07044fdbbc6e9c4a8d20dd886337947abc5d16f3d7b3ade360b",
+      "adoption_status": "meets the amended component criterion; small-queue regressions remain reported"
+    }
+  },
+  "total_measured_cells": 504,
+  "total_excluded_warmup_cells": 144,
+  "final_resources": {
+    "load_1m": {
+      "min": 1.54,
+      "max": 1.91
+    },
+    "available_memory_gib": {
+      "min": 440.62904357910156,
+      "max": 441.4827766418457
+    },
+    "root_free_gib": {
+      "min": 3.4654502868652344,
+      "max": 3.4655418395996094
+    },
+    "work_free_gib": {
+      "min": 844.334114074707,
+      "max": 844.3350067138672
+    },
+    "rss_mib": {
+      "min": 197.21484375,
+      "max": 248.96484375
+    }
+  },
+  "model_inference_calls": 0,
+  "scope": "Shared-host CPU microbenchmark, not model throughput or application latency"
+}

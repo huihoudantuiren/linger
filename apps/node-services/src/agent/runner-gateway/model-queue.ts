@@ -127,6 +127,27 @@ interface Waiter {
   readonly onAbort: () => void;
 }
 
+function waitersAreOrdered(waiting: readonly Waiter[]): boolean {
+  if (waiting.length < 2) return true;
+  let previous = waiting[0]!;
+  let previousPriority = previous.priority();
+  for (let index = 1; index < waiting.length; index++) {
+    const current = waiting[index]!;
+    const priority = current.priority();
+    // NaN cannot prove an ordered pair; retain the legacy full-sort behavior.
+    if (
+      !(
+        previousPriority < priority ||
+        (previousPriority === priority && previous.seq <= current.seq)
+      )
+    )
+      return false;
+    previous = current;
+    previousPriority = priority;
+  }
+  return true;
+}
+
 interface EndpointState {
   readonly key: string;
   readonly endpoint: ModelEndpoint;
@@ -272,7 +293,7 @@ export class ModelQueue {
     // Re-ranking keeps the arrival order within the new priority.
     const unsubscribe =
       priority instanceof RunPriority
-        ? priority.onChange(() => this.#drain(state))
+        ? priority.onChange(() => this.#drain(state, true))
         : undefined;
     const value = () =>
       priority instanceof RunPriority ? priority.value : priority;
@@ -319,7 +340,7 @@ export class ModelQueue {
         };
         state.waiting.push(waiter);
         signal.addEventListener("abort", onAbort, { once: true });
-        this.#drain(state);
+        this.#drain(state, true);
       });
     } finally {
       clearTimeout(stall);
@@ -497,8 +518,13 @@ export class ModelQueue {
     };
   }
 
-  #drain(state: EndpointState): void {
-    state.waiting.sort((a, b) => a.priority() - b.priority() || a.seq - b.seq);
+  #drain(state: EndpointState, orderChanged = false): void {
+    // Releases and capacity refreshes usually retain order. Read live priorities
+    // because raise listeners can reenter before the queue's change listener.
+    if (orderChanged || !waitersAreOrdered(state.waiting))
+      state.waiting.sort(
+        (a, b) => a.priority() - b.priority() || a.seq - b.seq,
+      );
     const limit = this.#limit(state.key, state.endpoint);
     const now = this.now();
     const backgroundOnly =

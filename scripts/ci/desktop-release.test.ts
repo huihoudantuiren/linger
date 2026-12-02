@@ -25,7 +25,13 @@ const temporary: string[] = [];
 function run(args: string[], env: Record<string, string> = {}, file = script) {
   const result = spawnSync("bash", [file, ...args], {
     encoding: "utf8",
-    env: { PATH: process.env.PATH ?? "", HOME: tmpdir(), ...env },
+    env: {
+      PATH: process.env.PATH ?? "",
+      HOME: tmpdir(),
+      // Keep shell mktemp files on the same scratch disk as the test fixtures.
+      TMPDIR: tmpdir(),
+      ...env,
+    },
   });
   return {
     status: result.status,
