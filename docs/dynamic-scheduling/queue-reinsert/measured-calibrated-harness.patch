@@ -1,0 +1,8 @@
+--- a/scripts/dynamic-scheduling/benchmark-queue-order.mjs
++++ b/scripts/dynamic-scheduling/benchmark-queue-order.mjs
+@@ -103 +103 @@
+-    `Host load exceeds the bounded CPU admission limit: ${JSON.stringify(row)}`,
++    "Host load exceeds the bounded CPU admission limit",
+@@ -109 +109 @@
+-    `Insufficient free resources: ${JSON.stringify(row)}`,
++    "Insufficient free resources",

@@ -130,13 +130,22 @@ for two published service studies, with checksum and table validation, JSON
 output and a regenerable results figure. **Engineering improvement only:**
 it adds no inference experiment or measured scheduling speedup.
 
-The current queue-order change skips redundant sorts while preserving live
+Commit [`360e5007`](https://github.com/huihoudantuiren/linger/commit/360e5007)
+skips redundant queue sorts while preserving live
 priority semantics. Compared with `366ef96a`, refresh time falls 19.40% / 42.94%
 at 32 / 128 waiters and 128-waiter burst time falls 12.03%, across seven CPU
 pairs per condition. The one-waiter burst regresses 18.19%; frequent priority
 changes show no consistent wall-time gain, and 128-waiter churn process CPU
 time rises 68.86%. Two rejected candidates and all cells remain
 in the [component report](docs/dynamic-scheduling/queue-order-results.md).
+
+A [follow-up investigation](docs/dynamic-scheduling/queue-reinsert-results.md)
+rejected two incremental-reordering candidates: small-queue gains came with
+large-queue CPU regressions, and same-source controls exceeded the declared
+CPU-repeatability bound. **No new runtime speedup was accepted.** This follow-up
+adds boundary regression tests, explicit benchmark controls and a result reader
+that rejects incomplete or incompatible evidence; the production queue remains
+unchanged. All rejected and interrupted runs are retained.
 
 The real CPU experiments use bounded, supplied workflows with the pinned
 Qwen3-0.6B model; they do not establish full-application or GPU speedups. Cache
