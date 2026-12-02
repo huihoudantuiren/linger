@@ -19,6 +19,7 @@ Computer Session boundaries. Scheduling is disabled by default.
 - [Configurable persistent service: mixed arrivals, priorities, tools and cache reuse in one workload](service-scenario.md)
 - [Mixed-scenario qualification: complete calls, output mismatch and no valid performance pair](service-scenario-qualification.md)
 - [Mixed-service cache tuning: paired CPU results, memory cost and priority tradeoffs](service-cache-tuning-results.md)
+- [Bounded prefill parallelism: same-cache CPU gains, compute cost and a scheduling counterexample](prefill-parallelism-results.md)
 - [CPU and optional real-workflow reproduction](reproduce.md)
 - [Published numeric data provenance](published-data/provenance.json)
 - [Fork attribution and contribution boundaries](../fork/provenance.md)

@@ -23,13 +23,15 @@ def main():
     parser.add_argument("--max-cells", type=int, default=6)
     parser.add_argument("--flash-attn", choices=("auto", "off"), default="auto",
                         help="same owned CPU attention setting in both arms; recorded in the plan")
+    parser.add_argument("--prefill-threads", type=int, choices=(1, 2), default=1,
+                        help="owned CPU prompt-processing threads; decoding remains single-threaded")
     for name in ("server", "model", "node", "temp-parent"):
         parser.add_argument("--" + name, type=Path)
     args = parser.parse_args()
     workload = service.workloads.read(args.config)
     cells = service.workloads.cells(workload, args.phase, args.rounds)
     plan = {"version": 1, "phase": args.phase, "workload": workload,
-            "backend_settings": {"flash_attn": args.flash_attn},
+            "backend_settings": {"flash_attn": args.flash_attn, "prefill_threads": args.prefill_threads},
             "workload_sha256": service.workloads.digest(workload),
             "config_file_sha256": service.kv.digest(args.config),
             "cells": cells, "planned": len(cells), **service.workloads.budget(workload)}

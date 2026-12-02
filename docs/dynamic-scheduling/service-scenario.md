@@ -55,6 +55,13 @@ The setting is recorded in plans and trials, checked by the analyzer and must
 stay fixed on resume. It is not a general determinism guarantee: generated
 outputs must still agree. Do not pool observations across attention settings.
 
+`--prefill-threads 1` is the default. `--prefill-threads 2` opts into at most
+two CPU compute threads for prompt processing; decoding stays on one thread,
+one model request remains active and GPU use stays disabled. This setting is
+also frozen in the plan and validated against every trial. Compare thread
+budgets in separately declared experiments, accounting for the extra CPU
+resource rather than attributing its speedup to the scheduling algorithm.
+
 ## Configuration contract
 
 Every field is explicit. Unknown, missing or duplicate JSON fields are rejected,
@@ -96,7 +103,7 @@ endpoint can be supplied through this configuration.
 
 Install repository dependencies and use the pinned CPU engine/model artifacts
 from [KV reproduction](kv-offload-and-warmup.md#evidence-and-reproduction).
-The server remains single-threaded and GPU use is disabled. Replace the example
+The default server uses one compute thread and GPU use is disabled. Replace the example
 paths with artifacts and a short, private temporary directory you own.
 
 ```bash
@@ -148,6 +155,11 @@ runtime storage.
   actual generated tokens and tool effects must match across paired arms and
   rounds. A generation mismatch fails qualification instead of becoming an
   apparent speedup.
+- New trials retain model-process user plus system CPU tick counters at the
+  service boundary. CPU seconds exclude startup and fixture tokenization;
+  CPU seconds divided by makespan seconds measures mean core usage. This
+  excludes the driver, queue, tools and other services. Historical records
+  without CPU counters remain valid, with no invented CPU measurement.
 - Single-turn Tasks are supported. If there are no continuations, the
   continuation hit fraction is absent; a percentage ratio with a zero baseline
   is undefined and exported as empty/null, never a fabricated zero-percent gain.

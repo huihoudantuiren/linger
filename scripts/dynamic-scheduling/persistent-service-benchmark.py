@@ -57,6 +57,12 @@ def resource_snapshot(directory):
     return result
 
 
+def process_cpu_ticks(pid):
+    # The comm field can contain spaces and parentheses; fields after it are numeric.
+    fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+    return int(fields[11]) + int(fields[12])
+
+
 def legacy_workload(scenario):
     config = settings(scenario)
     return {"version": 1, "name": scenario, "cache_ram_mib": config["cache_ram_mib"],
@@ -121,7 +127,8 @@ def run_trial(args, cell, expected, workload=None):
                               else settings(cell["scenario"])))
     if configured:
         row.update(workload=workload, workload_sha256=workloads.digest(workload))
-        row["backend_settings"] = {"flash_attn": getattr(args, "flash_attn", "auto")}
+        row["backend_settings"] = {"flash_attn": getattr(args, "flash_attn", "auto"),
+                                   "prefill_threads": getattr(args, "prefill_threads", 1)}
     server = queue = None
     generation = {}
     effects = {}
@@ -176,6 +183,7 @@ def run_trial(args, cell, expected, workload=None):
             ready = {}
             finished = {}
             first_response = {}
+            cpu_start_ticks = process_cpu_ticks(server.process.pid)
             sequence_start = time.perf_counter()
             not_arrived = list(definitions.values())
             row["arrival_admitted_ms"] = {}
@@ -273,6 +281,9 @@ def run_trial(args, cell, expected, workload=None):
                                   f"{id_}-{turn}"), event, began, tokens)
                     time.sleep(0.002)
             ended = time.perf_counter()
+            row["server_cpu_ticks"] = {"start": cpu_start_ticks,
+                "end": process_cpu_ticks(server.process.pid),
+                "ticks_per_second": os.sysconf("SC_CLK_TCK")}
             queue.write({"type": "close"})
             if queue.read()["type"] != "done" or queue.process.wait(timeout=5) != 0:
                 raise ValueError("persistent queue cleanup failed")

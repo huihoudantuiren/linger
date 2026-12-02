@@ -1,0 +1,746 @@
+{
+  "date": "2026-12-02",
+  "base_commit": "560cde02e8d494d7108fa89dc32bc042c410f02a",
+  "scope": "same-cache prefill thread budget and unchanged runtime policy factorial comparison",
+  "phase_counts": {
+    "qualification": {
+      "planned": 4,
+      "passed": 4,
+      "failed": 0,
+      "not_run": 0,
+      "inference_calls_attempted": 48
+    },
+    "measured": {
+      "planned": 12,
+      "passed": 12,
+      "failed": 0,
+      "not_run": 0,
+      "inference_calls_attempted": 144
+    }
+  },
+  "all_inference_calls": 192,
+  "generated_tokens": 336,
+  "tools_completed": 128,
+  "flash_attn": "off",
+  "native_cache_mib": 128,
+  "decode_threads": 1,
+  "prefill_threads_compared": [1, 2],
+  "model": {
+    "repository": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF",
+    "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+    "artifact": "Qwen3-0.6B-Q8_0.gguf",
+    "bytes": 639446688,
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "license": "Apache-2.0"
+  },
+  "backend": {
+    "repository": "https://github.com/ggml-org/llama.cpp",
+    "release_tag": "b12774",
+    "reported_build": "1.1.0-dev build 12774 (171527522)",
+    "artifact": "llama-b12774-bin-ubuntu-x64.tar.gz",
+    "artifact_bytes": 23454685,
+    "artifact_sha256": "ab5837cca2317cfb7ecb5f85b550934e7355cd9df74cdde6e106581457034dbb",
+    "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+    "license": "MIT"
+  },
+  "host": {
+    "cpu": "2 x Intel Xeon Gold 5220R",
+    "physical_cores": 48,
+    "logical_cpus": 96,
+    "ram_gib_approx": 503,
+    "os": "Ubuntu 24.04.2",
+    "python": "3.12.8"
+  },
+  "source_sha256": {
+    "scripts/dynamic-scheduling/persistent-service-benchmark.py": "46c8372def7be04f06d6c5b4b739cd981b2d3243f329cfc0e571eb937a5925f3",
+    "scripts/dynamic-scheduling/service-workload.py": "876d67503a3ba407c8746cd21bc40be8a927d2edcaf5ed078d48ba6ece0a3fb7",
+    "scripts/dynamic-scheduling/persistent-service-queue.ts": "57b7c4dad6e356e11ec1cfae37e4fc647e4e11f3cd622caf22477fed85198962",
+    "docs/dynamic-scheduling/persistent-service-protocol.md": "e10a74e329a0b08c0fb40896912a33df66cb82f579b51dea4006eac66ddf779e",
+    "docs/dynamic-scheduling/persistent-service-amendment.md": "b1bdf71c87c5543c8b7e992d4babeabfae72bf785af1f255208b48ff9ba97817",
+    "scripts/dynamic-scheduling/cache-priority-benchmark.py": "5e7875d8307f7b85fd4fa9c1928c50360710c36eb45572a59632825c9a21ed82",
+    "scripts/dynamic-scheduling/kv-offload-benchmark.py": "aab241745f7247a1f6661548a92b18c8ed3565c011ef4436a4960299e384c97c",
+    "apps/node-services/src/model-tasks.ts": "2add361e82928a25a1f117274502c3536066c63b201920d917843ee00a2aa8b2",
+    "apps/node-services/src/agent/dynamic-scheduling/configuration.ts": "965c920e7ace53ef7264ed312ad37dbe1384b637f72355cff98957d4439733e3",
+    "apps/node-services/src/agent/dynamic-scheduling/policy.ts": "3919a6fd9f5a878f394fbfce05ec80d03a9e2e37f9ea847916440fd60413c205",
+    "apps/node-services/src/agent/dynamic-scheduling/resources.ts": "1ff111c2d287dc5cfb5dfc95699268e5aa9fd19ca12e08abb1591ab99626929b",
+    "apps/node-services/src/agent/dynamic-scheduling/runtime-priority.ts": "84199708360094e3e550a4c48e775f11143ebdf158894dd3180f0c3d3e75ecf2",
+    "apps/node-services/src/agent/dynamic-scheduling/watch.ts": "a25b0d5f2152f400c4f20d7b99e3a32a85d2004dd3c28af63e0f7fc503d9006f",
+    "apps/node-services/src/agent/runner-gateway/model-queue.ts": "4260f581bbc8d978944155b9b5057733ef6f2db9ef5fcc0fe6263d592e95a5ef",
+    "scripts/dynamic-scheduling/service-scenario.py": "6823b6b349fb34bb7b3c8d932d68fce0f0015140613a41b6643c8384134b2719",
+    "scripts/dynamic-scheduling/summarize-persistent-service.py": "5d9cc0634b9b136ba1dd19643fa3138e0a393cdeddbbe0f95a7041bc93cf8a74",
+    "scripts/dynamic-scheduling/scenarios/personal-agent-mixed-128m.json": "52df62e620d7e6ff3c1dd0250699b5be3d8fcb5dfb9c27140de74b021caa1bb0",
+    "docs/dynamic-scheduling/service-scenario.md": "913791875aaa1d87ac0704e94a37c4b4def101b2068b7145c0ac76e85b4acb5d",
+    "docs/dynamic-scheduling/prefill-parallelism-protocol.md": "039a7a4b2399efd6d0e3d3edffa00374ce98db5bd71fae56cab08964edb73d72"
+  },
+  "phase_manifests": {
+    "qualification-1": {
+      "phase": "qualification",
+      "planned": 2,
+      "passed": 2,
+      "failed": 0,
+      "not_run": 0,
+      "inference_calls_attempted": 24,
+      "plan_sha256": "4df8aa542114be5fab298c745e3aa2bd7fb0e1ba34c5e4ebed386626e98b8c99",
+      "source_sha256": {
+        "scripts/dynamic-scheduling/service-scenario.py": "6823b6b349fb34bb7b3c8d932d68fce0f0015140613a41b6643c8384134b2719",
+        "scripts/dynamic-scheduling/persistent-service-benchmark.py": "46c8372def7be04f06d6c5b4b739cd981b2d3243f329cfc0e571eb937a5925f3",
+        "scripts/dynamic-scheduling/service-workload.py": "876d67503a3ba407c8746cd21bc40be8a927d2edcaf5ed078d48ba6ece0a3fb7",
+        "scripts/dynamic-scheduling/persistent-service-queue.ts": "57b7c4dad6e356e11ec1cfae37e4fc647e4e11f3cd622caf22477fed85198962",
+        "docs/dynamic-scheduling/persistent-service-protocol.md": "e10a74e329a0b08c0fb40896912a33df66cb82f579b51dea4006eac66ddf779e",
+        "docs/dynamic-scheduling/persistent-service-amendment.md": "b1bdf71c87c5543c8b7e992d4babeabfae72bf785af1f255208b48ff9ba97817",
+        "scripts/dynamic-scheduling/cache-priority-benchmark.py": "5e7875d8307f7b85fd4fa9c1928c50360710c36eb45572a59632825c9a21ed82",
+        "scripts/dynamic-scheduling/kv-offload-benchmark.py": "aab241745f7247a1f6661548a92b18c8ed3565c011ef4436a4960299e384c97c",
+        "apps/node-services/src/model-tasks.ts": "2add361e82928a25a1f117274502c3536066c63b201920d917843ee00a2aa8b2",
+        "apps/node-services/src/agent/dynamic-scheduling/configuration.ts": "965c920e7ace53ef7264ed312ad37dbe1384b637f72355cff98957d4439733e3",
+        "apps/node-services/src/agent/dynamic-scheduling/policy.ts": "3919a6fd9f5a878f394fbfce05ec80d03a9e2e37f9ea847916440fd60413c205",
+        "apps/node-services/src/agent/dynamic-scheduling/resources.ts": "1ff111c2d287dc5cfb5dfc95699268e5aa9fd19ca12e08abb1591ab99626929b",
+        "apps/node-services/src/agent/dynamic-scheduling/runtime-priority.ts": "84199708360094e3e550a4c48e775f11143ebdf158894dd3180f0c3d3e75ecf2",
+        "apps/node-services/src/agent/dynamic-scheduling/watch.ts": "a25b0d5f2152f400c4f20d7b99e3a32a85d2004dd3c28af63e0f7fc503d9006f",
+        "apps/node-services/src/agent/runner-gateway/model-queue.ts": "4260f581bbc8d978944155b9b5057733ef6f2db9ef5fcc0fe6263d592e95a5ef",
+        "docs/dynamic-scheduling/service-scenario.md": "913791875aaa1d87ac0704e94a37c4b4def101b2068b7145c0ac76e85b4acb5d"
+      },
+      "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+      "raw_sha256": {
+        "r0-personal-agent-mixed-128m-baseline/trial.json": "a4221091da07b856be8799b1a3a25d5c7bbb58d4f4ecb7d17fbc8eb72a538018",
+        "r0-personal-agent-mixed-128m-baseline/requests.json": "a073a5bed58f70c8748139967e703265e203c42d08dcc42726d903e677080f60",
+        "r0-personal-agent-mixed-128m-baseline/queue-events.json": "7ea6898bda2658f55aaad47fbba7d2c888a26693da001333d5c83f270887dc06",
+        "r0-personal-agent-mixed-128m-baseline/server.log": "081a337440d6ba64870249c6fdcdd5e0af514c1b8b609f70f2124cff02ae9b4f",
+        "r0-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r0-personal-agent-mixed-128m-runtime/trial.json": "54a44a29104cc7c38f299653043ab54a7b34cf0bd562d1d189eed43a903f3c8e",
+        "r0-personal-agent-mixed-128m-runtime/requests.json": "87fa75fba631d2471e7064c8a6c286f8318035874229416fcc31fa9b532bcb02",
+        "r0-personal-agent-mixed-128m-runtime/queue-events.json": "b7d0f11e87bf2cdedad35807f944508fb76f710fa8279e41763ad5b28f8cd5c1",
+        "r0-personal-agent-mixed-128m-runtime/server.log": "56fd58a47b01f385c31b2f8fdd22e61575dd621c3585143f692ce57d17873b0c",
+        "r0-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "analysis_sha256": "5d9cc0634b9b136ba1dd19643fa3138e0a393cdeddbbe0f95a7041bc93cf8a74",
+      "scope": "configurable supplied workflow, persistent production queue, real owned CPU inference",
+      "workload": {
+        "version": 1,
+        "name": "personal-agent-mixed-128m",
+        "cache_ram_mib": 128,
+        "shared_prefix_tokens": 64,
+        "tool_workers": 4,
+        "tasks": [
+          {
+            "id": "mail-digest",
+            "arrival_ms": 0,
+            "base_priority": 40,
+            "private_tokens": 192,
+            "turns": 4,
+            "output_tokens": 2,
+            "tool_delays_ms": [20, 2000, 100],
+            "prefix_mode": "stable"
+          },
+          {
+            "id": "calendar",
+            "arrival_ms": 1000,
+            "base_priority": 50,
+            "private_tokens": 128,
+            "turns": 3,
+            "output_tokens": 2,
+            "tool_delays_ms": [1500, 20],
+            "prefix_mode": "stable"
+          },
+          {
+            "id": "document-index",
+            "arrival_ms": 2500,
+            "base_priority": 40,
+            "private_tokens": 256,
+            "turns": 3,
+            "output_tokens": 1,
+            "tool_delays_ms": [20, 500],
+            "prefix_mode": "rotating"
+          },
+          {
+            "id": "follow-up",
+            "arrival_ms": 8000,
+            "base_priority": 70,
+            "private_tokens": 96,
+            "turns": 2,
+            "output_tokens": 2,
+            "tool_delays_ms": [100],
+            "prefix_mode": "stable"
+          }
+        ]
+      },
+      "workload_sha256": "950f377684d9288a9d449eea473be9705164a1855646fe8a2c407ba5702a9663",
+      "config_file_sha256": "52df62e620d7e6ff3c1dd0250699b5be3d8fcb5dfb9c27140de74b021caa1bb0",
+      "tasks_per_cell": 4,
+      "requests_per_cell": 12,
+      "tools_per_cell": 8,
+      "generated_token_cap_per_cell": 21,
+      "last_scheduled_arrival_ms": 8000,
+      "backend_settings": {
+        "flash_attn": "off",
+        "prefill_threads": 1
+      }
+    },
+    "qualification-2": {
+      "phase": "qualification",
+      "planned": 2,
+      "passed": 2,
+      "failed": 0,
+      "not_run": 0,
+      "inference_calls_attempted": 24,
+      "plan_sha256": "f26ce604bc30655ad050cfbc6c106975bf27afeac78053ad936d206efb4765f7",
+      "source_sha256": {
+        "scripts/dynamic-scheduling/service-scenario.py": "6823b6b349fb34bb7b3c8d932d68fce0f0015140613a41b6643c8384134b2719",
+        "scripts/dynamic-scheduling/persistent-service-benchmark.py": "46c8372def7be04f06d6c5b4b739cd981b2d3243f329cfc0e571eb937a5925f3",
+        "scripts/dynamic-scheduling/service-workload.py": "876d67503a3ba407c8746cd21bc40be8a927d2edcaf5ed078d48ba6ece0a3fb7",
+        "scripts/dynamic-scheduling/persistent-service-queue.ts": "57b7c4dad6e356e11ec1cfae37e4fc647e4e11f3cd622caf22477fed85198962",
+        "docs/dynamic-scheduling/persistent-service-protocol.md": "e10a74e329a0b08c0fb40896912a33df66cb82f579b51dea4006eac66ddf779e",
+        "docs/dynamic-scheduling/persistent-service-amendment.md": "b1bdf71c87c5543c8b7e992d4babeabfae72bf785af1f255208b48ff9ba97817",
+        "scripts/dynamic-scheduling/cache-priority-benchmark.py": "5e7875d8307f7b85fd4fa9c1928c50360710c36eb45572a59632825c9a21ed82",
+        "scripts/dynamic-scheduling/kv-offload-benchmark.py": "aab241745f7247a1f6661548a92b18c8ed3565c011ef4436a4960299e384c97c",
+        "apps/node-services/src/model-tasks.ts": "2add361e82928a25a1f117274502c3536066c63b201920d917843ee00a2aa8b2",
+        "apps/node-services/src/agent/dynamic-scheduling/configuration.ts": "965c920e7ace53ef7264ed312ad37dbe1384b637f72355cff98957d4439733e3",
+        "apps/node-services/src/agent/dynamic-scheduling/policy.ts": "3919a6fd9f5a878f394fbfce05ec80d03a9e2e37f9ea847916440fd60413c205",
+        "apps/node-services/src/agent/dynamic-scheduling/resources.ts": "1ff111c2d287dc5cfb5dfc95699268e5aa9fd19ca12e08abb1591ab99626929b",
+        "apps/node-services/src/agent/dynamic-scheduling/runtime-priority.ts": "84199708360094e3e550a4c48e775f11143ebdf158894dd3180f0c3d3e75ecf2",
+        "apps/node-services/src/agent/dynamic-scheduling/watch.ts": "a25b0d5f2152f400c4f20d7b99e3a32a85d2004dd3c28af63e0f7fc503d9006f",
+        "apps/node-services/src/agent/runner-gateway/model-queue.ts": "4260f581bbc8d978944155b9b5057733ef6f2db9ef5fcc0fe6263d592e95a5ef",
+        "docs/dynamic-scheduling/service-scenario.md": "913791875aaa1d87ac0704e94a37c4b4def101b2068b7145c0ac76e85b4acb5d"
+      },
+      "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+      "raw_sha256": {
+        "r0-personal-agent-mixed-128m-baseline/trial.json": "6a2fc40b51aeebd825ceae32b6cb8a833ab313703d5cbda7d3d9b302c3085c02",
+        "r0-personal-agent-mixed-128m-baseline/requests.json": "4d78c262375e2776a7f1da7a0f6a2d3152abadb17b31b0b9140599f4b4f3c98f",
+        "r0-personal-agent-mixed-128m-baseline/queue-events.json": "f028cbb7774d0dcaf47196fd8c9c9a9af64da3579e05db92c08b06554caeb42f",
+        "r0-personal-agent-mixed-128m-baseline/server.log": "794df58c223225027b4e1b15c7b8c561e569ce2925597239a9be3457b56db610",
+        "r0-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r0-personal-agent-mixed-128m-runtime/trial.json": "fcb8ae6b0fd6e8186ab08bdbccb2797e1c890b42126ee937d816bd0e76c2a549",
+        "r0-personal-agent-mixed-128m-runtime/requests.json": "3da1e198ed4035cd7449c059cc8720c1ba3896ed4c6fbc608e4664ba96152611",
+        "r0-personal-agent-mixed-128m-runtime/queue-events.json": "58dcdd3b1dfd87f8834076503e9048612d56dc49c8528578668343d480d44f3e",
+        "r0-personal-agent-mixed-128m-runtime/server.log": "68f7eb92dc2a715f388dad5b6cc22674a3d13e48246710edf59eb0cf485cdfc9",
+        "r0-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "analysis_sha256": "5d9cc0634b9b136ba1dd19643fa3138e0a393cdeddbbe0f95a7041bc93cf8a74",
+      "scope": "configurable supplied workflow, persistent production queue, real owned CPU inference",
+      "workload": {
+        "version": 1,
+        "name": "personal-agent-mixed-128m",
+        "cache_ram_mib": 128,
+        "shared_prefix_tokens": 64,
+        "tool_workers": 4,
+        "tasks": [
+          {
+            "id": "mail-digest",
+            "arrival_ms": 0,
+            "base_priority": 40,
+            "private_tokens": 192,
+            "turns": 4,
+            "output_tokens": 2,
+            "tool_delays_ms": [20, 2000, 100],
+            "prefix_mode": "stable"
+          },
+          {
+            "id": "calendar",
+            "arrival_ms": 1000,
+            "base_priority": 50,
+            "private_tokens": 128,
+            "turns": 3,
+            "output_tokens": 2,
+            "tool_delays_ms": [1500, 20],
+            "prefix_mode": "stable"
+          },
+          {
+            "id": "document-index",
+            "arrival_ms": 2500,
+            "base_priority": 40,
+            "private_tokens": 256,
+            "turns": 3,
+            "output_tokens": 1,
+            "tool_delays_ms": [20, 500],
+            "prefix_mode": "rotating"
+          },
+          {
+            "id": "follow-up",
+            "arrival_ms": 8000,
+            "base_priority": 70,
+            "private_tokens": 96,
+            "turns": 2,
+            "output_tokens": 2,
+            "tool_delays_ms": [100],
+            "prefix_mode": "stable"
+          }
+        ]
+      },
+      "workload_sha256": "950f377684d9288a9d449eea473be9705164a1855646fe8a2c407ba5702a9663",
+      "config_file_sha256": "52df62e620d7e6ff3c1dd0250699b5be3d8fcb5dfb9c27140de74b021caa1bb0",
+      "tasks_per_cell": 4,
+      "requests_per_cell": 12,
+      "tools_per_cell": 8,
+      "generated_token_cap_per_cell": 21,
+      "last_scheduled_arrival_ms": 8000,
+      "backend_settings": {
+        "flash_attn": "off",
+        "prefill_threads": 2
+      }
+    },
+    "measured-1": {
+      "phase": "measured",
+      "planned": 6,
+      "passed": 6,
+      "failed": 0,
+      "not_run": 0,
+      "inference_calls_attempted": 72,
+      "plan_sha256": "70cc61c122dcee44eac5bc840dc91324d6a495225c59c81ce0b9462a070dcdc3",
+      "source_sha256": {
+        "scripts/dynamic-scheduling/service-scenario.py": "6823b6b349fb34bb7b3c8d932d68fce0f0015140613a41b6643c8384134b2719",
+        "scripts/dynamic-scheduling/persistent-service-benchmark.py": "46c8372def7be04f06d6c5b4b739cd981b2d3243f329cfc0e571eb937a5925f3",
+        "scripts/dynamic-scheduling/service-workload.py": "876d67503a3ba407c8746cd21bc40be8a927d2edcaf5ed078d48ba6ece0a3fb7",
+        "scripts/dynamic-scheduling/persistent-service-queue.ts": "57b7c4dad6e356e11ec1cfae37e4fc647e4e11f3cd622caf22477fed85198962",
+        "docs/dynamic-scheduling/persistent-service-protocol.md": "e10a74e329a0b08c0fb40896912a33df66cb82f579b51dea4006eac66ddf779e",
+        "docs/dynamic-scheduling/persistent-service-amendment.md": "b1bdf71c87c5543c8b7e992d4babeabfae72bf785af1f255208b48ff9ba97817",
+        "scripts/dynamic-scheduling/cache-priority-benchmark.py": "5e7875d8307f7b85fd4fa9c1928c50360710c36eb45572a59632825c9a21ed82",
+        "scripts/dynamic-scheduling/kv-offload-benchmark.py": "aab241745f7247a1f6661548a92b18c8ed3565c011ef4436a4960299e384c97c",
+        "apps/node-services/src/model-tasks.ts": "2add361e82928a25a1f117274502c3536066c63b201920d917843ee00a2aa8b2",
+        "apps/node-services/src/agent/dynamic-scheduling/configuration.ts": "965c920e7ace53ef7264ed312ad37dbe1384b637f72355cff98957d4439733e3",
+        "apps/node-services/src/agent/dynamic-scheduling/policy.ts": "3919a6fd9f5a878f394fbfce05ec80d03a9e2e37f9ea847916440fd60413c205",
+        "apps/node-services/src/agent/dynamic-scheduling/resources.ts": "1ff111c2d287dc5cfb5dfc95699268e5aa9fd19ca12e08abb1591ab99626929b",
+        "apps/node-services/src/agent/dynamic-scheduling/runtime-priority.ts": "84199708360094e3e550a4c48e775f11143ebdf158894dd3180f0c3d3e75ecf2",
+        "apps/node-services/src/agent/dynamic-scheduling/watch.ts": "a25b0d5f2152f400c4f20d7b99e3a32a85d2004dd3c28af63e0f7fc503d9006f",
+        "apps/node-services/src/agent/runner-gateway/model-queue.ts": "4260f581bbc8d978944155b9b5057733ef6f2db9ef5fcc0fe6263d592e95a5ef",
+        "docs/dynamic-scheduling/service-scenario.md": "913791875aaa1d87ac0704e94a37c4b4def101b2068b7145c0ac76e85b4acb5d"
+      },
+      "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+      "raw_sha256": {
+        "r0-personal-agent-mixed-128m-baseline/trial.json": "96d1edc6cd2dc9f72faf5049f72b833a063e32ed8276319af68cc0061c91115b",
+        "r0-personal-agent-mixed-128m-baseline/requests.json": "c1f724b0b25f9bd1662da52d329aa6063617b403e31c041771f252b1e26f1a25",
+        "r0-personal-agent-mixed-128m-baseline/queue-events.json": "0ed46643c9577529ecadfe26968683554f26195316a9263193af23578b34bb1c",
+        "r0-personal-agent-mixed-128m-baseline/server.log": "8836ca09ec7bbeb4dbff89fd5f0ece38cf607eb0ff1f4aed2147896fb13bcef5",
+        "r0-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r0-personal-agent-mixed-128m-runtime/trial.json": "9c642ba7c46c40014e72091ec0725643d03588d70be8df99361e0d18702228ca",
+        "r0-personal-agent-mixed-128m-runtime/requests.json": "359dc9bb4d3bee73b5f1f49c07578266fb138f45abc4c1af527d5aabab1ad3d4",
+        "r0-personal-agent-mixed-128m-runtime/queue-events.json": "4388aeae7cfb7a38314a53bcc3cc93b26fedeafe233893c022ac5b06906d0f7e",
+        "r0-personal-agent-mixed-128m-runtime/server.log": "728eb69d12b3c9800c450ee726ce8eeb40f771def78394e914b4db42c4045cc2",
+        "r0-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r1-personal-agent-mixed-128m-runtime/trial.json": "985a091ffdea38ebeba0f0583d631908e103cf632c54d321886a42ca682744c8",
+        "r1-personal-agent-mixed-128m-runtime/requests.json": "82a61d0117ab4aff1e1d1b6e6188860b8d841fe747c8ce2818179271d2ea105b",
+        "r1-personal-agent-mixed-128m-runtime/queue-events.json": "4f8e19019ceda446ac0db31434013d03a43543c9d26e0ac043a1a30ff4ecdb3f",
+        "r1-personal-agent-mixed-128m-runtime/server.log": "50d76fdc7aeca8e5f235eb30930cb053bb2194a12936010861defcd74e3f39ae",
+        "r1-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r1-personal-agent-mixed-128m-baseline/trial.json": "d1a2fdec3b34b980178794ddf9e7c6a69ea37fe7d8fd4f23bdf23a59f2ab97aa",
+        "r1-personal-agent-mixed-128m-baseline/requests.json": "e2e03ad6e1fab5707e8b26f467c96df0d3bbf285d78fda9401ffefdb15a41db3",
+        "r1-personal-agent-mixed-128m-baseline/queue-events.json": "b8ad2e2cc7cae142ab578dcb354fd294de3e150b58c8971810c5c1eefb85fe8a",
+        "r1-personal-agent-mixed-128m-baseline/server.log": "6db329717224ccc8f754f52525138fc3eb193270960b289638c1785fc842eaa2",
+        "r1-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r2-personal-agent-mixed-128m-baseline/trial.json": "e1d766d0e388e20a670d56c6a19f2e7771e60025412fceeca6e6feaaf5ccc7f3",
+        "r2-personal-agent-mixed-128m-baseline/requests.json": "7073836cf89253044446aeff56376f55a3986d54a84280f380a3553c0c758f87",
+        "r2-personal-agent-mixed-128m-baseline/queue-events.json": "48861aa90dd9daa6e63281336ecef4e58c1775b9a249176bfbca98b4dea90a9a",
+        "r2-personal-agent-mixed-128m-baseline/server.log": "a9845aebd9a8463b6cffdeb53b6256f084bc295c3acecfa5c1d00d876060f90b",
+        "r2-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r2-personal-agent-mixed-128m-runtime/trial.json": "4b785a9b92372199e515077cbc9976843139442432a3ada8faa0376808ac4206",
+        "r2-personal-agent-mixed-128m-runtime/requests.json": "6915e9e904521b67423c931eefc6727a60fe8919351775b8746c6344f79c23a8",
+        "r2-personal-agent-mixed-128m-runtime/queue-events.json": "c292861ec3ed974c9b2c63b2074acaab31b55dcf0cbe45ff98f361b5f21c0a4f",
+        "r2-personal-agent-mixed-128m-runtime/server.log": "f39193a532a06bbd3dc3244b0ae5067585eb8812ae23a930e9fec9878bd94c12",
+        "r2-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "analysis_sha256": "5d9cc0634b9b136ba1dd19643fa3138e0a393cdeddbbe0f95a7041bc93cf8a74",
+      "scope": "configurable supplied workflow, persistent production queue, real owned CPU inference",
+      "workload": {
+        "version": 1,
+        "name": "personal-agent-mixed-128m",
+        "cache_ram_mib": 128,
+        "shared_prefix_tokens": 64,
+        "tool_workers": 4,
+        "tasks": [
+          {
+            "id": "mail-digest",
+            "arrival_ms": 0,
+            "base_priority": 40,
+            "private_tokens": 192,
+            "turns": 4,
+            "output_tokens": 2,
+            "tool_delays_ms": [20, 2000, 100],
+            "prefix_mode": "stable"
+          },
+          {
+            "id": "calendar",
+            "arrival_ms": 1000,
+            "base_priority": 50,
+            "private_tokens": 128,
+            "turns": 3,
+            "output_tokens": 2,
+            "tool_delays_ms": [1500, 20],
+            "prefix_mode": "stable"
+          },
+          {
+            "id": "document-index",
+            "arrival_ms": 2500,
+            "base_priority": 40,
+            "private_tokens": 256,
+            "turns": 3,
+            "output_tokens": 1,
+            "tool_delays_ms": [20, 500],
+            "prefix_mode": "rotating"
+          },
+          {
+            "id": "follow-up",
+            "arrival_ms": 8000,
+            "base_priority": 70,
+            "private_tokens": 96,
+            "turns": 2,
+            "output_tokens": 2,
+            "tool_delays_ms": [100],
+            "prefix_mode": "stable"
+          }
+        ]
+      },
+      "workload_sha256": "950f377684d9288a9d449eea473be9705164a1855646fe8a2c407ba5702a9663",
+      "config_file_sha256": "52df62e620d7e6ff3c1dd0250699b5be3d8fcb5dfb9c27140de74b021caa1bb0",
+      "tasks_per_cell": 4,
+      "requests_per_cell": 12,
+      "tools_per_cell": 8,
+      "generated_token_cap_per_cell": 21,
+      "last_scheduled_arrival_ms": 8000,
+      "backend_settings": {
+        "flash_attn": "off",
+        "prefill_threads": 1
+      }
+    },
+    "measured-2": {
+      "phase": "measured",
+      "planned": 6,
+      "passed": 6,
+      "failed": 0,
+      "not_run": 0,
+      "inference_calls_attempted": 72,
+      "plan_sha256": "0f352fde4c4f7fac4ff25e988b0ef0c612071f2224d35f2919e4ee457b2f6971",
+      "source_sha256": {
+        "scripts/dynamic-scheduling/service-scenario.py": "6823b6b349fb34bb7b3c8d932d68fce0f0015140613a41b6643c8384134b2719",
+        "scripts/dynamic-scheduling/persistent-service-benchmark.py": "46c8372def7be04f06d6c5b4b739cd981b2d3243f329cfc0e571eb937a5925f3",
+        "scripts/dynamic-scheduling/service-workload.py": "876d67503a3ba407c8746cd21bc40be8a927d2edcaf5ed078d48ba6ece0a3fb7",
+        "scripts/dynamic-scheduling/persistent-service-queue.ts": "57b7c4dad6e356e11ec1cfae37e4fc647e4e11f3cd622caf22477fed85198962",
+        "docs/dynamic-scheduling/persistent-service-protocol.md": "e10a74e329a0b08c0fb40896912a33df66cb82f579b51dea4006eac66ddf779e",
+        "docs/dynamic-scheduling/persistent-service-amendment.md": "b1bdf71c87c5543c8b7e992d4babeabfae72bf785af1f255208b48ff9ba97817",
+        "scripts/dynamic-scheduling/cache-priority-benchmark.py": "5e7875d8307f7b85fd4fa9c1928c50360710c36eb45572a59632825c9a21ed82",
+        "scripts/dynamic-scheduling/kv-offload-benchmark.py": "aab241745f7247a1f6661548a92b18c8ed3565c011ef4436a4960299e384c97c",
+        "apps/node-services/src/model-tasks.ts": "2add361e82928a25a1f117274502c3536066c63b201920d917843ee00a2aa8b2",
+        "apps/node-services/src/agent/dynamic-scheduling/configuration.ts": "965c920e7ace53ef7264ed312ad37dbe1384b637f72355cff98957d4439733e3",
+        "apps/node-services/src/agent/dynamic-scheduling/policy.ts": "3919a6fd9f5a878f394fbfce05ec80d03a9e2e37f9ea847916440fd60413c205",
+        "apps/node-services/src/agent/dynamic-scheduling/resources.ts": "1ff111c2d287dc5cfb5dfc95699268e5aa9fd19ca12e08abb1591ab99626929b",
+        "apps/node-services/src/agent/dynamic-scheduling/runtime-priority.ts": "84199708360094e3e550a4c48e775f11143ebdf158894dd3180f0c3d3e75ecf2",
+        "apps/node-services/src/agent/dynamic-scheduling/watch.ts": "a25b0d5f2152f400c4f20d7b99e3a32a85d2004dd3c28af63e0f7fc503d9006f",
+        "apps/node-services/src/agent/runner-gateway/model-queue.ts": "4260f581bbc8d978944155b9b5057733ef6f2db9ef5fcc0fe6263d592e95a5ef",
+        "docs/dynamic-scheduling/service-scenario.md": "913791875aaa1d87ac0704e94a37c4b4def101b2068b7145c0ac76e85b4acb5d"
+      },
+      "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "executable_sha256": "2e383eede72501203426da5e447e11eedce0b405dce47a9a9bd9ba2e820645d1",
+      "raw_sha256": {
+        "r0-personal-agent-mixed-128m-baseline/trial.json": "cf489a97c2246be43cde0e291767b4a93c635e3a611911d3dc8ce29e7a3ed3c9",
+        "r0-personal-agent-mixed-128m-baseline/requests.json": "55b58c2ebb195a9bdad63ced28af6c5704f7e511aa818f29edbec2b964f00ed4",
+        "r0-personal-agent-mixed-128m-baseline/queue-events.json": "343fe9da2ac0b713a8c29aed1527024adc2ab4c1322106c8842ac09e0554307e",
+        "r0-personal-agent-mixed-128m-baseline/server.log": "753057c38663a553d9044d5728edf13c759518d9d90f8ea066119e86ddb998d2",
+        "r0-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r0-personal-agent-mixed-128m-runtime/trial.json": "fb38efa1123f8f41a4bad41204c2cf708dcb27a7e06469e31f54668fd3c029d1",
+        "r0-personal-agent-mixed-128m-runtime/requests.json": "f4c1196b4b41fbe89c64aa569bd7a1fef349dd28c6fc8534fd9280dd2621c948",
+        "r0-personal-agent-mixed-128m-runtime/queue-events.json": "2f02844222e09f2eef5465f92ca769c4319ef007d962c93e2b4c1d46a6113c45",
+        "r0-personal-agent-mixed-128m-runtime/server.log": "9215e12201ebd3f81a4d50a67c0f1bd38f3dbd8c13ba49bc628019802d11a44a",
+        "r0-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r1-personal-agent-mixed-128m-runtime/trial.json": "4b4311ec8220cd094810aa3e9343f604e48e66d3c25c07ba73ca8891238008dd",
+        "r1-personal-agent-mixed-128m-runtime/requests.json": "647910e87fc72ac9ba91bcc1e821dc30853f77d044bb1fd33b058556bfd717cf",
+        "r1-personal-agent-mixed-128m-runtime/queue-events.json": "c9bd2d7a2bfbbd272265d9ad6ebd0fd49911060ed3d9a0de90604c193bdbf29b",
+        "r1-personal-agent-mixed-128m-runtime/server.log": "86a9bf83094e0fe5e18abe0afead8c97d0cd8e737447076cb64245ba10770da0",
+        "r1-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r1-personal-agent-mixed-128m-baseline/trial.json": "6190102d951da6d2e2f79fea139e8d4c77d6812dad47e9e30c5eecc34151a4d0",
+        "r1-personal-agent-mixed-128m-baseline/requests.json": "be958b1520b124eec722358e14edf3f4d569aac3adc0a2de89b809dcebab2ea0",
+        "r1-personal-agent-mixed-128m-baseline/queue-events.json": "e5462fda98a2c1e19660049dbefc6096f42284c95b1bd5738b652de71b3c1f6d",
+        "r1-personal-agent-mixed-128m-baseline/server.log": "aa945be4b6b3d54a167589555e621dac3f0db806486a062f0c0b16e974d26ba9",
+        "r1-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r2-personal-agent-mixed-128m-baseline/trial.json": "dea7438759b1b4abd8ecac5ded4a0535fef0e3d6523a1ee43534cb29fde8c8cd",
+        "r2-personal-agent-mixed-128m-baseline/requests.json": "05422d30698ae64bb5d1d3c3d885feeb27d69ef0a03490430da63363b3cfeb32",
+        "r2-personal-agent-mixed-128m-baseline/queue-events.json": "314fd2f12193b30644b2797a2188b8b8a741489c6cc055d6b36f2bba4ee6030d",
+        "r2-personal-agent-mixed-128m-baseline/server.log": "7f2579bad00b1e854840153527b4a13d5aeb50c88a565262f8e14028888cf1a3",
+        "r2-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r2-personal-agent-mixed-128m-runtime/trial.json": "6a70610cacacbeb39bf81f5155df627e2e3c93e5211b85c0d03b086db40402cc",
+        "r2-personal-agent-mixed-128m-runtime/requests.json": "1d022549c56914bc9b9dbe1515003b59c72ed873b1fc453b76ccdc97ecd07405",
+        "r2-personal-agent-mixed-128m-runtime/queue-events.json": "84b66f921b90e41098a2f6c25f81af3c44887af758871911b3d77318df341a0a",
+        "r2-personal-agent-mixed-128m-runtime/server.log": "d53fc1c303156561518d1e1194962c44023a29ffdc5a50f326b150aa215e80f8",
+        "r2-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "analysis_sha256": "5d9cc0634b9b136ba1dd19643fa3138e0a393cdeddbbe0f95a7041bc93cf8a74",
+      "scope": "configurable supplied workflow, persistent production queue, real owned CPU inference",
+      "workload": {
+        "version": 1,
+        "name": "personal-agent-mixed-128m",
+        "cache_ram_mib": 128,
+        "shared_prefix_tokens": 64,
+        "tool_workers": 4,
+        "tasks": [
+          {
+            "id": "mail-digest",
+            "arrival_ms": 0,
+            "base_priority": 40,
+            "private_tokens": 192,
+            "turns": 4,
+            "output_tokens": 2,
+            "tool_delays_ms": [20, 2000, 100],
+            "prefix_mode": "stable"
+          },
+          {
+            "id": "calendar",
+            "arrival_ms": 1000,
+            "base_priority": 50,
+            "private_tokens": 128,
+            "turns": 3,
+            "output_tokens": 2,
+            "tool_delays_ms": [1500, 20],
+            "prefix_mode": "stable"
+          },
+          {
+            "id": "document-index",
+            "arrival_ms": 2500,
+            "base_priority": 40,
+            "private_tokens": 256,
+            "turns": 3,
+            "output_tokens": 1,
+            "tool_delays_ms": [20, 500],
+            "prefix_mode": "rotating"
+          },
+          {
+            "id": "follow-up",
+            "arrival_ms": 8000,
+            "base_priority": 70,
+            "private_tokens": 96,
+            "turns": 2,
+            "output_tokens": 2,
+            "tool_delays_ms": [100],
+            "prefix_mode": "stable"
+          }
+        ]
+      },
+      "workload_sha256": "950f377684d9288a9d449eea473be9705164a1855646fe8a2c407ba5702a9663",
+      "config_file_sha256": "52df62e620d7e6ff3c1dd0250699b5be3d8fcb5dfb9c27140de74b021caa1bb0",
+      "tasks_per_cell": 4,
+      "requests_per_cell": 12,
+      "tools_per_cell": 8,
+      "generated_token_cap_per_cell": 21,
+      "last_scheduled_arrival_ms": 8000,
+      "backend_settings": {
+        "flash_attn": "off",
+        "prefill_threads": 2
+      }
+    }
+  },
+  "raw_sha256": {
+    "qualification-1/r0-personal-agent-mixed-128m-baseline/trial.json": "a4221091da07b856be8799b1a3a25d5c7bbb58d4f4ecb7d17fbc8eb72a538018",
+    "qualification-1/r0-personal-agent-mixed-128m-baseline/requests.json": "a073a5bed58f70c8748139967e703265e203c42d08dcc42726d903e677080f60",
+    "qualification-1/r0-personal-agent-mixed-128m-baseline/queue-events.json": "7ea6898bda2658f55aaad47fbba7d2c888a26693da001333d5c83f270887dc06",
+    "qualification-1/r0-personal-agent-mixed-128m-baseline/server.log": "081a337440d6ba64870249c6fdcdd5e0af514c1b8b609f70f2124cff02ae9b4f",
+    "qualification-1/r0-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification-1/r0-personal-agent-mixed-128m-runtime/trial.json": "54a44a29104cc7c38f299653043ab54a7b34cf0bd562d1d189eed43a903f3c8e",
+    "qualification-1/r0-personal-agent-mixed-128m-runtime/requests.json": "87fa75fba631d2471e7064c8a6c286f8318035874229416fcc31fa9b532bcb02",
+    "qualification-1/r0-personal-agent-mixed-128m-runtime/queue-events.json": "b7d0f11e87bf2cdedad35807f944508fb76f710fa8279e41763ad5b28f8cd5c1",
+    "qualification-1/r0-personal-agent-mixed-128m-runtime/server.log": "56fd58a47b01f385c31b2f8fdd22e61575dd621c3585143f692ce57d17873b0c",
+    "qualification-1/r0-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification-2/r0-personal-agent-mixed-128m-baseline/trial.json": "6a2fc40b51aeebd825ceae32b6cb8a833ab313703d5cbda7d3d9b302c3085c02",
+    "qualification-2/r0-personal-agent-mixed-128m-baseline/requests.json": "4d78c262375e2776a7f1da7a0f6a2d3152abadb17b31b0b9140599f4b4f3c98f",
+    "qualification-2/r0-personal-agent-mixed-128m-baseline/queue-events.json": "f028cbb7774d0dcaf47196fd8c9c9a9af64da3579e05db92c08b06554caeb42f",
+    "qualification-2/r0-personal-agent-mixed-128m-baseline/server.log": "794df58c223225027b4e1b15c7b8c561e569ce2925597239a9be3457b56db610",
+    "qualification-2/r0-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification-2/r0-personal-agent-mixed-128m-runtime/trial.json": "fcb8ae6b0fd6e8186ab08bdbccb2797e1c890b42126ee937d816bd0e76c2a549",
+    "qualification-2/r0-personal-agent-mixed-128m-runtime/requests.json": "3da1e198ed4035cd7449c059cc8720c1ba3896ed4c6fbc608e4664ba96152611",
+    "qualification-2/r0-personal-agent-mixed-128m-runtime/queue-events.json": "58dcdd3b1dfd87f8834076503e9048612d56dc49c8528578668343d480d44f3e",
+    "qualification-2/r0-personal-agent-mixed-128m-runtime/server.log": "68f7eb92dc2a715f388dad5b6cc22674a3d13e48246710edf59eb0cf485cdfc9",
+    "qualification-2/r0-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-1/r0-personal-agent-mixed-128m-baseline/trial.json": "96d1edc6cd2dc9f72faf5049f72b833a063e32ed8276319af68cc0061c91115b",
+    "measured-1/r0-personal-agent-mixed-128m-baseline/requests.json": "c1f724b0b25f9bd1662da52d329aa6063617b403e31c041771f252b1e26f1a25",
+    "measured-1/r0-personal-agent-mixed-128m-baseline/queue-events.json": "0ed46643c9577529ecadfe26968683554f26195316a9263193af23578b34bb1c",
+    "measured-1/r0-personal-agent-mixed-128m-baseline/server.log": "8836ca09ec7bbeb4dbff89fd5f0ece38cf607eb0ff1f4aed2147896fb13bcef5",
+    "measured-1/r0-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-1/r0-personal-agent-mixed-128m-runtime/trial.json": "9c642ba7c46c40014e72091ec0725643d03588d70be8df99361e0d18702228ca",
+    "measured-1/r0-personal-agent-mixed-128m-runtime/requests.json": "359dc9bb4d3bee73b5f1f49c07578266fb138f45abc4c1af527d5aabab1ad3d4",
+    "measured-1/r0-personal-agent-mixed-128m-runtime/queue-events.json": "4388aeae7cfb7a38314a53bcc3cc93b26fedeafe233893c022ac5b06906d0f7e",
+    "measured-1/r0-personal-agent-mixed-128m-runtime/server.log": "728eb69d12b3c9800c450ee726ce8eeb40f771def78394e914b4db42c4045cc2",
+    "measured-1/r0-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-1/r1-personal-agent-mixed-128m-runtime/trial.json": "985a091ffdea38ebeba0f0583d631908e103cf632c54d321886a42ca682744c8",
+    "measured-1/r1-personal-agent-mixed-128m-runtime/requests.json": "82a61d0117ab4aff1e1d1b6e6188860b8d841fe747c8ce2818179271d2ea105b",
+    "measured-1/r1-personal-agent-mixed-128m-runtime/queue-events.json": "4f8e19019ceda446ac0db31434013d03a43543c9d26e0ac043a1a30ff4ecdb3f",
+    "measured-1/r1-personal-agent-mixed-128m-runtime/server.log": "50d76fdc7aeca8e5f235eb30930cb053bb2194a12936010861defcd74e3f39ae",
+    "measured-1/r1-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-1/r1-personal-agent-mixed-128m-baseline/trial.json": "d1a2fdec3b34b980178794ddf9e7c6a69ea37fe7d8fd4f23bdf23a59f2ab97aa",
+    "measured-1/r1-personal-agent-mixed-128m-baseline/requests.json": "e2e03ad6e1fab5707e8b26f467c96df0d3bbf285d78fda9401ffefdb15a41db3",
+    "measured-1/r1-personal-agent-mixed-128m-baseline/queue-events.json": "b8ad2e2cc7cae142ab578dcb354fd294de3e150b58c8971810c5c1eefb85fe8a",
+    "measured-1/r1-personal-agent-mixed-128m-baseline/server.log": "6db329717224ccc8f754f52525138fc3eb193270960b289638c1785fc842eaa2",
+    "measured-1/r1-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-1/r2-personal-agent-mixed-128m-baseline/trial.json": "e1d766d0e388e20a670d56c6a19f2e7771e60025412fceeca6e6feaaf5ccc7f3",
+    "measured-1/r2-personal-agent-mixed-128m-baseline/requests.json": "7073836cf89253044446aeff56376f55a3986d54a84280f380a3553c0c758f87",
+    "measured-1/r2-personal-agent-mixed-128m-baseline/queue-events.json": "48861aa90dd9daa6e63281336ecef4e58c1775b9a249176bfbca98b4dea90a9a",
+    "measured-1/r2-personal-agent-mixed-128m-baseline/server.log": "a9845aebd9a8463b6cffdeb53b6256f084bc295c3acecfa5c1d00d876060f90b",
+    "measured-1/r2-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-1/r2-personal-agent-mixed-128m-runtime/trial.json": "4b785a9b92372199e515077cbc9976843139442432a3ada8faa0376808ac4206",
+    "measured-1/r2-personal-agent-mixed-128m-runtime/requests.json": "6915e9e904521b67423c931eefc6727a60fe8919351775b8746c6344f79c23a8",
+    "measured-1/r2-personal-agent-mixed-128m-runtime/queue-events.json": "c292861ec3ed974c9b2c63b2074acaab31b55dcf0cbe45ff98f361b5f21c0a4f",
+    "measured-1/r2-personal-agent-mixed-128m-runtime/server.log": "f39193a532a06bbd3dc3244b0ae5067585eb8812ae23a930e9fec9878bd94c12",
+    "measured-1/r2-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-2/r0-personal-agent-mixed-128m-baseline/trial.json": "cf489a97c2246be43cde0e291767b4a93c635e3a611911d3dc8ce29e7a3ed3c9",
+    "measured-2/r0-personal-agent-mixed-128m-baseline/requests.json": "55b58c2ebb195a9bdad63ced28af6c5704f7e511aa818f29edbec2b964f00ed4",
+    "measured-2/r0-personal-agent-mixed-128m-baseline/queue-events.json": "343fe9da2ac0b713a8c29aed1527024adc2ab4c1322106c8842ac09e0554307e",
+    "measured-2/r0-personal-agent-mixed-128m-baseline/server.log": "753057c38663a553d9044d5728edf13c759518d9d90f8ea066119e86ddb998d2",
+    "measured-2/r0-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-2/r0-personal-agent-mixed-128m-runtime/trial.json": "fb38efa1123f8f41a4bad41204c2cf708dcb27a7e06469e31f54668fd3c029d1",
+    "measured-2/r0-personal-agent-mixed-128m-runtime/requests.json": "f4c1196b4b41fbe89c64aa569bd7a1fef349dd28c6fc8534fd9280dd2621c948",
+    "measured-2/r0-personal-agent-mixed-128m-runtime/queue-events.json": "2f02844222e09f2eef5465f92ca769c4319ef007d962c93e2b4c1d46a6113c45",
+    "measured-2/r0-personal-agent-mixed-128m-runtime/server.log": "9215e12201ebd3f81a4d50a67c0f1bd38f3dbd8c13ba49bc628019802d11a44a",
+    "measured-2/r0-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-2/r1-personal-agent-mixed-128m-runtime/trial.json": "4b4311ec8220cd094810aa3e9343f604e48e66d3c25c07ba73ca8891238008dd",
+    "measured-2/r1-personal-agent-mixed-128m-runtime/requests.json": "647910e87fc72ac9ba91bcc1e821dc30853f77d044bb1fd33b058556bfd717cf",
+    "measured-2/r1-personal-agent-mixed-128m-runtime/queue-events.json": "c9bd2d7a2bfbbd272265d9ad6ebd0fd49911060ed3d9a0de90604c193bdbf29b",
+    "measured-2/r1-personal-agent-mixed-128m-runtime/server.log": "86a9bf83094e0fe5e18abe0afead8c97d0cd8e737447076cb64245ba10770da0",
+    "measured-2/r1-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-2/r1-personal-agent-mixed-128m-baseline/trial.json": "6190102d951da6d2e2f79fea139e8d4c77d6812dad47e9e30c5eecc34151a4d0",
+    "measured-2/r1-personal-agent-mixed-128m-baseline/requests.json": "be958b1520b124eec722358e14edf3f4d569aac3adc0a2de89b809dcebab2ea0",
+    "measured-2/r1-personal-agent-mixed-128m-baseline/queue-events.json": "e5462fda98a2c1e19660049dbefc6096f42284c95b1bd5738b652de71b3c1f6d",
+    "measured-2/r1-personal-agent-mixed-128m-baseline/server.log": "aa945be4b6b3d54a167589555e621dac3f0db806486a062f0c0b16e974d26ba9",
+    "measured-2/r1-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-2/r2-personal-agent-mixed-128m-baseline/trial.json": "dea7438759b1b4abd8ecac5ded4a0535fef0e3d6523a1ee43534cb29fde8c8cd",
+    "measured-2/r2-personal-agent-mixed-128m-baseline/requests.json": "05422d30698ae64bb5d1d3c3d885feeb27d69ef0a03490430da63363b3cfeb32",
+    "measured-2/r2-personal-agent-mixed-128m-baseline/queue-events.json": "314fd2f12193b30644b2797a2188b8b8a741489c6cc055d6b36f2bba4ee6030d",
+    "measured-2/r2-personal-agent-mixed-128m-baseline/server.log": "7f2579bad00b1e854840153527b4a13d5aeb50c88a565262f8e14028888cf1a3",
+    "measured-2/r2-personal-agent-mixed-128m-baseline/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measured-2/r2-personal-agent-mixed-128m-runtime/trial.json": "6a70610cacacbeb39bf81f5155df627e2e3c93e5211b85c0d03b086db40402cc",
+    "measured-2/r2-personal-agent-mixed-128m-runtime/requests.json": "1d022549c56914bc9b9dbe1515003b59c72ed873b1fc453b76ccdc97ecd07405",
+    "measured-2/r2-personal-agent-mixed-128m-runtime/queue-events.json": "84b66f921b90e41098a2f6c25f81af3c44887af758871911b3d77318df341a0a",
+    "measured-2/r2-personal-agent-mixed-128m-runtime/server.log": "d53fc1c303156561518d1e1194962c44023a29ffdc5a50f326b150aa215e80f8",
+    "measured-2/r2-personal-agent-mixed-128m-runtime/queue.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "resource_ranges": {
+    "root_free_gib": {
+      "min": 3.1946754455566406,
+      "max": 3.4592933654785156
+    },
+    "work_free_gib": {
+      "min": 850.4980583190918,
+      "max": 852.6033821105957
+    },
+    "mem_available_gib": {
+      "min": 441.27429962158203,
+      "max": 442.20095443725586
+    },
+    "load_1": {
+      "min": 2.75927734375,
+      "max": 3.9677734375
+    },
+    "cpu_psi_some_avg10_percent": {
+      "min": 2.24,
+      "max": 16.95
+    },
+    "io_psi_some_avg10_percent": {
+      "min": 0.0,
+      "max": 1.25
+    },
+    "memory_psi_some_avg10_percent": {
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "matrix": [
+    {
+      "phase": "qualification",
+      "threads": 1,
+      "index": 0
+    },
+    {
+      "phase": "qualification",
+      "threads": 1,
+      "index": 1
+    },
+    {
+      "phase": "qualification",
+      "threads": 2,
+      "index": 0
+    },
+    {
+      "phase": "qualification",
+      "threads": 2,
+      "index": 1
+    },
+    {
+      "phase": "measured",
+      "threads": 2,
+      "index": 0
+    },
+    {
+      "phase": "measured",
+      "threads": 2,
+      "index": 1
+    },
+    {
+      "phase": "measured",
+      "threads": 1,
+      "index": 0
+    },
+    {
+      "phase": "measured",
+      "threads": 1,
+      "index": 1
+    },
+    {
+      "phase": "measured",
+      "threads": 1,
+      "index": 2
+    },
+    {
+      "phase": "measured",
+      "threads": 1,
+      "index": 3
+    },
+    {
+      "phase": "measured",
+      "threads": 2,
+      "index": 2
+    },
+    {
+      "phase": "measured",
+      "threads": 2,
+      "index": 3
+    },
+    {
+      "phase": "measured",
+      "threads": 2,
+      "index": 4
+    },
+    {
+      "phase": "measured",
+      "threads": 2,
+      "index": 5
+    },
+    {
+      "phase": "measured",
+      "threads": 1,
+      "index": 4
+    },
+    {
+      "phase": "measured",
+      "threads": 1,
+      "index": 5
+    }
+  ],
+  "all_work_equal": true,
+  "complete_valid_matrix": true,
+  "private_operational_sha256": {
+    "matrix-plan.json": "2dec3e2ce53e3cd76a01b800136b90b7e7288517d5f72fc48bd0dcc01cb0a863",
+    "matrix-admission.jsonl": "03e823c2d9a6c908664096161d27ff79c01845468199a45b0d6a797799d9ba41",
+    "run-matrix.py": "96b68cb911e6810740067bcd952eb10d659c12c4468a247d617a9b0982dd3b7d",
+    "make-check.log": "060b5c0c07ad0057f464ead004eccc183698a7d6d71ab0fef1caef61dc1fe335",
+    "python-tests.log": "ddc4b2a8bda2f216a9710daed5ec48938fdb7d4207278ee5c2e70e03000fd400"
+  },
+  "analysis_sha256": "5d9cc0634b9b136ba1dd19643fa3138e0a393cdeddbbe0f95a7041bc93cf8a74",
+  "extractor_sha256": "c94d15bdae2f50f17621056890d8852c10d3e602b6db1034657bfdeb53bf7b14",
+  "statistics": "Three planned measured rounds; geometric mean of within-round ratios; qualifications and older runs excluded",
+  "interpretation": "At equal native cache, two prompt-processing threads spend more concurrent CPU capacity; no production scheduler or default is changed",
+  "retention": "Raw request/queue/server logs, process CPU counters, source snapshots and admission records remain in ignored local storage; public extracts contain synthetic numbers and hashes.",
+  "verification": {
+    "python_tests": 148,
+    "script_tests": 506,
+    "existing_conditional_skips": 4,
+    "make_check": "passed",
+    "historical_24_cell_csvs_byte_identical": true,
+    "production_sources_changed": false,
+    "gpu_used": false
+  }
+}

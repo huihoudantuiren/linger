@@ -62,6 +62,13 @@ compares 64 and 128 MiB native cache with both existing policies, using
 cells passed generated-work equality. Cache-memory cost and first-response
 tradeoffs are reported separately from throughput.
 
+The [prefill comparison](prefill-parallelism-results.md#evidence-and-reproduction)
+keeps the 128 MiB workload fixed and compares `--prefill-threads 1` with `2`,
+using `--flash-attn off` in every condition. Decoding remains single-threaded.
+Each thread budget has a qualification pair followed by three measured pairs,
+with separately recorded model CPU time and matching generated work. Extra
+CPU capacity and existing priority-policy effects are reported separately.
+
 ## Recheck the published numbers
 
 ```bash
