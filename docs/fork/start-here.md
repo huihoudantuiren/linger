@@ -70,6 +70,20 @@ explains accepted fields and resource caps. For multiple pairs, add
 
 ## 3. Inspect evidence and run a small test
 
+Inspect the two latest published comparisons without installing a model:
+
+```bash
+python3 scripts/dynamic-scheduling/inspect-service-results.py --study prefill
+python3 scripts/dynamic-scheduling/inspect-service-results.py --study cache-budget
+```
+
+This verifies public checksums and table consistency, then shows medians for all
+four conditions in each study. It rejects incomplete, failed or changed tables
+instead of silently summarizing a subset. This is not a new experiment or
+independent proof of execution. [Inspector scope and JSON output](../dynamic-scheduling/inspect-results.md).
+
+For the earlier Runtime dataset and model-free scenario tests:
+
 ```bash
 python3 scripts/dynamic-scheduling/check-published-data.py
 python3 -m unittest discover -s scripts/dynamic-scheduling -p 'test_service_scenario.py'
@@ -81,7 +95,7 @@ hashes and arithmetic, not a new native execution and not every later experiment
 The second runs model-free configuration, planning and fixture-based analyzer
 tests. It starts no inference server.
 
-Later studies publish their own records and checksum manifests. Start with the
+The inspected studies publish their own records and checksum manifests. Read the
 [cache-budget report](../dynamic-scheduling/service-cache-tuning-results.md) or
 [prefill-thread report](../dynamic-scheduling/prefill-parallelism-results.md).
 Read the baseline, denominator and regressions alongside the headline number.

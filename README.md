@@ -1,43 +1,29 @@
-# Linger — Experimental Scheduling Fork
+<p align="center">
+  <img src="docs/fork/assets/scheduling-banner.svg" width="100%" alt="Linger — Experimental Scheduling Fork. Tools, context and priority for personal-agent workloads.">
+</p>
 
-**Explore how tools, model caches and task priority interact in personal-agent workloads.**
+<p align="center">
+  <a href="#try-it-without-a-gpu">Quick start</a> ·
+  <a href="#what-the-experiments-show">Results</a> ·
+  <a href="docs/fork/start-here.md">Guide</a> ·
+  <a href="#join-in">Contribute</a> ·
+  <a href="https://github.com/huihoudantuiren/linger/discussions">Discussions</a>
+</p>
 
-[Try it](#try-it-without-a-gpu) · [Results](#what-the-experiments-show) · [Contribute](#join-in) · [Change history](#changes-and-measured-improvements) · [Discussions](https://github.com/huihoudantuiren/linger/discussions)
+Experiment with **task priority, tool waits and cache reuse** in personal agents.
+A research fork of [SimplexAI's Linger](https://github.com/simplexai-labs/linger),
+with configurable workloads and results you can inspect locally.
 
-A personal agent can have several tasks in flight: one waiting for a tool,
-another returning to a conversation, and a third needing a quick response.
-This fork provides configurable workloads, optional scheduling policies and
-traceable experiments to explore which task should run next and what that
-choice costs.
+> **Experimental.** Some scenarios improve, others regress. Stable end-to-end
+> overall acceleration and production readiness have not been established.
 
-Built on [simplexai-labs/linger](https://github.com/simplexai-labs/linger),
-developed by SimplexAI and its contributors. The original copyright belongs to
-**SIMPLEX AI TECHNOLOGIES PTE. LTD.** Chao Liu
-([huihoudantuiren](https://github.com/huihoudantuiren)) maintains this experimental
-scheduling extension; the underlying Linger product is upstream work.
-
-**Experimental / Research Prototype.** Some workloads improve, others regress.
-Stable full-application acceleration and production readiness are not established.
-Scheduling extensions are opt-in. The upstream modified license is preserved;
-see [license and attribution](#license-and-attribution).
-
-## What you can do here
-
-- **Describe a personal-agent workload.** Combine arrivals, priorities, tool
-  waits, conversation lengths, prefix stability and cache capacity in JSON.
-- **Compare scheduling choices.** Use the existing queue, semantic priority and
-  aging, plus optional tool/cache hints; inspect each task's waiting and completion.
-- **Check the evidence.** Follow results back to configurations, numeric records,
-  failed attempts and source revisions, or run a bounded experiment on your own CPU.
-
-The included mail, calendar, indexing and follow-up tasks are synthetic workload
-labels. They are not new connected-app integrations. Upstream Linger supplies
-the application, runtime and model integrations.
+| Define a workload                                  | Compare scheduling                                           | Inspect the evidence                                 |
+| -------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------- |
+| Arrivals, tools and conversation prefixes in JSON. | Existing priority and aging, with optional tool/cache hints. | Time, throughput, CPU cost and per-task regressions. |
 
 ## Try it without a GPU
 
-Start with **Git and Python 3.12+**. This preview needs no Node installation,
-model download, API key or running service.
+**Git + Python 3.12+.** No model, API key or running service is needed for this preview.
 
 ```bash
 git clone --single-branch --branch research/scheduling https://github.com/huihoudantuiren/linger.git
@@ -47,99 +33,59 @@ python3 scripts/dynamic-scheduling/service-scenario.py plan \
   --flash-attn off --format summary
 ```
 
-You will see the task arrivals, priorities, tool delays and these planned budgets:
+The supplied workload has **4 Tasks, 2 comparison cells and 24 planned model
+calls**. Planning executes no inference or tools. Task names are synthetic
+labels, not connected mail or calendar integrations.
 
-```text
-Qualification: 2 cells, 24 model calls, at most 42 generated tokens
-Per cell: tasks=4, model calls=12, tools=8, generated-token cap=21
-```
-
-**Planning executes no model calls or tools and measures no speedup.** Each cell
-is one complete workload under one policy. The two qualification cells compare
-semantic priority plus aging with runtime tool/cache hints.
-
-Follow [Start here](docs/fork/start-here.md) to change a workload, check published
-arithmetic and run your first tests. For actual inference, use the separate
-[owned CPU qualification guide](docs/dynamic-scheduling/service-scenario.md#run-an-owned-cpu-qualification).
-For the complete application, start with the preserved
-[upstream setup guide](CONTRIBUTING.md#upstream-contribution-guide-preserved)
-and the fork's [known limits](docs/fork/release-checks.md).
-
-## How the experiment fits together
-
-The configurable CPU harness follows this loop using the existing production
-queue and policy components:
-
-```mermaid
-flowchart LR
-    Task[Task arrives or returns] --> Queue[Existing ModelQueue]
-    Priority[Priority and aging] --> Queue
-    Hints[Optional tool and cache hints] --> Queue
-    Queue --> Model[One model call]
-    Model --> Tool[Tool work]
-    Model --> Done[Task complete]
-    Tool --> Task
-```
-
-The native application integration also preserves Human overrides, reserved
-work classes, tool safety and confirmed cleanup. Cache history is an observation,
-not a guarantee that KV state remains resident. This fork does not introduce
-an inference engine or production KV offload controller.
-[Architecture and code map](docs/fork/overview.md#architecture-and-code-map) ·
-[Runtime policy](docs/dynamic-scheduling/tool-kv-priority.md)
+[Change a workload](docs/fork/start-here.md#2-change-one-variable) ·
+[Run owned CPU inference](docs/dynamic-scheduling/service-scenario.md#run-an-owned-cpu-qualification) ·
+[Architecture](docs/fork/overview.md#architecture-and-code-map)
 
 ## What the experiments show
 
-These are separate comparisons, not cumulative gains. Negative time changes
-mean less time; positive throughput changes mean more completed work per second.
+One mixed workload, four configurations: **128 MiB native cache, Qwen3-0.6B,
+three measured rounds each**. Bars show medians; dots show every measured cell.
 
-| Experiment and baseline                                                                    | Observed benefit                                                              | Cost or limitation                                                                                                                | Evidence                                                                      |
-| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Urgent tasks: cost-aware policy versus Native                                              | Urgent completion **50.5–73.3% lower**                                        | Ordinary completion **48.2–105.6% higher**; throughput varies from **-9.3% to +21.8%**. Only 2–4 accepted pairs per scenario.     | [Real Runtime workflows](docs/dynamic-scheduling/real-benchmark.md)           |
-| Returning tasks: runtime hints versus semantic order at the same 32 MiB cache, short tools | Service time **-22.45%**, throughput **+28.94%**, computed inputs **-25.03%** | Maximum task first response **+205.74%**. Three paired CPU rounds; no computed-input saving in the 128 MiB stable-prefix control. | [Persistent service](docs/dynamic-scheduling/persistent-service-results.md)   |
-| Mixed service: native cache 64 → 128 MiB, runtime hints held fixed                         | Service time **-26.56%**, throughput **+36.16%**                              | About **71 MiB** more peak model RSS. Two paired CPU rounds; additional memory is part of the change.                             | [Cache budget](docs/dynamic-scheduling/service-cache-tuning-results.md)       |
-| Mixed service: prefill 1 → 2 threads, semantic scheduling and 128 MiB cache held fixed     | Service time **-49.17%**, throughput **+96.75%**                              | Uses more concurrent CPU capacity. Three paired CPU rounds; decode stays on one thread.                                           | [Prefill parallelism](docs/dynamic-scheduling/prefill-parallelism-results.md) |
+[![Complete-service time and model CPU time for all four prefill configurations. Semantic scheduling with two prefill threads has the shortest service time.](docs/fork/assets/prefill-comparison.svg)](docs/dynamic-scheduling/prefill-parallelism-results.md)
 
-The latest CPU workload was fastest with **semantic scheduling and two prefill
-threads**. At the same two-thread budget, runtime hints were 17.63% slower.
-For runtime hints, adding the second prefill thread reduced service time by
-37.34%, but increased CPU seconds by 23.18% and mail-task completion by 8.30%.
-Manual KV offload plus warm-up showed no stable gain over native RAM caching.
+- **Fastest here:** semantic scheduling with two prefill threads. Paired
+  complete-service time decreased **49.17%**, using more concurrent CPU capacity.
+- **The tradeoff:** with runtime hints, the same thread increase reduced time
+  **37.34%**, but increased CPU seconds **23.18%** and mail-task completion **8.30%**.
+  At equal two-thread capacity, runtime hints were **17.63% slower** than semantic scheduling.
 
-CPU measurements use short-output, supplied workflows and pinned Qwen3-0.6B;
-they are not GPU or complete-application results. Failed qualifications remain
-failed, and sample sizes are exploratory. The reports define the timing
-boundaries and paired statistics. [All research and reproduction guides](docs/dynamic-scheduling/README.md).
+These are bounded CPU workflows, not full-application or GPU results. Percentages
+are paired changes, not ratios of the displayed medians or cumulative gains.
+[Full result and limits](docs/dynamic-scheduling/prefill-parallelism-results.md) ·
+[All experiments](docs/dynamic-scheduling/README.md)
+
+**Check the published numbers locally** — verifies checksums and table consistency;
+no new benchmark runs:
+
+```bash
+python3 scripts/dynamic-scheduling/inspect-service-results.py --study prefill
+```
+
+[Inspect cache-budget results, export JSON or regenerate the figure](docs/dynamic-scheduling/inspect-results.md).
 
 ## Join in
 
-You can contribute with a laptop and no model server. A clearer reproduction,
-a failing test, a documentation fix or a carefully explained negative result
-is useful work.
+Useful contributions include a clearer instruction, a failing test, a reproducible
+counterexample or a measured policy improvement. You can start without a GPU.
 
-| I want to…                        | Start here                                                                                 |
-| --------------------------------- | ------------------------------------------------------------------------------------------ |
-| Try or adapt a workload           | [Model-free walkthrough](docs/fork/start-here.md)                                          |
-| Make a small first contribution   | [Scoped starter tasks](docs/fork/first-issues.md#start-with-a-small-change)                |
-| Propose a scheduling improvement  | [Evaluation expectations](docs/fork/contributing.md#bugs-and-scheduling-proposals)         |
-| Ask a question or discuss an idea | [Fork Discussions](https://github.com/huihoudantuiren/linger/discussions)                  |
-| Report a reproducible problem     | [Bug report](https://github.com/huihoudantuiren/linger/issues/new?template=bug_report.yml) |
+| Start small                                                                 | Explore an idea                                                                              | Share a problem                                                                            |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [Scoped starter tasks](docs/fork/first-issues.md#start-with-a-small-change) | [Roadmap](ROADMAP.md) · [Discussions](https://github.com/huihoudantuiren/linger/discussions) | [Bug report](https://github.com/huihoudantuiren/linger/issues/new?template=bug_report.yml) |
 
-Small documentation and test fixes can go straight to a pull request. Discuss
-larger policy changes first so the baseline and intended tradeoff are clear.
-Target **`huihoudantuiren/linger:research/scheduling`** when contributing here;
-GitHub's fork comparison page can default to the upstream repository.
-
-[Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Community guide](docs/fork/community.md)
+Submit fork PRs to **`huihoudantuiren/linger:research/scheduling`**.
+[Contribution guide](CONTRIBUTING.md) · [First-run FAQ](docs/fork/start-here.md#common-questions)
 
 ## Project status
 
-The focused CPU checks cover scheduling correctness and benchmark arithmetic.
-The dedicated Scheduling CPU workflow still fails its inherited migration-history
-check; broader runtime and full-product limitations are documented. No check
-is hidden to imply production readiness.
-[Verification record](docs/fork/release-checks.md) ·
-[GitHub checks](https://github.com/huihoudantuiren/linger/actions)
+Scheduling is opt-in. The dedicated CPU workflow retains a known migration-history
+failure, and broader application limits remain open.
+[Checks and limitations](docs/fork/release-checks.md) ·
+[GitHub Actions](https://github.com/huihoudantuiren/linger/actions)
 
 ## Changes and measured improvements
 
@@ -169,6 +115,12 @@ improvements without a valid performance comparison are identified explicitly.
 | [`9d3449be`](https://github.com/huihoudantuiren/linger/commit/9d3449be) | Increase native cache **64 → 128 MiB** in the mixed CPU scenario, with the same policy and explicit attention settings.                     | Complete time **-27.05%** with semantic scheduling / **-26.56%** with runtime hints; throughput **+37.09% / +36.16%**, costing **71–73 MiB** more peak model RSS. At equal 128 MiB, runtime hints save 5.99% time but increase maximum first response 47.13%. **8/8 measured cells**, two pairs per comparison. [Configuration gains and costs](docs/dynamic-scheduling/service-cache-tuning-results.md).                                              |
 | [`a73c4af6`](https://github.com/huihoudantuiren/linger/commit/a73c4af6) | Increase prefill threads **1 → 2**, keeping decode at one thread and cache at 128 MiB; add CPU-cost accounting.                             | Complete time **-49.17%** with semantic scheduling / **-37.34%** with runtime hints; throughput **+96.75% / +59.60%**. Runtime CPU seconds **+23.18%**, mail Task completion **+8.30%**. **12/12 measured cells**, three pairs per comparison. At equal two-thread capacity runtime hints are **17.63% slower**; semantic scheduling is fastest in this workload. [Results and resource cost](docs/dynamic-scheduling/prefill-parallelism-results.md). |
 | [`97e646ec`](https://github.com/huihoudantuiren/linger/commit/97e646ec) | Add a revision-by-revision performance history with baselines, costs and evidence links.                                                    | Documentation improvement; no new experiment or performance gain.                                                                                                                                                                                                                                                                                                                                                                                      |
+| [`08373c1a`](https://github.com/huihoudantuiren/linger/commit/08373c1a) | Add a readable model-free workload preview, newcomer walkthrough and scoped contribution tasks.                                             | Engineering improvement: inspect planned work with Python alone. No new inference experiment or performance gain.                                                                                                                                                                                                                                                                                                                                      |
+
+This revision refreshes the visual README and adds a standard-library reader
+for two published service studies, with checksum and table validation, JSON
+output and a regenerable results figure. **Engineering improvement only:**
+it adds no inference experiment or measured scheduling speedup.
 
 The real CPU experiments use bounded, supplied workflows with the pinned
 Qwen3-0.6B model; they do not establish full-application or GPU speedups. Cache
@@ -286,11 +238,18 @@ and tool-granularity experiments; scripted-model results are labeled separately.
 
 ## License and attribution
 
-The upstream [LICENSE](LICENSE) is a **modified Apache License 2.0** with additional
-conditions, including hosted-service and frontend attribution restrictions. It
-is not MIT or unmodified Apache-2.0. LICENSE, NOTICE, original author history and
-third-party terms are preserved. This fork does not grant additional rights.
-[Origin and contribution boundaries](docs/fork/provenance.md).
+Upstream Linger is developed by **SimplexAI and its contributors**; original
+copyright belongs to **SIMPLEX AI TECHNOLOGIES PTE. LTD.** This experimental
+scheduling fork is maintained by [Chao Liu](https://github.com/huihoudantuiren).
+
+The original [modified Apache License 2.0](LICENSE) and [NOTICE](NOTICE) are
+preserved, including additional hosted-service and frontend attribution terms.
+This is not MIT or unmodified Apache-2.0. [Contribution boundaries](docs/fork/provenance.md).
+
+<details>
+<summary>Upstream Linger — original README and credits</summary>
+
+<!-- BEGIN PRESERVED UPSTREAM README -->
 
 ## Upstream README (preserved)
 
@@ -608,3 +567,7 @@ Have an idea? [Open a feature request](https://github.com/simplexai-labs/linger/
 This repository is licensed under the [Linger Open Source License](LICENSE),
 based on Apache 2.0 with additional conditions. [NOTICE](NOTICE) lists
 third-party code and the logos and images that this license does not cover.
+
+<!-- END PRESERVED UPSTREAM README -->
+
+</details>

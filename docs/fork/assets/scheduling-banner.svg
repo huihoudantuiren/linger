@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title description">
+  <title id="title">Linger — Experimental Scheduling Fork</title>
+  <desc id="description">A scheduling research workspace for personal agents. A conceptual loop connects a ready task, model work, tool waiting and a returning task.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#101f31"/>
+      <stop offset="1" stop-color="#163a43"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#a4e3d6" stroke-opacity=".05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" rx="20" fill="url(#background)"/>
+  <rect width="1200" height="300" rx="20" fill="url(#grid)"/>
+  <path d="M0 299H1200" stroke="#73d9c6" stroke-opacity=".3"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="48" y="38" width="219" height="28" rx="14" fill="#24484d"/>
+    <circle cx="64" cy="52" r="4" fill="#8ce5ca"/>
+    <text x="77" y="56" fill="#c6f2e6" font-size="11" font-weight="700" letter-spacing="1.4">EXPERIMENTAL FORK</text>
+    <text x="45" y="149" fill="#f7fafc" font-size="78" font-weight="700" letter-spacing="-3">Linger</text>
+    <text x="49" y="191" fill="#d0e3e6" font-size="23">Tools. Context. Priority.</text>
+    <text x="49" y="252" fill="#98b7c1" font-size="14">Scheduling experiments for personal agents</text>
+    <rect x="635" y="38" width="517" height="224" rx="14" fill="#0b202b" fill-opacity=".7" stroke="#37616b"/>
+    <circle cx="657" cy="59" r="3" fill="#8ba3ad"/>
+    <circle cx="670" cy="59" r="3" fill="#8ba3ad"/>
+    <circle cx="683" cy="59" r="3" fill="#8ba3ad"/>
+    <text x="709" y="63" fill="#9eb9c2" font-size="11" letter-spacing="1.6">A CONTINUOUS WORKFLOW</text>
+    <path d="M660 81H1126" stroke="#294551"/>
+    <path d="M748 133H784 M912 133H946 M1022 158V198H707V158" stroke="#6e919b" stroke-width="2" fill="none"/>
+    <path d="M778 128L784 133L778 138 M940 128L946 133L940 138 M702 164L707 158L712 164" stroke="#6e919b" stroke-width="2" fill="none"/>
+    <rect x="663" y="108" width="85" height="50" rx="9" fill="#b7eddd"/>
+    <text x="705" y="138" fill="#173c3b" text-anchor="middle" font-size="15" font-weight="700">Ready</text>
+    <rect x="784" y="108" width="128" height="50" rx="9" fill="#b8c7f0"/>
+    <text x="848" y="138" fill="#243552" text-anchor="middle" font-size="15" font-weight="700">Model call</text>
+    <rect x="946" y="108" width="153" height="50" rx="9" fill="#f5d39b"/>
+    <text x="1022" y="138" fill="#523e23" text-anchor="middle" font-size="15" font-weight="700">Tool wait</text>
+    <rect x="786" y="183" width="167" height="30" rx="15" fill="#123b43" stroke="#427b80"/>
+    <text x="869" y="203" fill="#b7e6df" text-anchor="middle" font-size="12">Return with context</text>
+    <text x="663" y="240" fill="#91adb7" font-size="11">Conceptual loop · bounded experiments · inspectable evidence</text>
+  </g>
+</svg>

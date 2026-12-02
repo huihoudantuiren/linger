@@ -12,16 +12,18 @@ The current extension is experimental and has no stable overall speedup.
   the existing queue, with the original safety and ownership boundaries.
 - Published CPU comparisons for cache pressure, returning Tasks, native cache
   budgets and bounded prefill threads, including failed attempts and regressions.
+- A standard-library [result inspector](docs/dynamic-scheduling/inspect-results.md)
+  for the cache-budget and prefill studies, plus a reproducible README figure.
 - CPU tests, contribution guides and a [revision-by-revision results history](README.md#changes-and-measured-improvements).
 
 ## Next bounded contributions
 
-| Area                 | Concrete next step                                                                 | Evidence needed to call it done                                                       |
-| -------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| First-run experience | Verify the model-free commands on macOS and Windows                                | Exact OS/Python versions, outputs and failures; no claim of full application support. |
-| Input correctness    | Cover the 64 KiB workload-file boundary                                            | CPU tests for accepted/rejected boundary values without changing resource limits.     |
-| Evidence portability | Check a caller-selected public checksum manifest with Python                       | Missing/changed/path-escape cases fail; published bytes remain unchanged.             |
-| Fairness             | Measure the last Task's first response before favoring continuations more strongly | Equal-work comparisons with per-Task completion, unfinished work and resource cost.   |
+| Area                 | Concrete next step                                                                 | Evidence needed to call it done                                                                 |
+| -------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| First-run experience | Verify the model-free commands on macOS and Windows                                | Exact OS/Python versions, outputs and failures; no claim of full application support.           |
+| Input correctness    | Cover the 64 KiB workload-file boundary                                            | CPU tests for accepted/rejected boundary values without changing resource limits.               |
+| Evidence coverage    | Extend result inspection to the earlier four-scenario persistent-service study     | All 24 cells and first-response costs remain visible; existing checks and evidence stay intact. |
+| Fairness             | Measure the last Task's first response before favoring continuations more strongly | Equal-work comparisons with per-Task completion, unfinished work and resource cost.             |
 
 The [starter briefs](docs/fork/first-issues.md) identify files and acceptance
 criteria. Small documentation and test work can proceed independently. Policy
